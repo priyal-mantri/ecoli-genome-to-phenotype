@@ -31,9 +31,9 @@ See [docs/research_questions.md](docs/research_questions.md) for detailed framin
 
 | Phase | Title | Status |
 | --- | --- | --- |
-| **Setup** | Repository structure, documentation, package skeleton, and test harness | **Completed (Initial Setup)** |
-| **Phase 1** | Reference Genome Retrieval and Sequence Analysis (`NC_000913.3` / `U00096.3`) | Pending approval |
-| **Phase 2** | Functional and Metabolic Model Analysis (`iML1515` & GPR mapping) | Pending |
+| **Setup** | Repository structure, documentation, package skeleton, and test harness | **Completed** |
+| **Phase 1** | Reference Genome Retrieval and Sequence Analysis (`NC_000913.3` / `U00096.3`) | **Completed** |
+| **Phase 2** | Functional and Metabolic Model Analysis (`iML1515` & GPR mapping) | Pending approval |
 | **Phase 3** | Computational Modelling and In-Silico Gene Knockouts (FBA) | Pending |
 | **Phase 4** | Experimental Comparison, Evaluation, and Error Analysis | Pending |
 
@@ -95,6 +95,35 @@ Run the test suite from the repository root:
 ```bash
 pytest
 ```
+
+## Running Phase 1 — Reference Genome Retrieval & Sequence Analysis
+
+From the repository root:
+
+1. **Download and validate the reference genome (`NC_000913.3` FASTA and GenBank):**
+
+```bash
+python3 scripts/download_reference_genome.py
+```
+
+2. **Run sequence composition, GC skew, *k*-mer (`k=3`), and gene annotation extraction:**
+
+```bash
+python3 scripts/run_sequence_analysis.py
+```
+
+Optional parameters:
+- `--window-size 10000` and `--step-size 5000`: sliding-window GC skew parameters (in bp)
+- `--kmer-size 3`: *k*-mer length for nucleotide word frequencies
+
+Generated Phase 1 outputs:
+- `data/processed/mg1655_genes.csv`
+- `results/tables/sequence_summary.csv`
+- `results/tables/gc_skew.csv`
+- `results/tables/kmer_frequencies.csv`
+- `results/figures/gc_skew.png`
+- `results/figures/kmer_distribution.png`
+- `results/reports/phase1_sequence_analysis.md`
 
 ## Scientific Integrity & Data Management
 
