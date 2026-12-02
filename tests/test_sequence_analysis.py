@@ -208,6 +208,49 @@ def test_gene_annotation_extraction(tmp_path: Path) -> None:
     assert third["product"] == "standalone synthetic CDS"
 
 
+def test_gene_extraction_merges_multiple_cds_isoforms_per_locus(tmp_path: Path) -> None:
+    record = SeqRecord(
+        Seq("ATGGCTAGCAAAGGGTTTCCCAAATAGATGGCCCTTTAAA"),
+        id="SYNTH_ISO.1",
+        name="SYNTH_ISO",
+        annotations={"molecule_type": "DNA"},
+    )
+    record.features = [
+        SeqFeature(
+            FeatureLocation(0, 27, strand=1),
+            type="gene",
+            qualifiers={"locus_tag": ["s0010"], "gene": ["isoA"]},
+        ),
+        SeqFeature(
+            FeatureLocation(0, 27, strand=1),
+            type="CDS",
+            qualifiers={
+                "locus_tag": ["s0010"],
+                "product": ["isoform long"],
+                "protein_id": ["SYN_P1"],
+            },
+        ),
+        SeqFeature(
+            FeatureLocation(9, 27, strand=1),
+            type="CDS",
+            qualifiers={
+                "locus_tag": ["s0010"],
+                "product": ["isoform short"],
+                "protein_id": ["SYN_P2"],
+            },
+        ),
+    ]
+    gb_path = tmp_path / "synthetic_isoforms.gbff"
+    SeqIO.write(record, str(gb_path), "genbank")
+
+    genes = extract_annotated_genes(gb_path)
+    assert len(genes) == 1
+    assert genes[0]["locus_tag"] == "s0010"
+    assert genes[0]["has_cds"] is True
+    assert genes[0]["product"] == "isoform long; isoform short"
+    assert genes[0]["protein_id"] == "SYN_P1; SYN_P2"
+
+
 def test_invalid_inputs_and_missing_annotations(tmp_path: Path) -> None:
     missing_fasta = tmp_path / "missing.fasta"
     missing_gb = tmp_path / "missing.gbff"

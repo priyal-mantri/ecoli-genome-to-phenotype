@@ -1,6 +1,6 @@
 # Phase 1 Sequence Analysis Report — *E. coli* K-12 MG1655
 
-Generated (UTC): `2026-12-02T15:33:40Z`
+Generated (UTC): `2026-12-02T17:14:39Z`
 
 ## 1. Objective
 
@@ -20,9 +20,9 @@ Characterize the complete reference genome sequence and gene-level annotations o
 
 - **Parsing:** Both FASTA and GenBank flat-file records were parsed with Biopython (`Bio.SeqIO`).
 - **Base Composition & GC Content:** Counted `A`, `T`, `G`, `C`, and any ambiguous IUPAC DNA bases across the full chromosome; GC content was computed as `(G + C) / genome_length`.
-- **Sliding-Window GC Skew:** Computed `(G - C) / (G + C)` using `window_size = 10,000` bp and `step_size = 5,000` bp (`927` windows), along with cumulative GC skew. A 10 kb window with 5 kb step (~0.22% of the 4.64 Mb chromosome) smooths local gene-level compositional noise while preserving chromosome-scale replication asymmetry.
+- **Sliding-Window GC Skew:** Computed `(G - C) / (G + C)` using fixed-width `window_size = 10,000` bp and `step_size = 5,000` bp (`927` full windows spanning `1`–`4,640,000` bp; the trailing `1,652` bp shorter than one full window are omitted by fixed-width stepping), along with cumulative GC skew. A 10 kb window with 5 kb step (~0.22% of the 4.64 Mb chromosome) smooths local gene-level compositional noise while preserving chromosome-scale replication asymmetry.
 - **k-mer Frequencies:** Computed overlapping forward-strand trinucleotide (`k = 3`) frequencies across all `64` standard `A/C/G/T` words (excluding any window containing ambiguous bases).
-- **Gene/CDS Extraction:** Combined `gene` features with matching `CDS` and RNA product features by `locus_tag`, while retaining any standalone `CDS` records lacking a parent `gene` feature.
+- **Gene/CDS Extraction:** Extracted one record per unique genomic locus (`locus_tag`) by combining each `gene` feature with matching child `CDS` and RNA product features (preserving multiple CDS/RNA annotations per locus as `;`-separated values, and retaining any standalone `CDS` records lacking a parent `gene` feature).
 
 ## 4. Computed Genome Sequence Results
 
@@ -68,11 +68,11 @@ In circular bacterial chromosomes, cumulative GC skew extrema typically correspo
 
 ## 5. Annotated Gene & CDS Metadata Summary
 
-- **Total extracted gene/CDS entries:** 4,651
-- **Entries linked to a `CDS` feature:** 4,308
-- **Entries flagged as `pseudo`/`pseudogene`:** 145
-- **Entries with a gene symbol (`gene` qualifier):** 4,651
-- **Entries with a product description:** 4,523
+- **Total extracted unique gene loci (`locus_tag`s):** 4,651
+- **Loci linked to a `CDS` feature (`has_cds = True`):** 4,308 (note: individual loci with multiple annotated CDS isoforms are merged into one locus row)
+- **Loci flagged as `pseudo`/`pseudogene`:** 145 (`18` with a linked `CDS` feature and `127` without a `CDS` feature)
+- **Loci with a gene symbol (`gene` qualifier):** 4,651
+- **Loci with a product description:** 4,523
 - **Strand distribution:** `+` strand = 2,299; `-` strand = 2,352
 
 ## 6. Output Files Generated

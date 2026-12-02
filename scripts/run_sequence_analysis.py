@@ -124,11 +124,15 @@ def _build_phase1_report(
     total_genes = len(gene_rows)
     cds_count = sum(1 for g in gene_rows if g["has_cds"])
     pseudo_count = sum(1 for g in gene_rows if g["is_pseudo"])
+    pseudo_cds_count = sum(1 for g in gene_rows if g["is_pseudo"] and g["has_cds"])
+    pseudo_non_cds_count = pseudo_count - pseudo_cds_count
     plus_count = sum(1 for g in gene_rows if g["strand"] == "+")
     minus_count = sum(1 for g in gene_rows if g["strand"] == "-")
     symbol_count = sum(1 for g in gene_rows if g["gene_symbol"])
     product_count = sum(1 for g in gene_rows if g["product"])
 
+    last_covered_bp = skew_rows[-1]["end_bp"] if skew_rows else 0
+    trailing_uncovered_bp = max(0, summary.length - last_covered_bp)
     min_cum_row = min(skew_rows, key=lambda r: r["cumulative_gc_skew"])
     max_cum_row = max(skew_rows, key=lambda r: r["cumulative_gc_skew"])
 
@@ -169,9 +173,9 @@ Characterize the complete reference genome sequence and gene-level annotations o
 
 - **Parsing:** Both FASTA and GenBank flat-file records were parsed with Biopython (`Bio.SeqIO`).
 - **Base Composition & GC Content:** Counted `A`, `T`, `G`, `C`, and any ambiguous IUPAC DNA bases across the full chromosome; GC content was computed as `(G + C) / genome_length`.
-- **Sliding-Window GC Skew:** Computed `(G - C) / (G + C)` using `window_size = {window_size:,}` bp and `step_size = {step_size:,}` bp (`{len(skew_rows):,}` windows), along with cumulative GC skew. A 10 kb window with 5 kb step (~0.22% of the 4.64 Mb chromosome) smooths local gene-level compositional noise while preserving chromosome-scale replication asymmetry.
+- **Sliding-Window GC Skew:** Computed `(G - C) / (G + C)` using fixed-width `window_size = {window_size:,}` bp and `step_size = {step_size:,}` bp (`{len(skew_rows):,}` full windows spanning `1`–`{last_covered_bp:,}` bp; the trailing `{trailing_uncovered_bp:,}` bp shorter than one full window are omitted by fixed-width stepping), along with cumulative GC skew. A 10 kb window with 5 kb step (~0.22% of the 4.64 Mb chromosome) smooths local gene-level compositional noise while preserving chromosome-scale replication asymmetry.
 - **k-mer Frequencies:** Computed overlapping forward-strand trinucleotide (`k = {kmer_size}`) frequencies across all `{4 ** kmer_size}` standard `A/C/G/T` words (excluding any window containing ambiguous bases).
-- **Gene/CDS Extraction:** Combined `gene` features with matching `CDS` and RNA product features by `locus_tag`, while retaining any standalone `CDS` records lacking a parent `gene` feature.
+- **Gene/CDS Extraction:** Extracted one record per unique genomic locus (`locus_tag`) by combining each `gene` feature with matching child `CDS` and RNA product features (preserving multiple CDS/RNA annotations per locus as `;`-separated values, and retaining any standalone `CDS` records lacking a parent `gene` feature).
 
 ## 4. Computed Genome Sequence Results
 
@@ -209,11 +213,11 @@ In circular bacterial chromosomes, cumulative GC skew extrema typically correspo
 
 ## 5. Annotated Gene & CDS Metadata Summary
 
-- **Total extracted gene/CDS entries:** {total_genes:,}
-- **Entries linked to a `CDS` feature:** {cds_count:,}
-- **Entries flagged as `pseudo`/`pseudogene`:** {pseudo_count:,}
-- **Entries with a gene symbol (`gene` qualifier):** {symbol_count:,}
-- **Entries with a product description:** {product_count:,}
+- **Total extracted unique gene loci (`locus_tag`s):** {total_genes:,}
+- **Loci linked to a `CDS` feature (`has_cds = True`):** {cds_count:,} (note: individual loci with multiple annotated CDS isoforms are merged into one locus row)
+- **Loci flagged as `pseudo`/`pseudogene`:** {pseudo_count:,} (`{pseudo_cds_count:,}` with a linked `CDS` feature and `{pseudo_non_cds_count:,}` without a `CDS` feature)
+- **Loci with a gene symbol (`gene` qualifier):** {symbol_count:,}
+- **Loci with a product description:** {product_count:,}
 - **Strand distribution:** `+` strand = {plus_count:,}; `-` strand = {minus_count:,}
 
 ## 6. Output Files Generated
