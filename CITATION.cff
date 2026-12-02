@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Genome-to-Phenotype Computational Modelling in E. coli K-12 MG1655"
+message: "If you use this software or workflow in your research, please cite it using the metadata from this file."
+type: software
+authors:
+  - family-names: Mantri
+    given-names: Priyal
+repository-code: "https://github.com/priyal-mantri/ecoli-genome-to-phenotype"
+license: MIT
+keywords:
+  - Escherichia coli
+  - MG1655
+  - iML1515
+  - Flux Balance Analysis
+  - genome-scale metabolic model
+  - gene knockout
+  - computational biology

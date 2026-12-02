@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecoli-genome-to-phenotype"
+version = "0.1.0"
+description = "A genome-informed evaluation of single-gene knockout predictions in E. coli K-12 MG1655 using the iML1515 genome-scale metabolic model."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Priyal Mantri" },
+]
+keywords = [
+    "ecoli",
+    "metabolic-modeling",
+    "flux-balance-analysis",
+    "cobrapy",
+    "biopython",
+]
+dependencies = [
+    "biopython>=1.83",
+    "cobra>=0.29.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scipy>=1.12.0",
+    "matplotlib>=3.8.0",
+    "seaborn>=0.13.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "jupyter>=1.0.0",
+    "ipykernel>=6.29.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
