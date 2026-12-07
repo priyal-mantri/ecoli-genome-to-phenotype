@@ -14,8 +14,11 @@ REFERENCE_STRAIN = "Escherichia coli str. K-12 substr. MG1655"
 REFSEQ_ACCESSION = "NC_000913.3"
 GENBANK_ACCESSION = "U00096.3"
 
-# Metabolic model identifier (Phase 2)
+# Metabolic model identifier and authoritative BiGG Models distribution (Phase 2)
 MODEL_ID = "iML1515"
+BIGG_IML1515_SBML_URL = "https://bigg.ucsd.edu/static/models/iML1515.xml"
+BIGG_IML1515_JSON_URL = "https://bigg.ucsd.edu/static/models/iML1515.json"
+BIGG_IML1515_API_URL = "https://bigg.ucsd.edu/api/v2/models/iML1515"
 
 
 @dataclass(frozen=True)

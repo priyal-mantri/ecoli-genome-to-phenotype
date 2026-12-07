@@ -91,6 +91,151 @@ def plot_kmer_distribution(
     return out_path
 
 
+def plot_gpr_breakdown(
+    gpr_metrics: dict[str, Any],
+    output_path: Path | str,
+    title: str = "iML1515 Gene-Protein-Reaction (GPR) Rule Classification",
+) -> Path:
+    """Save a bar chart summarizing reaction GPR Boolean rule categories (Phase 2)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    out_path = _ensure_parent_dir(output_path)
+    categories = [
+        ("Single gene", int(gpr_metrics.get("gpr_single_gene", 0))),
+        ("Complex (AND only)", int(gpr_metrics.get("gpr_only_and", 0))),
+        ("Isoenzymes (OR only)", int(gpr_metrics.get("gpr_only_or", 0))),
+        ("Combined (AND + OR)", int(gpr_metrics.get("gpr_combined_and_or", 0))),
+        ("No GPR rule", int(gpr_metrics.get("reactions_without_gpr", 0))),
+    ]
+    labels = [c[0] for c in categories]
+    counts = [c[1] for c in categories]
+    colors = ["#2b6cb0", "#319795", "#d69e2e", "#c53030", "#718096"]
+
+    fig, ax = plt.subplots(figsize=(9, 4.8), constrained_layout=True)
+    bars = ax.bar(labels, counts, color=colors, edgecolor="#1a202c", linewidth=0.6)
+    for bar, count in zip(bars, counts):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            bar.get_height() + max(counts, default=1) * 0.015,
+            f"{count:,}",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+        )
+    ax.set_ylabel("Number of Reactions")
+    ax.set_title(title)
+    ax.set_ylim(0, max(counts, default=1) * 1.12)
+    ax.tick_params(axis="x", rotation=15)
+    ax.grid(axis="y", alpha=0.25)
+
+    fig.savefig(out_path, dpi=200)
+    plt.close(fig)
+    return out_path
+
+
+def plot_functional_subsystems(
+    subsystem_rows: list[dict[str, Any]],
+    output_path: Path | str,
+    top_n: int = 20,
+    title: str = "Top Metabolic Subsystems in iML1515 (Reaction Counts)",
+) -> Path:
+    """Save a horizontal bar chart of the top ``top_n`` subsystems by reaction count (Phase 2)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    if not subsystem_rows:
+        raise ValueError("subsystem_rows must not be empty.")
+
+    out_path = _ensure_parent_dir(output_path)
+    top_rows = subsystem_rows[:top_n][::-1]
+    labels = [str(r["subsystem"]) for r in top_rows]
+    with_gpr = [int(r["reactions_with_gpr"]) for r in top_rows]
+    without_gpr = [int(r["reactions_without_gpr"]) for r in top_rows]
+
+    fig, ax = plt.subplots(figsize=(10.5, 7.5), constrained_layout=True)
+    ax.barh(labels, with_gpr, color="#2a7b88", label="With GPR rule")
+    ax.barh(labels, without_gpr, left=with_gpr, color="#a0aec0", label="Without GPR rule")
+    ax.set_xlabel("Number of Reactions")
+    ax.set_title(title)
+    ax.legend(loc="lower right")
+    ax.grid(axis="x", alpha=0.25)
+
+    fig.savefig(out_path, dpi=200)
+    plt.close(fig)
+    return out_path
+
+
+def plot_genome_model_coverage(
+    mapping_stats: dict[str, Any],
+    output_path: Path | str,
+    title: str = "NC_000913.3 Reference Genome vs. iML1515 Gene Coverage",
+) -> Path:
+    """Save a two-panel summary of genome coverage and model gene matching (Phase 2)."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    out_path = _ensure_parent_dir(output_path)
+    matched = int(mapping_stats["matched_genes"])
+    genome_only = int(mapping_stats["reference_genes_absent_from_model"])
+    model_only = int(mapping_stats["unmatched_model_genes"])
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5), constrained_layout=True)
+
+    bars1 = ax1.bar(
+        ["Matched in iML1515", "Not in iML1515"],
+        [matched, genome_only],
+        color=["#2f855a", "#cbd5e0"],
+        edgecolor="#1a202c",
+        linewidth=0.6,
+    )
+    max1 = max(matched, genome_only, 1)
+    ax1.set_title("NC_000913.3 Locus Coverage")
+    ax1.set_ylabel("Reference Genome Loci")
+    ax1.set_ylim(0, max1 * 1.15)
+    for bar, val in zip(bars1, [matched, genome_only]):
+        ax1.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            val + max1 * 0.02,
+            f"{val:,}",
+            ha="center",
+            fontsize=9,
+        )
+    ax1.grid(axis="y", alpha=0.25)
+
+    bars2 = ax2.bar(
+        ["Matched to NC_000913.3", "Model-only"],
+        [matched, model_only],
+        color=["#2b6cb0", "#dd6b20"],
+        edgecolor="#1a202c",
+        linewidth=0.6,
+    )
+    max2 = max(matched, model_only, 1)
+    ax2.set_title("iML1515 Gene Mapping")
+    ax2.set_ylabel("Model Gene Entries")
+    ax2.set_ylim(0, max2 * 1.15)
+    for bar, val in zip(bars2, [matched, model_only]):
+        ax2.text(
+            bar.get_x() + bar.get_width() / 2.0,
+            val + max2 * 0.02,
+            f"{val:,}",
+            ha="center",
+            fontsize=9,
+        )
+    ax2.grid(axis="y", alpha=0.25)
+
+    fig.suptitle(title, fontsize=12)
+    fig.savefig(out_path, dpi=200)
+    plt.close(fig)
+    return out_path
+
+
 def plot_knockout_growth_distribution(results: Any, output_path: Path | str) -> Path:
     """Save a distribution plot of predicted relative knockout growth (Phase 3)."""
     raise NotImplementedError("Phase 3 plotting is scheduled for implementation.")

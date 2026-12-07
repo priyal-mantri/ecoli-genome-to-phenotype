@@ -18,7 +18,7 @@ This project evaluates how accurately iML1515 predicts the growth effects of sin
 ## Project Phases
 
 1. **Phase 1 — Reference Genome Retrieval and Sequence Analysis:** Retrieve the *E. coli* K-12 MG1655 reference genome (`NC_000913.3` / `U00096.3`), compute sequence-level properties (length, nucleotide composition, GC content, GC skew, k-mer frequencies), and extract annotated gene features.
-2. **Phase 2 — Functional and Metabolic Model Analysis:** Obtain and inspect iML1515, examine its genes, reactions, metabolites, and GPR rules, and map genome locus identifiers to model gene identifiers to quantify model coverage.
+2. **Phase 2 — Functional and Metabolic Model Analysis:** Obtain and inspect `iML1515` (`data/raw/iML1515.xml`), verify metabolic pathway coverage, parse GPR Boolean relationships, map genome locus identifiers (`NC_000913.3`) to model gene IDs (`1,514 / 1,516` matched), and audit structural/stoichiometric quality and baseline FBA feasibility.
 3. **Phase 3 — Computational Modelling and In-Silico Gene Knockouts:** Configure baseline growth conditions and run single-gene knockout FBA simulations across selected nutrient/environmental conditions using COBRApy.
 4. **Phase 4 — Experimental Comparison, Evaluation, and Error Analysis:** Benchmark FBA predictions and a simpler GPR baseline against verified public knockout datasets, evaluate condition-specific performance metrics, and analyze systematic error patterns.
 

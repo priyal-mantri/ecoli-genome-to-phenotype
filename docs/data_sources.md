@@ -23,9 +23,18 @@ This file tracks the exact source, version, identifier, retrieval date, and stor
 
 ## 2. Genome-Scale Metabolic Model (Phase 2)
 
-| Item | Identifier / Version | Source | Retrieval Date | Local Path | Status |
-| --- | --- | --- | --- | --- | --- |
-| *E. coli* K-12 MG1655 GEM (`iML1515`) | `iML1515` (exact file format & version to be recorded) | BiGG Models / Monk et al. (2017) supplementary or verified repository | *Pending Phase 2* | `data/raw/` | Not yet retrieved |
+| Item | Identifier / Version | Official Source | Retrieval Date (UTC) | Local Path & Format | File Size | Status |
+| --- | --- | --- | --- | --- | ---: | --- |
+| *E. coli* K-12 MG1655 GEM (`iML1515` SBML) | `iML1515` (Monk et al., 2017, PMID `29020004`; BiGG updated `Oct 31, 2019`) | `https://bigg.ucsd.edu/static/models/iML1515.xml` (BiGG Models v2 API: `https://bigg.ucsd.edu/api/v2/models/iML1515`) | `2026-12-07T06:52:13Z` | `data/raw/iML1515.xml` (SBML Level 3 XML) | 11,412,293 bytes | Retrieved & verified |
+| *E. coli* K-12 MG1655 GEM (`iML1515` companion JSON) | `iML1515.json` (read-only curated subsystem reference) | `https://bigg.ucsd.edu/static/models/iML1515.json` | `2026-12-07T06:52:13Z` | `data/raw/iML1515.json` (COBRA JSON) | 3,062,491 bytes | Retrieved & cross-checked |
+
+### Phase 2 Verification Details
+
+- **Reproducible retrieval script:** `scripts/download_metabolic_model.py`
+- **Organism & Reference Genome Match:** BiGG API reports `Escherichia coli str. K-12 substr. MG1655`, `ncbi_accession:NC_000913.3` (`genome_name: NC_000913.3`).
+- **Model Dimensions:** `1,516` genes (1,515 metabolic ORFs + `s0001` spontaneous pseudo-gene), `2,712` reactions, `1,877` metabolites, `3` compartments (`c`, `e`, `p`).
+- **`iML1515.xml` SHA-256:** `9c772d44ca43350e40dc7ee86c7aa148796856be1eea45e5406c6df8f7dcde28` (preserved unmodified).
+- **`iML1515.json` SHA-256:** `b0f9199f048779bb08a14dfa6c09ec56d35b8750d2f99681980d0f098355fbf5` (2,712 reaction IDs match `iML1515.xml`; used strictly read-only for pathway `subsystem` labels omitted from the SBML export).
 
 ## 3. Experimental Knockout Datasets (Phase 4)
 

@@ -28,23 +28,25 @@ This document outlines the planned workflow, inputs, methods, outputs, assumptio
 
 ## Phase 2 — Functional and Metabolic Model Analysis
 
-- **Objective:** Characterize the iML1515 genome-scale metabolic model, its GPR associations, and its mapping to the MG1655 reference genome.
+- **Objective:** Characterize the `iML1515` genome-scale metabolic model, its functional pathway coverage, GPR Boolean relationships, structural/stoichiometric quality, baseline feasibility, and mapping to the `NC_000913.3` MG1655 reference genome.
 - **Input Data:**
-  - Published iML1515 model file (SBML/XML or JSON; exact source, version, and retrieval date to be recorded in `docs/data_sources.md`).
-  - Phase 1 extracted gene table (`NC_000913.3`).
+  - `data/raw/iML1515.xml` (authoritative BiGG SBML model, preserved unmodified) and `data/raw/iML1515.json` (read-only companion subsystem metadata).
+  - Phase 1 extracted gene table (`data/processed/mg1655_genes.csv`, `NC_000913.3`).
 - **Processing Steps & Methods:**
-  - Load the model using COBRApy (`cobra.io.read_sbml_model` or `load_json_model`).
-  - Summarize model dimensions (genes, reactions, metabolites, compartments, subsystems).
-  - Parse GPR Boolean expressions to classify gene–reaction relationships (e.g., single-gene, `AND` complexes, `OR` isoenzymes, mixed rules).
-  - Map model gene identifiers (typically Blattner `b`-numbers) to genome annotation locus tags without hardcoding unverified mappings.
-  - Quantify model coverage across the annotated genome and document unmapped or non-metabolic genes.
-- **Planned Output Files:**
-  - `data/processed/iml1515_gene_mapping.csv`
-  - `data/processed/iml1515_gpr_summary.csv`
-  - `results/reports/phase2_model_analysis.md`
+  - Load `iML1515.xml` using COBRApy (`cobra.io.read_sbml_model`) and verify model identity, compartments, and baseline dimensions (`1,516` genes, `2,712` reactions, `1,877` metabolites, `3` compartments).
+  - Parse GPR Boolean expressions using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`) to classify rules (`single_gene`, `complex_and`, `isoenzymes_or`, `mixed_and_or`, `no_gpr`).
+  - Verify representation of 12 target metabolic areas and landmark reactions directly against model reactions and companion BiGG subsystem annotations.
+  - Map model gene IDs (Blattner `b`-numbers) to Phase 1 `locus_tag`s deterministically without forcing ambiguous or symbol-only matches.
+  - Audit structural integrity, reaction bounds, stoichiometric mass/charge balance (`rxn.check_mass_balance()`), biomass objective configuration, and wild-type baseline FBA feasibility on an unmodified model copy.
+- **Generated Output Files:**
+  - `data/processed/iml1515_genes.csv`, `iml1515_reactions.csv`, `iml1515_metabolites.csv`, `iml1515_gpr_summary.csv`, `gene_model_mapping.csv`
+  - `results/tables/` (`model_summary.csv`, `compartment_summary.csv`, `subsystem_summary.csv`, `functional_areas_summary.csv`, `landmark_pathway_reactions.csv`, `gpr_metrics_summary.csv`, `gene_mapping_summary.csv`, `structural_checks_summary.csv`, `reaction_balance_audit.csv`, `reaction_balance_summary.csv`, `reaction_bounds_summary.csv`, `biomass_objective_summary.csv`, `baseline_feasibility_summary.csv`, `default_medium_exchanges.csv`)
+  - `results/figures/` (`functional_subsystems.png`, `gpr_breakdown.png`, `genome_model_coverage.png`)
+  - `results/reports/gpr_analysis_summary.md` and `results/reports/phase2_metabolic_model_analysis.md`
 - **Assumptions & Limitations:**
   - GPR rules represent static Boolean logic and omit enzyme kinetics, transcriptional regulation, and protein abundance.
-  - Identifier discrepancies between annotation releases require explicit provenance tracking.
+  - The BiGG SBML Level 3 export leaves `subsystem` tags empty across all reactions, requiring read-only cross-reference to BiGG `iML1515.json` for subsystem labels.
+  - Unmatched identifiers (`s0001` spontaneous placeholder, `b4104`/`phnE` pseudogene split) and non-metabolic genomic loci are preserved explicitly rather than force-merged.
 
 ---
 

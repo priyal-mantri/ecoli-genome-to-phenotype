@@ -33,7 +33,8 @@ See [docs/research_questions.md](docs/research_questions.md) for detailed framin
 | --- | --- | --- |
 | **Setup** | Repository structure, documentation, package skeleton, and test harness | **Completed** |
 | **Phase 1** | Reference Genome Retrieval and Sequence Analysis (`NC_000913.3` / `U00096.3`) | **Completed** |
-| **Phase 2** | Functional and Metabolic Model Analysis (`iML1515` & GPR mapping) | Pending approval |
+| **Phase 2** | Functional and Metabolic Model Analysis (`iML1515` & GPR mapping) | **Completed** |
+| **Phase 3** | Computational Modelling and In-Silico Gene Knockouts (FBA) | Pending approval |
 | **Phase 3** | Computational Modelling and In-Silico Gene Knockouts (FBA) | Pending |
 | **Phase 4** | Experimental Comparison, Evaluation, and Error Analysis | Pending |
 
@@ -124,6 +125,34 @@ Generated Phase 1 outputs:
 - `results/figures/gc_skew.png`
 - `results/figures/kmer_distribution.png`
 - `results/reports/phase1_sequence_analysis.md`
+
+## Running Phase 2 — Functional & Metabolic Model Analysis (`iML1515`)
+
+From the repository root (after Phase 1 has generated `data/processed/mg1655_genes.csv`):
+
+1. **Download and verify `iML1515.xml` (and companion `iML1515.json` for subsystem labels) from BiGG Models:**
+
+```bash
+python3 scripts/download_metabolic_model.py
+```
+
+2. **Run the complete Phase 2 pipeline (model inspection, GPR analysis, genome-to-model mapping, quality/balance checks, baseline feasibility, figures, and final report):**
+
+```bash
+python3 scripts/run_phase2_analysis.py
+```
+
+Individual Phase 2 steps can also be run standalone:
+- `python3 scripts/inspect_metabolic_model.py`
+- `python3 scripts/analyze_gpr_relationships.py`
+- `python3 scripts/map_model_genes.py`
+- `python3 scripts/validate_metabolic_model.py`
+
+Primary Phase 2 reports and outputs:
+- `data/processed/gene_model_mapping.csv`, `iml1515_genes.csv`, `iml1515_reactions.csv`, `iml1515_metabolites.csv`, `iml1515_gpr_summary.csv`
+- `results/tables/` (model, compartment, subsystem, functional area, GPR, mapping, structural, balance, bounds, biomass, and feasibility summaries)
+- `results/figures/` (`functional_subsystems.png`, `gpr_breakdown.png`, `genome_model_coverage.png`)
+- `results/reports/gpr_analysis_summary.md` and `results/reports/phase2_metabolic_model_analysis.md`
 
 ## Scientific Integrity & Data Management
 
