@@ -37,7 +37,8 @@ See [docs/research_questions.md](docs/research_questions.md) for detailed framin
 | **Stages 1–4** | Rousset MG1655 data extraction, media setup, 1,515-gene KO sweep & comparison | **Completed** |
 | **Stage 5** | Evidence-based Spotlight Panel selection (`8` genes, `3` Stage 6 DNA candidates) | **Completed** |
 | **Stage 6** | Dry-lab DNA-to-protein mutation experiments (`lpxD`, `murI`, `purE`) | **Completed** |
-| **Stage 7 / 8** | Optional RNA folding / unknown-gene investigation | Pending approval |
+| **Stage 7** | Small-RNA sequence and ViennaRNA secondary-structure experiments (`micA`, `ryhB`) | **Completed** |
+| **Stage 8** | Poorly characterized gene investigation | Pending approval |
 
 ## Technologies
 
@@ -165,8 +166,23 @@ python3 scripts/run_mutation_experiments.py
 
 This extracts and validates CDS annotations for `b0179` (`lpxD`, `+` strand), `b3967` (`murI`, `+` strand), and `b0523` (`purE`, `-` strand), applies four verified mutations per gene (`silent`, `missense`, `nonsense`, and 1-nt `frameshift_deletion`), and writes:
 - `results/tables/mutation_summary.csv` and `results/tables/mutation_sequence_comparison.csv`
-- Reference and mutated DNA, mRNA, and protein FASTA files under `results/sequences/`
+- `results/sequences/` (`b0179_lpxD_*`, `b3967_murI_*`, `b0523_purE_*` FASTA files)
 - `results/reports/stage6_mutation_experiments_report.md`
+
+## Running Stage 7 — Small-RNA Secondary-Structure Experiments (`ViennaRNA`)
+
+From the repository root (requires `data/raw/NC_000913.3.gbff` and `ViennaRNA`):
+
+```bash
+python3 scripts/run_rna_folding_experiments.py
+```
+
+This extracts 5'→3' RNA sequences for `b4442` (`micA`, `+` strand) and `b4451` (`ryhB`, `-` strand), applies stem, loop, and compensatory nucleotide substitutions, folds WT and mutant RNAs via ViennaRNA (`fc.mfe()`, `fc.pf()`, `fc.bpp()`), and writes:
+- `results/tables/rna_folding_summary.csv` and `results/tables/rna_mutation_comparison.csv`
+- `results/sequences/b4442_micA_rna.fasta` and `results/sequences/b4451_ryhB_rna.fasta`
+- `results/structures/b4442_micA_structures.dbn` and `results/structures/b4451_ryhB_structures.dbn`
+- `results/figures/rna_structure_micA.png` and `results/figures/rna_structure_ryhB.png`
+- `results/reports/stage7_rna_folding_report.md`
 
 ## Scientific Integrity & Data Management
 

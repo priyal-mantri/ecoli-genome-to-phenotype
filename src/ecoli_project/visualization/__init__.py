@@ -9,6 +9,7 @@ from ecoli_project.visualization.plots import (
     plot_kmer_distribution,
     plot_knockout_growth_distribution,
 )
+from ecoli_project.visualization.rna_plots import plot_rna_structure_comparison
 
 __all__ = [
     "plot_benchmark_comparison",
@@ -18,4 +19,5 @@ __all__ = [
     "plot_gpr_breakdown",
     "plot_kmer_distribution",
     "plot_knockout_growth_distribution",
+    "plot_rna_structure_comparison",
 ]

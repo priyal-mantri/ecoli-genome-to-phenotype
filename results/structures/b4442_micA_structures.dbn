@@ -1,0 +1,19 @@
+>WT_micA (b4442, strand +, len=73)
+GAAAGACGCGCAUUUGUUAUCAUCAUCCCUGAAUUCAGAGAUGAAAUUUUGGCCACUCACGAGUGGCCUUUUU
+....((((......))))....(((((.(((....))).)))))......(((((((....)))))))..... (-20.50) [centroid=....(((........)))....(((((.(((....))).)))))......(((((((....))))))).....; ens_dG=-21.80; div=4.92]
+
+>micA_stem_53C>G [r.53C>G] (stem_disruption)
+GAAAGACGCGCAUUUGUUAUCAUCAUCCCUGAAUUCAGAGAUGAAAUUUUGGGCACUCACGAGUGGCCUUUUU
+....((((......))))....(((((.(((....))).)))))......((.((((....)))).))..... (-16.10) [dMFE=+4.40; bp_dist=1; tree_dist=4.0; effect=local_stem_destabilization]
+
+>micA_stem_66G>C [r.66G>C] (stem_disruption)
+GAAAGACGCGCAUUUGUUAUCAUCAUCCCUGAAUUCAGAGAUGAAAUUUUGGCCACUCACGAGUGCCCUUUUU
+.(((((.(.((((((((..((((((((.(((....))).))))).....)))......))))))))).))))) (-14.60) [dMFE=+5.90; bp_dist=28; tree_dist=68.0; effect=disruptive_rearrangement]
+
+>micA_comp_53C>G_66G>C [r.53C>G; r.66G>C] (compensatory_double)
+GAAAGACGCGCAUUUGUUAUCAUCAUCCCUGAAUUCAGAGAUGAAAUUUUGGGCACUCACGAGUGCCCUUUUU
+....((((......))))....(((((.(((....))).)))))......(((((((....)))))))..... (-20.50) [dMFE=+0.00; bp_dist=0; tree_dist=0.0; effect=compensatory_restoration]
+
+>micA_loop_59A>U [r.59A>U] (loop_substitution)
+GAAAGACGCGCAUUUGUUAUCAUCAUCCCUGAAUUCAGAGAUGAAAUUUUGGCCACUCUCGAGUGGCCUUUUU
+....((((......))))....(((((.(((....))).)))))......(((((((....)))))))..... (-20.50) [dMFE=+0.00; bp_dist=0; tree_dist=0.0; effect=structure_preserved]
