@@ -20,6 +20,17 @@ BIGG_IML1515_SBML_URL = "https://bigg.ucsd.edu/static/models/iML1515.xml"
 BIGG_IML1515_JSON_URL = "https://bigg.ucsd.edu/static/models/iML1515.json"
 BIGG_IML1515_API_URL = "https://bigg.ucsd.edu/api/v2/models/iML1515"
 
+# Experimental CRISPRi dataset (Rousset et al., Nature Microbiology 2021)
+ROUSSET_PAPER_DOI = "10.1038/s41564-020-00839-y"
+ROUSSET_PAPER_PMID = "33462433"
+ROUSSET_ESM4_URL = (
+    "https://static-content.springer.com/esm/"
+    "art%3A10.1038%2Fs41564-020-00839-y/MediaObjects/41564_2020_839_MOESM4_ESM.xlsx"
+)
+ROUSSET_ESM4_FILENAME = "41564_2020_839_MOESM4_ESM.xlsx"
+ROUSSET_SCORE_ESSENTIAL_THRESHOLD = -3.0
+ROUSSET_SCORE_NEUTRAL_THRESHOLD = -1.0
+
 
 @dataclass(frozen=True)
 class ProjectPaths:

@@ -36,14 +36,16 @@ This file tracks the exact source, version, identifier, retrieval date, and stor
 - **`iML1515.xml` SHA-256:** `9c772d44ca43350e40dc7ee86c7aa148796856be1eea45e5406c6df8f7dcde28` (preserved unmodified).
 - **`iML1515.json` SHA-256:** `b0f9199f048779bb08a14dfa6c09ec56d35b8750d2f99681980d0f098355fbf5` (2,712 reaction IDs match `iML1515.xml`; used strictly read-only for pathway `subsystem` labels omitted from the SBML export).
 
-## 3. Experimental Knockout Datasets (Phase 4)
+## 3. Experimental CRISPRi Datasets (Part 1, Stage 1)
 
-Candidate public *E. coli* single-gene knockout growth/fitness datasets will be audited in Phase 4 for:
-- Exact strain background (e.g., MG1655 vs. BW25113)
-- Exact growth media and environmental conditions
-- Gene identifier schema (`b`-number, gene symbol, EcoGene/ECK ID)
-- Phenotype measurement and essentiality/fitness thresholds
+| Item | Identifier / Version | Official Source | Retrieval Date (UTC) | Local Path & Format | File Size | Status |
+| --- | --- | --- | --- | --- | ---: | --- |
+| Rousset et al. (2021) Supplementary Tables 1–11 | DOI `10.1038/s41564-020-00839-y`, PMID `33462433` | `https://static-content.springer.com/esm/art%3A10.1038%2Fs41564-020-00839-y/MediaObjects/41564_2020_839_MOESM4_ESM.xlsx` | `2026-12-12T10:29:40Z` | `data/raw/41564_2020_839_MOESM4_ESM.xlsx` (Excel `.xlsx`) | 20,449,991 bytes | Retrieved & processed |
 
-| Dataset | Strain | Conditions | Reference | Retrieval Date | Local Path | Status |
-| --- | --- | --- | --- | --- | --- | --- |
-| *To be selected and verified in Phase 4* | — | — | — | — | `data/external/` | Pending selection |
+### Stage 1 Verification & Processing Notes
+
+- **Reproducible retrieval & processing scripts:** `scripts/download_rousset_data.py`, `scripts/process_rousset_data.py`
+- **`41564_2020_839_MOESM4_ESM.xlsx` SHA-256:** `aead9541d1be07fbec9ffb91729895af5904cbd330de32d56a4a6c4b3b52abb3` (preserved unmodified).
+- **Target strain & conditions extracted:** *E. coli* K-12 MG1655 (`MG1655_LB` and `MG1655_M9` columns from `Table S4`; sgRNA `log2FC` completeness cross-checked in `Table S3`).
+- **Intervention distinction:** CRISPRi transcriptional repression (knockdown), not complete gene deletion.
+- **Processed outputs:** `data/processed/rousset_mg1655_lb.csv`, `data/processed/rousset_mg1655_m9_glucose.csv`, `results/tables/rousset_mg1655_summary.csv`, `results/reports/stage1_rousset_data_note.md`.

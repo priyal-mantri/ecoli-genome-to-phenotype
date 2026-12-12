@@ -13,6 +13,6 @@ This bibliography tracks foundational literature, model publications, and softwa
 4. **Ebrahim, A., Lerman, J. A., Palsson, B. O., & Hyduke, D. R. (2013).** *COBRApy: COnstraints-Based Reconstruction and Analysis for Python.* BMC Systems Biology, 7, 74.
 5. **Cock, P. J. A., et al. (2009).** *Biopython: freely available Python tools for computational molecular biology and bioinformatics.* Bioinformatics, 25(11), 1422–1423.
 
-## Experimental Knockout Benchmarks (To Be Audited in Phase 4)
+## Experimental CRISPRi Screen Reference (Part 1, Stage 1)
 
-- Candidate published single-gene knockout essentiality and condition-specific fitness studies (e.g., Keio collection / BW25113 and MG1655 studies) will be verified for strain, medium, and data provenance before inclusion here.
+6. **Rousset, F., Cabezas-Caballero, J., Piastra-Facon, F., et al. (2021).** *The impact of genetic diversity on gene essentiality within the Escherichia coli species.* Nature Microbiology, 6, 301–312. DOI: `10.1038/s41564-020-00839-y`, PMID: `33462433`.
