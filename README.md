@@ -38,7 +38,9 @@ See [docs/research_questions.md](docs/research_questions.md) for detailed framin
 | **Stage 5** | Evidence-based Spotlight Panel selection (`8` genes, `3` Stage 6 DNA candidates) | **Completed** |
 | **Stage 6** | Dry-lab DNA-to-protein mutation experiments (`lpxD`, `murI`, `purE`) | **Completed** |
 | **Stage 7** | Small-RNA sequence and ViennaRNA secondary-structure experiments (`micA`, `ryhB`) | **Completed** |
-| **Stage 8** | Poorly characterized gene investigation | Pending approval |
+| **Stage 8** | Poorly characterized gene investigation (`yqgE` / `b2948`, `ybeD` / `b0631`) | **Completed** |
+
+All planned computational stages (Phases 1–2 and Stages 1–8) are **completed**.
 
 ## Technologies
 
@@ -183,6 +185,19 @@ This extracts 5'→3' RNA sequences for `b4442` (`micA`, `+` strand) and `b4451`
 - `results/structures/b4442_micA_structures.dbn` and `results/structures/b4451_ryhB_structures.dbn`
 - `results/figures/rna_structure_micA.png` and `results/figures/rna_structure_ryhB.png`
 - `results/reports/stage7_rna_folding_report.md`
+
+## Running Stage 8 — Poorly Characterized Gene Investigation
+
+From the repository root (integrating Phase 1 `NC_000913.3` annotations, Stage 1 Rousset CRISPRi scores, Phase 2 `iML1515` mapping, and saved UniProtKB/InterPro/MMseqs2/AlphaFold snapshots under `data/external/stage8/`):
+
+```bash
+python3 scripts/investigate_unknown_genes.py
+```
+
+This classifies all MG1655 CDS annotations into characterization tiers, prioritizes `b2948` (`yqgE`) and `b0631` (`ybeD`), and writes:
+- `results/tables/unknown_gene_candidates.csv` and `results/tables/unknown_gene_evidence.csv`
+- `results/reports/gene_profiles/b2948_yqgE_profile.md` and `results/reports/gene_profiles/b0631_ybeD_profile.md`
+- `results/reports/stage8_unknown_gene_investigation_report.md`
 
 ## Scientific Integrity & Data Management
 

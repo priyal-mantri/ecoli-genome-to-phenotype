@@ -19,9 +19,10 @@ htmlcov/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints/
 
-# Environment variables & secrets
+# Environment variables & secrets & local skill license markers
 .env
 .env.*
+.licenses/
 *.pem
 *.key
 *token*
