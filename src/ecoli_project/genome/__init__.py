@@ -1,5 +1,17 @@
-"""Phase 1: Reference genome retrieval and sequence analysis."""
+"""Phase 1 & Stage 6: Reference genome sequence analysis and DNA-to-protein mutation utilities."""
 
+from ecoli_project.genome.mutation import (
+    DEFAULT_STAGE6_MUTATIONS,
+    VALID_MUTATION_CATEGORIES,
+    MutationOutcome,
+    MutationSpec,
+    ReferenceCDS,
+    apply_and_verify_mutation,
+    extract_verified_cds_map,
+    outcome_to_sequence_comparison_row,
+    outcome_to_summary_row,
+    run_mutation_suite,
+)
 from ecoli_project.genome.sequence_analysis import (
     SequenceSummary,
     compute_gc_content,
@@ -15,15 +27,25 @@ from ecoli_project.genome.sequence_analysis import (
 )
 
 __all__ = [
+    "DEFAULT_STAGE6_MUTATIONS",
+    "VALID_MUTATION_CATEGORIES",
+    "MutationOutcome",
+    "MutationSpec",
+    "ReferenceCDS",
     "SequenceSummary",
+    "apply_and_verify_mutation",
     "compute_gc_content",
     "compute_gc_skew",
     "compute_gc_skew_windows",
     "compute_kmer_counts_and_frequencies",
     "compute_kmer_frequencies",
     "extract_annotated_genes",
+    "extract_verified_cds_map",
     "file_sha256",
     "load_genome_record",
+    "outcome_to_sequence_comparison_row",
+    "outcome_to_summary_row",
+    "run_mutation_suite",
     "summarize_genome_sequence",
     "validate_genome_pair",
 ]

@@ -29,14 +29,15 @@ See [docs/research_questions.md](docs/research_questions.md) for detailed framin
 
 ## Project Phases & Current Status
 
-| Phase | Title | Status |
+| Phase / Stage | Title | Status |
 | --- | --- | --- |
 | **Setup** | Repository structure, documentation, package skeleton, and test harness | **Completed** |
 | **Phase 1** | Reference Genome Retrieval and Sequence Analysis (`NC_000913.3` / `U00096.3`) | **Completed** |
 | **Phase 2** | Functional and Metabolic Model Analysis (`iML1515` & GPR mapping) | **Completed** |
-| **Phase 3** | Computational Modelling and In-Silico Gene Knockouts (FBA) | Pending approval |
-| **Phase 3** | Computational Modelling and In-Silico Gene Knockouts (FBA) | Pending |
-| **Phase 4** | Experimental Comparison, Evaluation, and Error Analysis | Pending |
+| **Stages 1–4** | Rousset MG1655 data extraction, media setup, 1,515-gene KO sweep & comparison | **Completed** |
+| **Stage 5** | Evidence-based Spotlight Panel selection (`8` genes, `3` Stage 6 DNA candidates) | **Completed** |
+| **Stage 6** | Dry-lab DNA-to-protein mutation experiments (`lpxD`, `murI`, `purE`) | **Completed** |
+| **Stage 7 / 8** | Optional RNA folding / unknown-gene investigation | Pending approval |
 
 ## Technologies
 
@@ -153,6 +154,19 @@ Primary Phase 2 reports and outputs:
 - `results/tables/` (model, compartment, subsystem, functional area, GPR, mapping, structural, balance, bounds, biomass, and feasibility summaries)
 - `results/figures/` (`functional_subsystems.png`, `gpr_breakdown.png`, `genome_model_coverage.png`)
 - `results/reports/gpr_analysis_summary.md` and `results/reports/phase2_metabolic_model_analysis.md`
+
+## Running Stage 6 — DNA-to-Protein Mutation Experiments
+
+From the repository root (requires `data/raw/NC_000913.3.gbff` from Phase 1):
+
+```bash
+python3 scripts/run_mutation_experiments.py
+```
+
+This extracts and validates CDS annotations for `b0179` (`lpxD`, `+` strand), `b3967` (`murI`, `+` strand), and `b0523` (`purE`, `-` strand), applies four verified mutations per gene (`silent`, `missense`, `nonsense`, and 1-nt `frameshift_deletion`), and writes:
+- `results/tables/mutation_summary.csv` and `results/tables/mutation_sequence_comparison.csv`
+- Reference and mutated DNA, mRNA, and protein FASTA files under `results/sequences/`
+- `results/reports/stage6_mutation_experiments_report.md`
 
 ## Scientific Integrity & Data Management
 
