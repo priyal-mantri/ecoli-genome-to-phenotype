@@ -1,0 +1,16 @@
+metric,value
+total_reactions,2712
+reactions_with_gpr,2266
+reactions_without_gpr,446
+total_genes,1516
+genes_associated_with_reactions,1516
+genes_without_reactions,0
+reactions_with_multiple_genes,964
+genes_associated_with_multiple_reactions,649
+gpr_single_gene,1302
+gpr_only_and,221
+gpr_only_or,651
+gpr_combined_and_or,92
+gpr_containing_and,313
+gpr_containing_or,743
+gpr_complex_expressions_nested_or_mixed,106

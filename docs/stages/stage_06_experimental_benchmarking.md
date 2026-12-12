@@ -2,12 +2,13 @@
 
 ## Scientific Objective
 
-Evaluate single-gene knockout predictions from `iML1515` against isogenic *E. coli* K-12 MG1655 CRISPRi fitness measurements (`MG1655_LB` and `MG1655_M9`) and characterize systematic prediction discrepancies.
+Evaluate single-gene knockout predictions from `iML1515` against *E. coli* K-12 MG1655 CRISPRi fitness measurements (`MG1655_LB` and `MG1655_M9`, Rousset et al., 2021) and characterize systematic prediction discrepancies across GPR categories and genomic operon-polarity context.
 
-## Execution Command
+## Execution Commands
 
 ```bash
 python3 scripts/run_experimental_comparison.py
+python3 scripts/run_gpr_and_polarity_analysis.py
 ```
 
 ## Methods
@@ -20,10 +21,11 @@ python3 scripts/run_experimental_comparison.py
 
 - **`LB_aerobic` vs. `MG1655_LB` (`n = 1,298`):** Precision `0.7843`, Recall `0.5479`, Specificity `0.9809`, Balanced Accuracy `0.7644` (`80 TP, 22 FP, 1,130 TN, 66 FN`).
 - **`M9_glucose_aerobic` vs. `MG1655_M9` (`n = 1,298`):** Precision `0.7938`, Recall `0.6814`, Specificity `0.9627`, Balanced Accuracy `0.8221` (`154 TP, 40 FP, 1,032 TN, 72 FN`).
-- **Discrepancy drivers:** Unconstrained `OR`-rule isoenzyme bypasses (false negatives such as `fbaA` and `pfkA`), dead-end mass-balance sinks (false positives such as `luxS`), partial CRISPRi knockdown vs. complete deletion, and operon polarity.
+- **GPR stratification:** Pure `single_gene` loci (`n = 502`) achieve the highest recall (`0.7176` LB, `0.8529` M9) and balanced accuracy (`0.8348` LB, `0.8910` M9), whereas pure `isoenzymes_or` loci (`n = 260`) produce zero predicted FBA essentials (`recall = 0.0000`, precision undefined) despite `13` LB and `19` M9 CRISPRi strong defects.
+- **Operon-polarity risk indicator (`gap <= 100 bp`):** `19/65` (`29.2%`) LB and `20/69` (`29.0%`) M9 model-dispensable / experimentally strongly defective genes precede a co-directional downstream locus with `score < -3.0` within `100 bp`, compared with `1.0%` (`11/1,053` LB) and `1.2%` (`12/960` M9) among concordant non-essential controls.
 
 ## Key Artifacts
 
-- **Processed datasets:** [comparison_lb.csv](../../data/processed/comparison_lb.csv), [comparison_m9_glucose.csv](../../data/processed/comparison_m9_glucose.csv), [comparison_unmatched.csv](../../data/processed/comparison_unmatched.csv)
-- **Tables & validation plot:** [comparison_summary.csv](../../results/tables/comparison_summary.csv), [confusion_matrix_lb_3x4.csv](../../results/tables/confusion_matrix_lb_3x4.csv), [confusion_matrix_m9_glucose_3x4.csv](../../results/tables/confusion_matrix_m9_glucose_3x4.csv), [experimental_validation.png](../../results/figures/overview/experimental_validation.png)
-- **Report:** [stage_06_experimental_comparison_report.md](../../results/reports/stages/stage_06_experimental_comparison_report.md)
+- **Committed comparison datasets:** [comparison_lb.csv](../../data/processed/comparison_lb.csv), [comparison_m9_glucose.csv](../../data/processed/comparison_m9_glucose.csv) (`comparison_unmatched.csv` generated locally)
+- **Tables & plots:** [comparison_summary.csv](../../results/tables/comparison_summary.csv), [confusion_matrix_lb_3x4.csv](../../results/tables/confusion_matrix_lb_3x4.csv), [confusion_matrix_m9_glucose_3x4.csv](../../results/tables/confusion_matrix_m9_glucose_3x4.csv), [gpr_category_evaluation.csv](../../results/tables/gpr_category_evaluation.csv), [operon_polarity_summary.csv](../../results/tables/operon_polarity_summary.csv), [operon_polarity_flagged_cases.csv](../../results/tables/operon_polarity_flagged_cases.csv), [experimental_validation.png](../../results/figures/overview/experimental_validation.png), [gpr_category_performance.png](../../results/figures/overview/gpr_category_performance.png), [operon_polarity_analysis.png](../../results/figures/overview/operon_polarity_analysis.png)
+- **Reports:** [stage_06_experimental_comparison_report.md](../../results/reports/stages/stage_06_experimental_comparison_report.md), [stage_06_gpr_and_polarity_report.md](../../results/reports/stages/stage_06_gpr_and_polarity_report.md)

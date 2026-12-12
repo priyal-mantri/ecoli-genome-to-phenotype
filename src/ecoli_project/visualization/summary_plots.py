@@ -356,7 +356,7 @@ def plot_experimental_validation_summary(
     cbar.set_label("Row-Normalized Proportion", fontsize=9.2)
 
     fig.suptitle(
-        "Stage 6 Experimental Validation: iML1515 FBA Knockouts vs. Rousset et al. (2021) MG1655 CRISPRi",
+        "Stage 6 Experimental Benchmarking: iML1515 FBA Knockouts vs. Rousset et al. (2021) MG1655 CRISPRi",
         fontsize=12.8,
         fontweight="bold",
         y=0.96,
@@ -632,11 +632,12 @@ def plot_dna_rna_mutation_summary(
 
 def plot_unknown_gene_profiles(
     evidence_csv: Path | str,
-    genes_csv: Path | str,
-    lb_csv: Path | str,
-    m9_csv: Path | str,
-    png_output: Path | str,
+    genes_csv: Path | str | None = None,
+    lb_csv: Path | str | None = None,
+    m9_csv: Path | str | None = None,
+    png_output: Path | str = "results/figures/unknown_genes/unknown_gene_profiles.png",
     svg_output: Path | str | None = None,
+    neighborhood_csv: Path | str | None = None,
 ) -> tuple[Path, Path | None]:
     """Generate Figure 4 contrasting documented evidence vs. cautious hypotheses for yqgE and ybeD."""
     plt = _configure_matplotlib()
@@ -669,28 +670,64 @@ def plot_unknown_gene_profiles(
             "retrieval_timestamp",
         ],
     )
-    gene_rows = _read_csv_rows(genes_csv, ["locus_tag", "gene_symbol", "start", "end", "strand", "product"])
-    lb_rows = _read_csv_rows(lb_csv, ["locus_tag", "gene_score", "has_usable_measurement", "duplicate_occurrence"])
-    m9_rows = _read_csv_rows(m9_csv, ["locus_tag", "gene_score", "has_usable_measurement", "duplicate_occurrence"])
-
     ev_by_locus = {r["locus_tag"]: r for r in ev_rows}
     for locus in ("b2948", "b0631"):
         if locus not in ev_by_locus:
             raise ValueError(f"Expected locus '{locus}' in {evidence_csv}")
 
-    lb_score_map = {
-        r["locus_tag"]: float(r["gene_score"])
-        for r in lb_rows
-        if r["has_usable_measurement"] == "True" and r["duplicate_occurrence"] == "1" and r["gene_score"]
-    }
-    m9_score_map = {
-        r["locus_tag"]: float(r["gene_score"])
-        for r in m9_rows
-        if r["has_usable_measurement"] == "True" and r["duplicate_occurrence"] == "1" and r["gene_score"]
-    }
+    use_nbr_table = neighborhood_csv is not None and Path(neighborhood_csv).is_file()
+    nbr_by_target: dict[str, list[dict[str, Any]]] = {}
+    lb_score_map: dict[str, float] = {}
+    m9_score_map: dict[str, float] = {}
+    sorted_genes: list[dict[str, str]] = []
+    idx_by_locus: dict[str, int] = {}
 
-    sorted_genes = sorted(gene_rows, key=lambda r: int(r["start"]))
-    idx_by_locus = {r["locus_tag"]: i for i, r in enumerate(sorted_genes)}
+    if use_nbr_table:
+        assert neighborhood_csv is not None
+        nb_rows = _read_csv_rows(
+            neighborhood_csv,
+            [
+                "target_locus_tag",
+                "locus_tag",
+                "gene_symbol",
+                "start",
+                "end",
+                "strand",
+                "exp_lb_score",
+                "exp_m9_score",
+                "product",
+            ],
+        )
+        for r in nb_rows:
+            tloc = r["target_locus_tag"]
+            nbr_by_target.setdefault(tloc, []).append(r)
+            if r["exp_lb_score"] not in ("", "NA"):
+                lb_score_map[r["locus_tag"]] = float(r["exp_lb_score"])
+            if r["exp_m9_score"] not in ("", "NA"):
+                m9_score_map[r["locus_tag"]] = float(r["exp_m9_score"])
+        for tloc, lst in nbr_by_target.items():
+            lst.sort(key=lambda r: int(r["start"]))
+    else:
+        if genes_csv is None or lb_csv is None or m9_csv is None:
+            raise FileNotFoundError(
+                "Either neighborhood_csv or (genes_csv, lb_csv, m9_csv) must be provided."
+            )
+        gene_rows = _read_csv_rows(genes_csv, ["locus_tag", "gene_symbol", "start", "end", "strand", "product"])
+        lb_rows = _read_csv_rows(lb_csv, ["locus_tag", "gene_score", "has_usable_measurement", "duplicate_occurrence"])
+        m9_rows = _read_csv_rows(m9_csv, ["locus_tag", "gene_score", "has_usable_measurement", "duplicate_occurrence"])
+
+        lb_score_map = {
+            r["locus_tag"]: float(r["gene_score"])
+            for r in lb_rows
+            if r["has_usable_measurement"] == "True" and r["duplicate_occurrence"] == "1" and r["gene_score"]
+        }
+        m9_score_map = {
+            r["locus_tag"]: float(r["gene_score"])
+            for r in m9_rows
+            if r["has_usable_measurement"] == "True" and r["duplicate_occurrence"] == "1" and r["gene_score"]
+        }
+        sorted_genes = sorted(gene_rows, key=lambda r: int(r["start"]))
+        idx_by_locus = {r["locus_tag"]: i for i, r in enumerate(sorted_genes)}
 
     fig, axes = plt.subplots(1, 2, figsize=(15.8, 9.2), gridspec_kw={"wspace": 0.08})
 
@@ -816,10 +853,15 @@ def plot_unknown_gene_profiles(
             ax.text(4.0, y_cursor, f"- {fact}", fontsize=8.0, color="#1E293B", va="top")
             y_cursor -= 4.2
 
-        # Sub-block 1c: Local Genomic Neighborhood Strip (3 loci from mg1655_genes.csv)
+        # Sub-block 1c: Local Genomic Neighborhood Strip (3 loci centered on target)
         ax.text(4.0, 47.5, "Local Genomic Neighborhood (NC_000913.3, left-to-right gene order):", fontsize=8.5, fontweight="bold", color="#0F172A")
-        center_i = idx_by_locus[locus]
-        nbrs = sorted_genes[center_i - 1 : center_i + 2]
+        if use_nbr_table:
+            t_list = nbr_by_target[locus]
+            t_idx = next(i for i, row in enumerate(t_list) if row["locus_tag"] == locus)
+            nbrs = t_list[max(0, t_idx - 1) : t_idx + 2]
+        else:
+            center_i = idx_by_locus[locus]
+            nbrs = sorted_genes[center_i - 1 : center_i + 2]
         box_w = 25.8
         gap_x = 5.4
         start_x = 4.6
@@ -914,11 +956,324 @@ def plot_unknown_gene_profiles(
     return out
 
 
-def generate_all_summary_figures(repo_root: Path | str | None = None) -> dict[str, tuple[Path, Path | None]]:
-    """Reproduce all four publication summary figures (PNG + SVG) from validated project CSVs."""
-    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[3]
+def plot_gpr_category_performance(
+    gpr_eval_csv: Path | str,
+    png_output: Path | str,
+    svg_output: Path | str | None = None,
+) -> tuple[Path, Path | None]:
+    """Generate stratified FBA vs. CRISPRi performance comparison across GPR tiers."""
+    plt = _configure_matplotlib()
+    import numpy as np
 
-    outputs = {
+    rows = _read_csv_rows(
+        gpr_eval_csv,
+        [
+            "condition",
+            "scope",
+            "gpr_category",
+            "n_genes",
+            "tp",
+            "fp",
+            "tn",
+            "fn",
+            "precision",
+            "recall",
+            "specificity",
+            "balanced_accuracy",
+            "sufficiency_status",
+        ],
+    )
+    primary = [r for r in rows if r["scope"] == "primary_gpr_tier"]
+    if not primary:
+        raise ValueError(f"No primary_gpr_tier rows found in {gpr_eval_csv}")
+
+    by_cond: dict[str, dict[str, dict[str, str]]] = {}
+    for r in primary:
+        by_cond.setdefault(r["condition"], {})[r["gpr_category"]] = r
+
+    order = [
+        ("single_gene", "Single gene only"),
+        ("complex_and", "Complex (AND only)"),
+        ("mixed_and_or", "Mixed (AND + OR)"),
+        ("isoenzymes_or", "Isoenzymes (OR only)"),
+        ("isoenzymes_or;single_gene", "Pleiotropic: OR + Single"),
+        ("complex_and;mixed_and_or", "Pleiotropic: AND + Mixed"),
+        ("other_multi_gpr_pleiotropic", "Other multi-GPR (pooled)"),
+    ]
+    present_order = [(k, lbl) for k, lbl in order if any(k in by_cond.get(c, {}) for c in ("LB_aerobic", "M9_glucose_aerobic"))]
+
+    fig, axes = plt.subplots(1, 2, figsize=(15.2, 6.6), sharey=True)
+    fig.subplots_adjust(left=0.14, right=0.98, top=0.81, bottom=0.12, wspace=0.15)
+    metric_specs = [
+        ("precision", "Precision", "#0072B2"),
+        ("recall", "Recall", "#D55E00"),
+        ("specificity", "Specificity", "#009E73"),
+        ("balanced_accuracy", "Balanced Accuracy", "#CC79A7"),
+    ]
+
+    y = np.arange(len(present_order))
+    bar_h = 0.18
+    offsets = [-1.5 * bar_h, -0.5 * bar_h, 0.5 * bar_h, 1.5 * bar_h]
+
+    for ax, cond, title in [
+        (axes[0], "LB_aerobic", "A. Rich Medium: LB_aerobic vs. MG1655_LB"),
+        (axes[1], "M9_glucose_aerobic", "B. Minimal Medium: M9_glucose_aerobic vs. MG1655_M9"),
+    ]:
+        cmap = by_cond.get(cond, {})
+        for (mkey, mlabel, mcol), off in zip(metric_specs, offsets):
+            vals = []
+            for yi, (cat_key, _) in enumerate(present_order):
+                rec = cmap.get(cat_key, {})
+                raw_v = rec.get(mkey, "NA")
+                v = float(raw_v) if raw_v not in ("", "NA") else 0.0
+                vals.append((yi + off, v, raw_v == "NA" or raw_v == ""))
+            ax.barh(
+                [p for p, _, is_na in vals if not is_na],
+                [v for _, v, is_na in vals if not is_na],
+                height=bar_h,
+                color=mcol,
+                edgecolor="#1F2937",
+                linewidth=0.45,
+                label=mlabel,
+            )
+            for pos_y, v, is_na in vals:
+                if is_na:
+                    ax.text(0.015, pos_y, "NA (0 model pos)", va="center", ha="left", fontsize=7.0, color="#991B1B", style="italic")
+                elif mkey in ("recall", "balanced_accuracy"):
+                    ax.text(v + 0.015, pos_y, f"{v:.2f}", va="center", ha="left", fontsize=7.3, color="#0F172A")
+
+        # Annotate sample size & TP/FN counts on right edge
+        for yi, (cat_key, _) in enumerate(present_order):
+            rec = cmap.get(cat_key, {})
+            if rec:
+                n_g = int(rec["n_genes"])
+                epos = int(rec["tp"]) + int(rec["fn"])
+                mpos = int(rec["tp"]) + int(rec["fp"])
+                ax.text(
+                    1.13,
+                    yi,
+                    f"n={n_g}\n(exp+={epos}, mod+={mpos})",
+                    va="center",
+                    ha="left",
+                    fontsize=7.6,
+                    color="#334155",
+                )
+
+        ax.axvline(0.5, color="#94A3B8", linestyle=":", linewidth=1.0)
+        ax.set_xlim(0.0, 1.40)
+        ax.set_xticks([0.0, 0.25, 0.50, 0.75, 1.00])
+        ax.set_xlabel("Metric Score (Binary Essentiality: FBA < 1e-6 vs. CRISPRi < -3.0)")
+        ax.set_title(title, loc="left", pad=10)
+        ax.grid(axis="x", alpha=0.25, linestyle="--")
+
+    axes[0].set_yticks(y)
+    axes[0].set_yticklabels([lbl for _, lbl in present_order], fontsize=9.2)
+    axes[0].invert_yaxis()
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(
+        handles,
+        labels,
+        loc="upper center",
+        bbox_to_anchor=(0.54, 0.925),
+        ncol=4,
+        fontsize=9.0,
+        frameon=True,
+        framealpha=0.96,
+        edgecolor="#CBD5E1",
+    )
+
+    fig.suptitle(
+        "Stratified Model-vs-CRISPRi Performance Across Boolean GPR Categories (n = 1,298 Matched CDS per Condition)",
+        fontsize=12.4,
+        fontweight="bold",
+        y=0.985,
+    )
+    fig.text(
+        0.5,
+        0.01,
+        "Note: Pure isoenzyme (OR-only) genes (n=260) never yield single-knockout FBA essentiality (model+ = 0), making Precision undefined ('NA') and Recall = 0.00.",
+        ha="center",
+        va="bottom",
+        fontsize=8.3,
+        color="#475569",
+        style="italic",
+    )
+    out = _save_figure(fig, png_output, svg_output)
+    plt.close(fig)
+    return out
+
+
+def plot_operon_polarity_analysis(
+    polarity_summary_csv: Path | str,
+    png_output: Path | str,
+    svg_output: Path | str | None = None,
+) -> tuple[Path, Path | None]:
+    """Visualize downstream co-directional essential neighbor enrichment and gap sensitivity."""
+    plt = _configure_matplotlib()
+    import numpy as np
+
+    rows = _read_csv_rows(
+        polarity_summary_csv,
+        [
+            "condition",
+            "intergenic_threshold",
+            "is_primary_threshold",
+            "stratum",
+            "n_genes",
+            "flagged_count",
+            "flagged_proportion",
+            "ci95_low",
+            "ci95_high",
+            "fisher_odds_ratio",
+            "fisher_p_value",
+        ],
+    )
+
+    primary = [r for r in rows if r["is_primary_threshold"] == "True"]
+    if not primary:
+        raise ValueError(f"No primary threshold rows found in {polarity_summary_csv}")
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 6.2))
+    fig.subplots_adjust(left=0.14, right=0.98, top=0.86, bottom=0.20, wspace=0.26)
+
+    # Panel A: Stratified comparison at <= 100 bp
+    strata = [
+        ("disagree_model_dispensable_exp_defect", "Model Dispensable /\nExp. Strong Defect\n(Discordant)"),
+        ("agree_non_essential", "Agree Non-Essential\n(Model-Dispensable\nControl)"),
+        ("all_non_discordant", "All Non-Discordant\nMatched Genes"),
+        ("agree_essential", "Agree Essential\n(Operon Co-Essentiality\nContext)"),
+    ]
+    by_cond_strat: dict[tuple[str, str], dict[str, str]] = {
+        (r["condition"], r["stratum"]): r for r in primary
+    }
+
+    y = np.arange(len(strata))
+    h = 0.35
+    for idx_c, (cond, col, lbl) in enumerate([
+        ("LB_aerobic", "#0072B2", "LB_aerobic"),
+        ("M9_glucose_aerobic", "#E69F00", "M9_glucose_aerobic"),
+    ]):
+        off = -h / 2 if idx_c == 0 else h / 2
+        pcts, err_lo, err_hi = [], [], []
+        for skey, _ in strata:
+            rec = by_cond_strat[(cond, skey)]
+            p = 100.0 * float(rec["flagged_proportion"])
+            lo = 100.0 * float(rec["ci95_low"])
+            hi = 100.0 * float(rec["ci95_high"])
+            pcts.append(p)
+            err_lo.append(max(0.0, p - lo))
+            err_hi.append(max(0.0, hi - p))
+
+        bars = ax1.barh(
+            y + off,
+            pcts,
+            height=h,
+            xerr=[err_lo, err_hi],
+            color=col,
+            edgecolor="#1F2937",
+            linewidth=0.6,
+            capsize=3,
+            label=lbl,
+        )
+        for yi, (bar, (skey, _)) in enumerate(zip(bars, strata)):
+            rec = by_cond_strat[(cond, skey)]
+            val = pcts[yi]
+            hi = err_hi[yi]
+            k_cnt = int(rec["flagged_count"])
+            n_tot = int(rec["n_genes"])
+            ax1.text(
+                val + hi + 1.2,
+                bar.get_y() + bar.get_height() / 2,
+                f"{val:.1f}% ({k_cnt}/{n_tot})",
+                va="center",
+                ha="left",
+                fontsize=8.0,
+                color="#0F172A",
+            )
+
+    # Fisher exact callout box for discordant vs agree_non_essential
+    lb_disc = by_cond_strat[("LB_aerobic", "disagree_model_dispensable_exp_defect")]
+    m9_disc = by_cond_strat[("M9_glucose_aerobic", "disagree_model_dispensable_exp_defect")]
+    ax1.text(
+        0.97,
+        0.53,
+        f"Discordant vs. Agree Non-Essential:\n"
+        f"LB: OR = {float(lb_disc['fisher_odds_ratio']):.1f}, p = {lb_disc['fisher_p_value']}\n"
+        f"M9: OR = {float(m9_disc['fisher_odds_ratio']):.1f}, p = {m9_disc['fisher_p_value']}",
+        transform=ax1.transAxes,
+        ha="right",
+        va="center",
+        fontsize=8.1,
+        bbox={"boxstyle": "round,pad=0.4", "facecolor": "#F8FAFC", "edgecolor": "#94A3B8"},
+    )
+
+    ax1.set_yticks(y)
+    ax1.set_yticklabels([lbl for _, lbl in strata], fontsize=8.8)
+    ax1.invert_yaxis()
+    ax1.set_xlim(0, 65)
+    ax1.set_xlabel("Genes with Downstream Same-Strand Essential Neighbor <= 100 bp (%)")
+    ax1.set_title("A. Genomic-Context Polarity Indicator (95% Wilson CI)", loc="left", pad=10)
+    ax1.grid(axis="x", alpha=0.25, linestyle="--")
+    ax1.legend(loc="upper right", bbox_to_anchor=(0.98, 0.73), fontsize=8.5, frameon=True, edgecolor="#CBD5E1")
+
+    # Panel B: Threshold sensitivity curve across <= 50, <= 100, <= 150, any_same_strand
+    gap_order = ["<= 50 bp", "<= 100 bp", "<= 150 bp", "any_same_strand"]
+    gap_labels = ["<= 50 bp", "<= 100 bp\n(primary)", "<= 150 bp", "Any same-\nstrand"]
+    by_cond_gap_stratum = {
+        (r["condition"], r["intergenic_threshold"], r["stratum"]): r for r in rows
+    }
+    x = np.arange(len(gap_order))
+    series = [
+        ("LB_aerobic", "disagree_model_dispensable_exp_defect", "LB: Discordant (n=65)", "#0072B2", "-o"),
+        ("M9_glucose_aerobic", "disagree_model_dispensable_exp_defect", "M9: Discordant (n=69)", "#E69F00", "-s"),
+        ("LB_aerobic", "agree_non_essential", "LB: Agree Non-Essential (n=1,053)", "#0072B2", "--o"),
+        ("M9_glucose_aerobic", "agree_non_essential", "M9: Agree Non-Essential (n=960)", "#E69F00", "--s"),
+    ]
+    for cond, strat, lbl, col, fmt in series:
+        ys = [100.0 * float(by_cond_gap_stratum[(cond, g, strat)]["flagged_proportion"]) for g in gap_order]
+        ax2.plot(x, ys, fmt, color=col, linewidth=1.8, markersize=6, label=lbl)
+        if "Discordant" in lbl:
+            for xi, yv in zip(x, ys):
+                offset_y = 1.6 if cond == "LB_aerobic" else -2.8
+                ax2.text(xi, yv + offset_y, f"{yv:.1f}%", ha="center", fontsize=8.0, color=col, fontweight="bold")
+
+    ax2.axvline(1.0, color="#64748B", linestyle=":", linewidth=1.1)
+    ax2.set_xticks(x)
+    ax2.set_xticklabels(gap_labels, fontsize=8.8)
+    ax2.set_ylim(-2, 46)
+    ax2.set_ylabel("Flagged Proportion (%)")
+    ax2.set_xlabel("Intergenic Distance Threshold (Same-Strand Downstream Locus)")
+    ax2.set_title("B. Sensitivity to Intergenic Distance Cutoff", loc="left", pad=10)
+    ax2.grid(alpha=0.25, linestyle="--")
+    ax2.legend(loc="upper left", fontsize=8.1, frameon=True, edgecolor="#CBD5E1")
+
+    fig.suptitle(
+        "Quantitative Operon-Polarity Risk Audit Across Matched Model-vs-CRISPRi Genes",
+        fontsize=12.6,
+        fontweight="bold",
+        y=0.98,
+    )
+    fig.text(
+        0.5,
+        0.01,
+        "Caveat: A same-strand downstream strong-defect neighbor indicates a potential CRISPRi polarity risk factor, not experimentally confirmed operon membership or causal polarity.",
+        ha="center",
+        va="bottom",
+        fontsize=8.2,
+        color="#475569",
+        style="italic",
+    )
+    out = _save_figure(fig, png_output, svg_output)
+    plt.close(fig)
+    return out
+
+
+def generate_all_summary_figures(repo_root: Path | str | None = None) -> dict[str, tuple[Path, Path | None]]:
+    """Reproduce all publication summary figures (PNG + SVG) strictly from validated CSVs."""
+    root = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[3]
+    nbr_table = root / "results/tables/unknown_gene_neighborhood.csv"
+
+    outputs: dict[str, tuple[Path, Path | None]] = {
         "knockout_sweep_summary": plot_knockout_sweep_summary(
             summary_csv=root / "results/tables/knockout_phenotype_summary.csv",
             png_output=root / "results/figures/overview/knockout_sweep_summary.png",
@@ -940,11 +1295,29 @@ def generate_all_summary_figures(repo_root: Path | str | None = None) -> dict[st
         ),
         "unknown_gene_profiles": plot_unknown_gene_profiles(
             evidence_csv=root / "results/tables/unknown_gene_evidence.csv",
-            genes_csv=root / "data/processed/mg1655_genes.csv",
-            lb_csv=root / "data/processed/rousset_mg1655_lb.csv",
-            m9_csv=root / "data/processed/rousset_mg1655_m9_glucose.csv",
+            genes_csv=None if nbr_table.is_file() else (root / "data/processed/mg1655_genes.csv"),
+            lb_csv=None if nbr_table.is_file() else (root / "data/processed/rousset_mg1655_lb.csv"),
+            m9_csv=None if nbr_table.is_file() else (root / "data/processed/rousset_mg1655_m9_glucose.csv"),
+            neighborhood_csv=nbr_table if nbr_table.is_file() else None,
             png_output=root / "results/figures/unknown_genes/unknown_gene_profiles.png",
             svg_output=root / "results/figures/unknown_genes/unknown_gene_profiles.svg",
         ),
     }
+
+    gpr_csv = root / "results/tables/gpr_category_evaluation.csv"
+    if gpr_csv.is_file():
+        outputs["gpr_category_performance"] = plot_gpr_category_performance(
+            gpr_eval_csv=gpr_csv,
+            png_output=root / "results/figures/overview/gpr_category_performance.png",
+            svg_output=root / "results/figures/overview/gpr_category_performance.svg",
+        )
+
+    pol_csv = root / "results/tables/operon_polarity_summary.csv"
+    if pol_csv.is_file():
+        outputs["operon_polarity_analysis"] = plot_operon_polarity_analysis(
+            polarity_summary_csv=pol_csv,
+            png_output=root / "results/figures/overview/operon_polarity_analysis.png",
+            svg_output=root / "results/figures/overview/operon_polarity_analysis.svg",
+        )
+
     return outputs

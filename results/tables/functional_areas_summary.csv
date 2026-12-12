@@ -1,0 +1,13 @@
+functional_area,reaction_count,basis,verified_landmarks
+Central carbon metabolism (combined core subsystems),72,"Curated subsystems: Glycolysis/Gluconeogenesis, PPP, Pyruvate, TCA, Anaplerotic, Glyoxylate",HEX1;PFK;G6PDH2r;PDH;CS;MDH
+Glycolysis / Gluconeogenesis,23,Subsystem 'Glycolysis/Gluconeogenesis',HEX1;PGI;PFK;FBA;TPI;GAPD;PGK;PGM;ENO;PYK
+Pentose phosphate pathway,12,Subsystem 'Pentose Phosphate Pathway',G6PDH2r;PGL;GND;RPE;RPI;TKT1;TKT2;TALA
+Entner-Doudoroff pathway,2,"Direct reaction verification (EDD, EDA); grouped under Pentose Phosphate Pathway",EDD;EDA
+Pyruvate metabolism,10,Subsystem 'Pyruvate Metabolism',PDH;PFL;LDH_D;PPS
+TCA cycle (Citric Acid Cycle),14,Subsystem 'Citric Acid Cycle',CS;ACONTa;ACONTb;ICDHyr;AKGDH;SUCOAS;SUCDi;FUM;MDH
+Energy metabolism (Oxidative Phosphorylation),52,Subsystem 'Oxidative Phosphorylation',NADH16pp;CYTBO3_4pp;CYTBDpp;ATPS4rpp
+Amino acid metabolism / biosynthesis,176,10 curated amino-acid metabolism subsystems,ASPK;THRS;GLNS;TRPS1
+Nucleotide metabolism,179,Subsystems 'Nucleotide Salvage Pathway' + 'Purine and Pyrimidine Biosynthesis',ADK1;GLUPRT;PRPPS;TMDS
+Transport reactions (multi-compartment / SBO:0000185),833,Non-boundary reactions spanning >1 compartment or annotated SBO:0000185,GLCptspp;O2tpp;H2Otpp;NH4tpp
+Exchange reactions,331,"COBRApy model.exchanges (extracellular boundary reactions, SBO:0000627)",EX_glc__D_e;EX_o2_e;EX_nh4_e;EX_pi_e
+Biomass and maintenance functions,4,Subsystem 'Biomass and maintenance functions' / SBO:0000629 biomass reactions,BIOMASS_Ec_iML1515_core_75p37M;BIOMASS_Ec_iML1515_WT_75p37M;ATPM

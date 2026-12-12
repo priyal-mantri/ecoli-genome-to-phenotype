@@ -1,0 +1,11 @@
+target_locus_tag,target_gene_symbol,locus_tag,gene_symbol,start,end,strand,gap_bp_to_target,in_iml1515,exp_lb_score,exp_m9_score,product
+b2948,yqgE,b2946,rsmE,3091134,3091865,+,1071,False,-0.1084,0.3573,16S rRNA m(3)U1498 methyltransferase
+b2948,yqgE,b2947,gshB,3091878,3092828,+,108,True,-0.3628,0.8158,glutathione synthetase
+b2948,yqgE,b2948,yqgE,3092937,3093500,+,0,False,-5.9741,-2.7972,DUF179 domain-containing protein YqgE
+b2948,yqgE,b2949,yqgF,3093500,3093916,+,0,False,-4.9458,-3.0497,ribonuclease H-like domain-containing nuclease
+b2948,yqgE,b2950,yggR,3094100,3095080,-,599,False,0.0007,0.3422,Type II/IV secretion system family protein
+b0631,ybeD,b0629,ybeF,660425,661378,-,1000,False,NA,NA,putative DNA-binding transcriptional regulator YbeF
+b0631,ybeD,b0630,lipB,661637,662278,-,100,True,-2.2335,-1.7127,lipoyl(octanoyl) transferase
+b0631,ybeD,b0631,ybeD,662379,662642,-,0,False,-3.2975,0.0033,DUF493 domain-containing protein YbeD
+b0631,ybeD,b0632,dacA,662752,663963,-,109,True,0.0165,-0.9179,D-alanyl-D-alanine carboxypeptidase DacA
+b0631,ybeD,b0633,rlpA,664102,665190,-,1459,False,0.0725,-0.5045,rare lipoprotein RlpA

@@ -1,0 +1,338 @@
+locus_tag,gene_symbol,product,strand,start,end,length_bp,protein_length_aa_est,in_iml1515,exp_lb_usable,exp_m9_usable,exp_lb_score,exp_m9_score,exp_min_score,has_strong_defect_lt_minus3,downstream_same_strand_gene,downstream_neighbor_defect_lt_minus3,screening_notes,candidate_rank
+b2187,yejL,DUF1414 domain-containing protein YejL,+,2284129,2284356,228,75,False,True,True,-8.9071,-8.8489,-8.9071,True,b2188 (lapC),True,Co-directional downstream essential neighbor b2188 (lapC); possible polarity; Short peptide (<80 aa),1
+b2948,yqgE,DUF179 domain-containing protein YqgE,+,3092937,3093500,564,187,False,True,True,-5.9741,-2.7972,-5.9741,True,b2949 (yqgF),True,Co-directional downstream essential neighbor b2949 (yqgF); possible polarity,2
+b2941,yqgD,DUF2684 domain-containing protein YqgD,-,3086399,3086650,252,83,False,True,True,-0.4471,-5.3729,-5.3729,True,,False,InterPro AntiFam ANF00069 flag (potential non-coding regulatory artifact),3
+b1088,yceD,DUF177 domain-containing protein YceD,+,1146794,1147315,522,173,False,True,True,-4.5525,-1.3078,-4.5525,True,b1089 (rpmF),True,UniProtKB curated FUNCTION present (partially characterized despite DUF label); Co-directional downstream essential neighbor b1089 (rpmF); possible polarity,4
+b0024,yaaY,DUF2575 domain-containing protein YaaY,+,21181,21399,219,72,False,True,True,-4.2455,-3.7697,-4.2455,True,b0025 (ribF),True,Co-directional downstream essential neighbor b0025 (ribF); possible polarity; Short peptide (<80 aa),5
+b0631,ybeD,DUF493 domain-containing protein YbeD,-,662379,662642,264,87,False,True,True,-3.2975,0.0033,-3.2975,True,b0630 (lipB),False,,6
+b1085,yceQ,DUF2655 domain-containing protein YceQ,+,1144502,1144822,321,106,False,True,True,-0.5754,-2.1968,-2.1968,False,b1086 (rluC),False,,7
+b4685,yrbN,uncharacterized protein YrbN,-,3307853,3307933,81,26,False,True,True,-1.6875,0.8164,-1.6875,False,b3162 (deaD),False,Short peptide (<80 aa),8
+b3810,yigA,DUF484 domain-containing protein YigA,+,3995583,3996290,708,235,False,True,True,-0.9814,-0.6189,-0.9814,False,b3811 (xerC),False,,9
+b2144,sanA,DUF218 domain-containing protein SanA,+,2232878,2233597,720,239,False,True,True,-0.0435,-0.931,-0.931,False,b2145 (yeiS),False,,10
+b3999,yjaG,DUF416 domain-containing protein YjaG,+,4199504,4200094,591,196,False,True,True,-0.8471,0.1614,-0.8471,False,b4000 (hupA),False,,11
+b3107,yhaL,uncharacterized protein YhaL,+,3255043,3255207,165,54,False,True,True,-0.7948,0.2118,-0.7948,False,,False,Short peptide (<80 aa),12
+b4596,yciZ,UPF0509 family protein YciZ,-,1344436,1344609,174,57,False,True,True,-0.4424,-0.7931,-0.7931,False,b1284 (yciT),False,Short peptide (<80 aa),13
+b3676,yidH,DUF202 domain-containing inner membrane protein YidH,-,3855960,3856307,348,115,False,True,True,-0.7737,-0.2067,-0.7737,False,b3675 (yidG),False,,14
+b4567,yjjZ,DUF1435 domain-containing protein YjjZ,+,4605804,4606040,237,78,False,True,True,0.264,-0.6965,-0.6965,False,,False,Short peptide (<80 aa),15
+b2225,yfaP,DUF2135 domain-containing protein YfaP,-,2327367,2328143,777,258,False,True,True,-0.6611,-0.0026,-0.6611,False,,False,,16
+b4604,yojO,uncharacterized protein YojO,+,2303606,2303770,165,54,False,True,True,-0.5236,-0.3288,-0.5236,False,b2209 (eco),False,Short peptide (<80 aa),17
+b4542,yohO,UPF0387 family protein YohO,+,2215657,2215764,108,35,False,True,True,-0.5235,-0.0884,-0.5235,False,,False,Short peptide (<80 aa),18
+b4595,yciY,uncharacterized protein YciY,+,1308788,1308961,174,57,False,True,True,0.0317,-0.4849,-0.4849,False,,False,Short peptide (<80 aa),19
+b2956,yggM,DUF1202 domain-containing protein YggM,-,3098558,3099565,1008,335,False,True,True,-0.2559,-0.4661,-0.4661,False,,False,,20
+b1104,ycfL,DUF1425 domain-containing protein YcfL,+,1162247,1162624,378,125,False,True,True,-0.1141,-0.4344,-0.4344,False,b1105 (lpoB),False,,21
+b4402,yjjY,uncharacterized protein YjjY,+,4640402,4640542,141,46,False,True,True,-0.4341,-0.0486,-0.4341,False,b4824 (ytjE),False,Short peptide (<80 aa),22
+b1648,ydhL,DUF1289 domain-containing protein YdhL,-,1725681,1725920,240,79,False,True,True,-0.0905,-0.4018,-0.4018,False,b1647 (ydhF),False,Short peptide (<80 aa),23
+b3920,yiiQ,DUF1454 domain-containing protein YiiQ,-,4111615,4112214,600,199,False,True,True,-0.0314,-0.3808,-0.3808,False,b3919 (tpiA),True,Co-directional downstream essential neighbor b3919 (tpiA); possible polarity,24
+b3554,yiaF,DUF3053 domain-containing protein YiaF,-,3718334,3719044,711,236,False,True,True,-0.3652,0.0819,-0.3652,False,,False,,25
+b0050,apaG,DUF525 domain-containing protein ApaG,-,51229,51606,378,125,False,True,True,-0.3603,-0.0645,-0.3603,False,b0049 (apaH),False,,26
+b2272,yfbM,DUF1877 domain-containing protein YfbM,+,2386934,2387437,504,167,False,True,True,-0.1388,-0.3515,-0.3515,False,,False,,27
+b3587,yiaW,DUF3302 domain-containing protein YiaW,-,3754105,3754428,324,107,False,True,True,-0.3291,0.2325,-0.3291,False,b3586 (yiaV),False,,28
+b1836,yebV,DUF1480 domain-containing protein YebV,+,1921780,1922016,237,78,False,True,True,-0.0004,-0.2866,-0.2866,False,b1837 (yebW),False,Short peptide (<80 aa),29
+b1604,ydgH,DUF1471 domain-containing protein YdgH,+,1678427,1679371,945,314,False,True,True,-0.2707,-0.0122,-0.2707,False,b1605 (ydgI),False,,30
+b0445,ybaE,uncharacterized protein YbaE,-,465612,467312,1701,566,False,True,True,-0.0188,-0.2687,-0.2687,False,b0444 (queC),False,,31
+b1058,yceO,DUF2770 domain-containing protein YceO,-,1119307,1119447,141,46,False,True,True,-0.0071,-0.2672,-0.2672,False,b1057 (yceJ),False,Short peptide (<80 aa),32
+b3002,yqhA,UPF0114 family protein YqhA,-,3148977,3149471,495,164,False,True,True,-0.2666,0.0558,-0.2666,False,,False,,33
+b2807,ygdD,DUF423 domain-containing inner membrane protein YgdD,-,2941236,2941631,396,131,False,True,True,-0.2547,-0.0302,-0.2547,False,b2806 (rlmM),False,,34
+b2876,yqeC,uncharacterized protein YqeC,-,3014287,3015057,771,256,False,True,True,-0.2538,-0.1595,-0.2538,False,b2875 (yqeB),False,,35
+b2230,yfaA,DUF2138 domain-containing protein YfaA,-,2334956,2336644,1689,562,False,True,True,-0.1717,-0.2306,-0.2306,False,b2229 (yfaT),False,,36
+b1915,yecF,DUF2594 domain-containing protein YecF,+,1995818,1996042,225,74,False,True,True,0.0252,-0.2238,-0.2238,False,,False,Short peptide (<80 aa),37
+b3602,yibL,DUF2810 domain-containing protein YibL,+,3776665,3777027,363,120,False,True,True,-0.217,-0.0854,-0.217,False,b3603 (lldP),False,,38
+b1825,yebO,uncharacterized protein YebO,-,1908261,1908548,288,95,False,True,True,-0.0617,-0.2114,-0.2114,False,b1824 (yobF),False,,39
+b2792,yqcC,DUF446 domain-containing protein YqcC,-,2923784,2924113,330,109,False,True,True,-0.2019,-0.034,-0.2019,False,b2791 (truC),False,,40
+b3362,yhfG,DUF2559 domain-containing protein YhfG,-,3491453,3491620,168,55,False,True,True,-0.0981,-0.1978,-0.1978,False,b3361 (fic),False,Short peptide (<80 aa),41
+b1784,yeaH,DUF444 domain-containing protein YeaH,+,1868955,1870238,1284,427,False,True,True,-0.1921,-0.0532,-0.1921,False,b1785 (cdgI),False,,42
+b0319,yahE,DUF2877 domain-containing protein YahE,+,335925,336788,864,287,False,True,True,-0.0729,-0.1852,-0.1852,False,b0320 (yahF),False,,43
+b0379,yaiY,DUF2755 domain-containing inner membrane protein YaiY,-,399025,399333,309,102,False,True,True,-0.0693,-0.177,-0.177,False,,False,,44
+b4536,yobH,uncharacterized protein YobH,+,1908925,1909164,240,79,False,True,True,0.1436,-0.177,-0.177,False,,False,Short peptide (<80 aa),45
+b0308,ykgG,DUF162 domain-containing lactate utilization protein YkgG,+,323758,324453,696,231,True,True,True,-0.1757,0.1431,-0.1757,False,,False,,46
+b3698,yidB,DUF937 domain-containing protein YidB,-,3877067,3877465,399,132,False,True,True,0.0304,-0.1746,-0.1746,False,b3697 (yidA),False,,47
+b3293,yhdN,DUF1992 domain-containing protein YhdN,-,3439141,3439509,369,122,False,True,True,-0.1705,0.0215,-0.1705,False,b3292 (zntR),False,,48
+b2958,yggN,DUF2884 domain-containing protein YggN,-,3100904,3101623,720,239,False,True,True,0.0838,-0.1702,-0.1702,False,b2957 (ansB),False,,49
+b1820,yobD,DUF986 domain-containing inner membrane protein YobD,+,1904801,1905259,459,152,False,True,True,-0.1664,0.0116,-0.1664,False,b1821 (mntP),False,,50
+b2824,ygdB,DUF2509 domain-containing protein YgdB,-,2962749,2963156,408,135,False,True,True,-0.1623,0.2258,-0.1623,False,b2823 (ppdC),False,,51
+b0329,yahO,DUF1471 domain-containing protein YahO,+,346484,346759,276,91,False,True,True,-0.0038,-0.1611,-0.1611,False,,False,,52
+b1431,ydcL,DUF3313 domain-containing lipoprotein YdcL,+,1502457,1503125,669,222,False,True,True,-0.144,-0.1539,-0.1539,False,,False,,53
+b1067,yceH,DUF480 domain-containing protein YceH,+,1126157,1126804,648,215,False,True,True,-0.001,-0.1468,-0.1468,False,b1068 (yceM),False,,54
+b3922,yiiS,DUF406 domain-containing protein YiiS,+,4112967,4113266,300,99,False,True,True,-0.1449,0.1075,-0.1449,False,b3923 (uspD),False,,55
+b0163,yaeH,DUF3461 domain-containing protein YaeH,-,183709,184095,387,128,False,True,True,-0.1406,-0.0055,-0.1406,False,,False,,56
+b4522,ymiA,uncharacterized protein YmiA,+,1335148,1335288,141,46,False,True,True,-0.1398,-0.0126,-0.1398,False,b4523 (yciX),False,Short peptide (<80 aa),57
+b4523,yciX,uncharacterized protein YciX,+,1335291,1335458,168,55,False,True,True,-0.0422,-0.1377,-0.1377,False,b4741 (ymiC),False,Short peptide (<80 aa),58
+b0520,ylbF,DUF2877 domain-containing protein YlbF,+,549627,550442,816,271,False,True,True,-0.1354,0.1099,-0.1354,False,b0521 (ybcF),False,,59
+b3467,yhhM,DUF2500 domain-containing protein YhhM,-,3605251,3605610,360,119,False,True,True,-0.1344,-0.0751,-0.1344,False,,False,,60
+b0013,yaaI,DUF2541 domain-containing protein YaaI,-,11382,11786,405,134,False,True,True,-0.1334,0.0877,-0.1334,False,,False,,61
+b0354,yaiL,DUF2058 domain-containing protein YaiL,+,376772,377311,540,179,False,True,True,-0.1317,0.0573,-0.1317,False,,False,,62
+b4535,yniD,uncharacterized protein YniD,+,1805165,1805272,108,35,False,True,True,-0.1313,0.0683,-0.1313,False,,False,Short peptide (<80 aa),63
+b1868,yecE,DUF72 domain-containing protein YecE,+,1951395,1952213,819,272,False,True,True,-0.0492,-0.1295,-0.1295,False,b1869 (yecN),False,,64
+b2603,yfiR,DUF4154 domain-containing protein YfiR,+,2741875,2742393,519,172,False,True,True,-0.1291,0.0522,-0.1291,False,b2604 (dgcN),False,,65
+b3033,yqiB,DUF1249 domain-containing protein YqiB,-,3176858,3177280,423,140,False,True,True,-0.1272,-0.0159,-0.1272,False,b3032 (cpdA),False,,66
+b0190,yaeQ,uncharacterized protein YaeQ,+,214291,214836,546,181,False,True,True,-0.1268,-0.1262,-0.1268,False,b0191 (arfB),False,,67
+b3077,ebgC,DUF386 domain-containing evolved beta-D-galactosidase subunit beta,+,3225722,3226171,450,149,False,True,True,-0.1248,-0.0614,-0.1248,False,b3078 (ygjI),False,,68
+b4551,yheV,DUF2387 domain-containing protein YheV,-,3478592,3478792,201,66,False,True,True,-0.1176,0.3265,-0.1176,False,b3349 (slyD),False,Short peptide (<80 aa),69
+b4598,yncL,uncharacterized protein YncL,-,1517099,1517194,96,31,False,True,True,-0.1155,-0.0992,-0.1155,False,,False,Short peptide (<80 aa),70
+b0850,ybjC,DUF1418 domain-containing protein YbjC,+,890913,891200,288,95,False,True,True,-0.1152,-0.0467,-0.1152,False,b0851 (nfsA),False,,71
+b1839,yebY,DUF2511 domain-containing protein YebY,-,1923365,1923706,342,113,False,True,True,-0.1143,0.0942,-0.1143,False,b4433 (sdsR),False,,72
+b1793,yoaF,DUF333 domain-containing lipoprotein YoaF,-,1877278,1877532,255,84,False,True,True,-0.0706,-0.1136,-0.1136,False,,False,,73
+b0468,ybaN,DUF454 domain-containing inner membrane protein YbaN,+,490882,491259,378,125,False,True,True,-0.0584,-0.1134,-0.1134,False,b0469 (apt),False,,74
+b0802,ybiJ,DUF1471 domain-containing protein YbiJ,-,837665,837925,261,86,False,True,True,-0.113,0.0602,-0.113,False,,False,,75
+b4252,tabA,DUF386 domain-containing toxin-antitoxin biofilm protein TabA,+,4474862,4475314,453,150,False,True,True,-0.0126,-0.1115,-0.1115,False,b4253 (yjgL),False,,76
+b1846,yebE,DUF533 domain-containing inner membrane protein YebE,-,1929048,1929707,660,219,False,True,True,-0.1113,-0.0613,-0.1113,False,b1845 (ptrB),False,,77
+b1322,ycjF,DUF697 domain-containing inner membrane protein YcjF,+,1385511,1386572,1062,353,False,True,True,-0.111,-0.0431,-0.111,False,b1323 (tyrR),False,,78
+b1810,yoaC,DUF1889 domain-containing protein YoaC,+,1894133,1894432,300,99,False,True,True,-0.052,-0.1101,-0.1101,False,,False,,79
+b4684,yqfG,uncharacterized protein YqfG,+,3032817,3032942,126,41,False,True,True,-0.0756,-0.1069,-0.1069,False,,False,Short peptide (<80 aa),80
+b1423,ydcJ,DUF1338 domain-containing protein YdcJ,+,1495288,1496631,1344,447,False,True,True,-0.0524,-0.1063,-0.1063,False,b1424 (opgD),False,,81
+b4060,yjcB,uncharacterized protein YjcB,-,4274760,4275041,282,93,False,True,True,-0.104,-0.0765,-0.104,False,,False,,82
+b4572,ylbE,DUF1116 domain-containing protein YlbE,+,548357,549616,1260,419,False,True,True,0.0917,-0.1006,-0.1006,False,b0520 (ylbF),False,,83
+b3257,yhdT,DUF997 domain-containing protein YhdT,+,3407375,3407617,243,80,False,True,True,-0.1004,-0.0395,-0.1004,False,b3258 (panF),False,,84
+b3921,yiiR,DUF805 domain-containing protein YiiR,+,4112315,4112755,441,146,False,True,True,-0.0978,-0.0125,-0.0978,False,b3922 (yiiS),False,,85
+b1332,ynaJ,DUF2534 domain-containing protein YnaJ,+,1397365,1397622,258,85,False,True,True,-0.0975,0.0498,-0.0975,False,,False,,86
+b0602,ybdN,putative PAPS reductase/DUF3440 domain-containing protein YbdN,-,635349,636569,1221,406,False,True,True,0.0686,-0.0942,-0.0942,False,b0601 (ybdM),False,,87
+b3944,yijF,DUF1287 domain-containing protein YijF,-,4137040,4137657,618,205,False,True,True,-0.091,-0.0921,-0.0921,False,,False,,88
+b1906,yecH,DUF2492 domain-containing protein YecH,-,1989251,1989490,240,79,False,True,True,-0.0891,0.0521,-0.0891,False,,False,Short peptide (<80 aa),89
+b0865,ybjP,DUF3828 domain-containing lipoprotein YbjP,-,903952,904467,516,171,False,True,True,-0.0882,-0.0011,-0.0882,False,b0864 (artP),False,,90
+b2998,yghW,DUF2623 domain-containing protein YghW,-,3146450,3146737,288,95,False,True,True,-0.0878,-0.0213,-0.0878,False,b2997 (hybO),False,,91
+b3858,yihD,DUF1040 domain-containing protein YihD,+,4042069,4042338,270,89,False,True,True,-0.0871,0.1096,-0.0871,False,b3859 (srkA),False,,92
+b2466,ypfG,DUF1176 domain-containing protein YpfG,-,2581734,2582777,1044,347,False,True,True,-0.0216,-0.0855,-0.0855,False,,False,,93
+b0580,ybdJ,DUF1158 domain-containing protein YbdJ,-,605951,606199,249,82,False,True,True,-0.0854,-0.0174,-0.0854,False,b0579 (ybdF),False,,94
+b2475,ypfJ,uncharacterized protein YpfJ,-,2595874,2596737,864,287,False,True,True,-0.0631,-0.0797,-0.0797,False,b2474 (tmcA),False,,95
+b1626,ydgK,DUF2569 domain-containing inner membrane protein YdgK,+,1705250,1705690,441,146,False,True,True,-0.0795,-0.0661,-0.0795,False,b1627 (rsxA),False,,96
+b3598,yibI,DUF3302 domain-containing protein YibI,-,3771382,3771744,363,120,False,True,True,-0.073,-0.0786,-0.0786,False,b3597 (yibH),False,,97
+b1248,yciU,DUF440 domain-containing protein YciU,-,1306821,1307150,330,109,False,True,True,-0.0555,-0.0772,-0.0772,False,,False,,98
+b3098,yqjD,ribosome- and membrane-associated DUF883 domain-containing protein YqjD,+,3249375,3249680,306,101,False,True,True,0.0791,-0.077,-0.077,False,b3099 (yqjE),False,,99
+b3964,yijD,DUF1422 domain-containing inner membrane protein YijD,+,4161771,4162130,360,119,False,True,True,-0.0766,0.1509,-0.0766,False,,False,,100
+b2952,yggT,uncharacterized protein YggT,+,3095820,3096386,567,188,False,True,True,-0.0746,0.0239,-0.0746,False,b2953 (yggU),False,,101
+b1672,ydhW,uncharacterized protein YdhW,-,1751077,1751724,648,215,False,True,True,-0.0712,0.0022,-0.0712,False,b1671 (ydhX),False,,102
+b1797,yeaR,DUF1971 domain-containing protein YeaR,-,1879589,1879948,360,119,False,True,True,-0.0591,-0.0688,-0.0688,False,b1796 (yoaG),False,,103
+b0806,mcbA,DUF1471 domain-containing protein McbA,-,841796,842056,261,86,False,True,True,-0.0661,-0.0172,-0.0661,False,b0805 (fiu),False,,104
+b2833,ygdR,DUF903 domain-containing lipoprotein YgdR,+,2971271,2971489,219,72,False,True,True,-0.0658,0.1181,-0.0658,False,b2834 (tas),False,Short peptide (<80 aa),105
+b1685,ydiH,uncharacterized protein YdiH,-,1764934,1765122,189,62,False,True,True,-0.0574,-0.0635,-0.0635,False,b4430 (rydB),False,Short peptide (<80 aa),106
+b2343,yfcZ,DUF406 domain-containing protein YfcZ,-,2460650,2460934,285,94,False,True,True,0.0288,-0.0629,-0.0629,False,b2342 (fadI),False,,107
+b4121,yjdF,DUF2238 domain-containing inner membrane protein YjdF,-,4344929,4345558,630,209,False,True,True,-0.018,-0.0628,-0.0628,False,,False,,108
+b1321,ycjX,DUF463 domain-containing protein YcjX,+,1384117,1385514,1398,465,False,True,True,0.0926,-0.062,-0.062,False,b1322 (ycjF),False,,109
+b1796,yoaG,DUF1869 domain-containing protein YoaG,-,1879403,1879585,183,60,False,True,True,-0.0271,-0.0614,-0.0614,False,b1795 (yeaQ),False,Short peptide (<80 aa),110
+b3013,yqhG,DUF3828 domain-containing protein YqhG,+,3157650,3158576,927,308,False,True,True,0.0229,-0.061,-0.061,False,b3014 (yqhH),False,,111
+b3280,yrdB,DUF1488 domain-containing protein YrdB,-,3429766,3430023,258,85,False,True,True,-0.0598,0.1345,-0.0598,False,,False,,112
+b1643,ydhI,DUF1656 domain-containing protein YdhI,+,1721025,1721261,237,78,False,True,True,0.0477,-0.0596,-0.0596,False,b1644 (ydhJ),False,Short peptide (<80 aa),113
+b4555,yicS,uncharacterized protein YicS,+,3840215,3840508,294,97,False,True,True,-0.0592,-0.0409,-0.0592,False,,False,,114
+b0699,ybfA,DUF2517 domain-containing protein YbfA,+,729134,729340,207,68,False,True,True,-0.0592,-0.0342,-0.0592,False,b0700 (rhsC),False,Short peptide (<80 aa),115
+b2377,yfdY,DUF2545 domain-containing protein YfdY,-,2495050,2495292,243,80,False,True,True,0.1991,-0.0587,-0.0587,False,,False,,116
+b2922,yggE,DUF541 domain-containing protein YggE,-,3067340,3068080,741,246,False,True,True,0.0445,-0.058,-0.058,False,b2921 (srsR),False,,117
+b4184,yjfL,DUF350 domain-containing inner membrane protein YjfL,+,4411979,4412377,399,132,False,True,True,0.0489,-0.0542,-0.0542,False,b4185 (yjfM),False,,118
+b2390,ypeC,DUF2502 domain-containing protein YpeC,+,2511001,2511327,327,108,False,True,True,0.066,-0.0535,-0.0535,False,,False,,119
+b2145,yeiS,DUF2542 domain-containing protein YeiS,+,2233600,2233839,240,79,False,True,True,-0.0526,0.084,-0.0526,False,b2146 (preT),False,Short peptide (<80 aa),120
+b4144,yjeI,DUF4156 domain-containing lipoprotein YjeI,+,4372809,4373162,354,117,False,True,True,0.0125,-0.051,-0.051,False,,False,,121
+b1760,ynjH,DUF1496 domain-containing protein YnjH,-,1841863,1842135,273,90,False,True,True,-0.0508,0.0876,-0.0508,False,,False,,122
+b1112,bhsA,DUF1471 domain-containing multiple stress resistance outer membrane protein BhsA,+,1169073,1169330,258,85,False,True,True,-0.0503,-0.0347,-0.0503,False,b4832 (bhsB),False,,123
+b0906,ycaP,DUF421 domain-containing protein YcaP,+,956762,957454,693,230,False,True,True,-0.0365,-0.0463,-0.0463,False,b0907 (serC),True,Co-directional downstream essential neighbor b0907 (serC); possible polarity,124
+b4686,yshB,uncharacterized protein YshB,-,4053647,4053757,111,36,False,True,True,-0.0426,0.1236,-0.0426,False,,False,Short peptide (<80 aa),125
+b2966,yqgA,DUF554 domain-containing protein YqgA,+,3109553,3110260,708,235,False,True,True,-0.0425,0.0362,-0.0425,False,b2967 (pheV),False,,126
+b1777,yeaC,DUF1315 domain-containing protein YeaC,-,1861702,1861974,273,90,False,True,True,-0.041,0.3467,-0.041,False,b1776 (ydjL),False,,127
+b2229,yfaT,DUF1175 domain-containing protein YfaT,-,2334336,2334959,624,207,False,True,True,-0.0404,0.0585,-0.0404,False,b4500 (yfaS),False,,128
+b2124,yehS,DUF1456 domain-containing protein YehS,-,2211726,2212196,471,156,False,True,True,-0.0396,0.0562,-0.0396,False,,False,,129
+b0005,yaaX,DUF2502 domain-containing protein YaaX,+,5234,5530,297,98,False,True,True,-0.0395,0.0738,-0.0395,False,,False,,130
+b1414,ydcF,DUF218 domain-containing protein YdcF,+,1487235,1488035,801,266,False,True,True,0.1167,-0.0387,-0.0387,False,b1415 (aldA),False,,131
+b4336,yjiN,DUF445 domain-containing protein YjiN,-,4565966,4567246,1281,426,False,True,True,-0.0375,0.148,-0.0375,False,b4335 (yjiM),False,,132
+b1789,yeaL,DUF441 domain-containing inner membrane protein YeaL,+,1874352,1874798,447,148,False,True,True,0.0538,-0.0375,-0.0375,False,,False,,133
+b3284,smg,DUF494 domain-containing protein Smg,-,3431991,3432464,474,157,False,True,True,-0.0306,-0.0371,-0.0371,False,b3283 (yrdD),False,,134
+b1446,ydcY,DUF2526 domain-containing protein YdcY,+,1517648,1517881,234,77,False,True,True,-0.0081,-0.0364,-0.0364,False,,False,Short peptide (<80 aa),135
+b0877,ybjX,DUF535 domain-containing protein YbjX,-,918128,919120,993,330,False,True,True,0.0304,-0.0361,-0.0361,False,,False,,136
+b1689,ydiL,DUF1870 domain-containing protein YdiL,+,1770615,1770971,357,118,False,True,True,-0.0361,0.1664,-0.0361,False,b1690 (ydiM),False,,137
+b3037,ygiB,DUF1190 domain-containing protein YgiB,+,3179744,3180415,672,223,False,True,True,-0.0354,0.158,-0.0354,False,b3038 (ygiC),False,,138
+b1614,ydgA,DUF945 domain-containing protein YdgA,+,1689852,1691360,1509,502,False,True,True,-0.0351,-0.0275,-0.0351,False,,False,,139
+b1044,ymdA,uncharacterized protein YmdA,+,1105414,1105725,312,103,False,True,True,-0.0351,-0.0053,-0.0351,False,b1045 (ymdB),False,,140
+b4185,yjfM,DUF1190 domain-containing protein YjfM,+,4412387,4413025,639,212,False,True,True,-0.0348,0.0535,-0.0348,False,b4186 (yjfC),False,,141
+b4529,ydbJ,DUF333 domain-containing protein YdbJ,+,1441058,1441324,267,88,False,True,True,-0.0343,0.3323,-0.0343,False,,False,,142
+b2602,yfiL,DUF2799 domain-containing lipoprotein YfiL,+,2741360,2741725,366,121,False,True,True,-0.0336,0.1734,-0.0336,False,b2603 (yfiR),False,,143
+b2586,yfiM,DUF2279 domain-containing protein YfiM,+,2724128,2724451,324,107,False,True,True,-0.0034,-0.0333,-0.0333,False,,False,,144
+b2749,ygbE,DUF3561 domain-containing inner membrane protein YgbE,-,2873014,2873337,324,107,False,True,True,-0.0329,0.0535,-0.0329,False,b2748 (ftsB),True,Co-directional downstream essential neighbor b2748 (ftsB); possible polarity,145
+b1669,ydhT,uncharacterized protein YdhT,-,1748747,1749559,813,270,False,True,True,0.1265,-0.0324,-0.0324,False,,False,,146
+b3050,yqiJ,DUF1449 domain-containing inner membrane protein YqiJ,+,3192208,3192837,630,209,False,True,True,0.0874,-0.031,-0.031,False,b3051 (yqiK),False,,147
+b4199,yjfY,DUF1471 domain-containing protein YjfY,-,4424516,4424791,276,91,False,True,True,0.0097,-0.0296,-0.0296,False,,False,,148
+b4715,ytiA,uncharacterized protein YtiA,-,4563668,4563925,258,85,False,True,True,-0.0057,-0.0294,-0.0294,False,b4333 (yjiK),False,,149
+b4601,ydgU,uncharacterized protein YdgU,+,1671777,1671860,84,27,False,True,True,0.0406,-0.0288,-0.0288,False,b1598 (ydgD),False,Short peptide (<80 aa),150
+b1958,yedI,DUF808 domain-containing inner membrane protein YedI,-,2028449,2029366,918,305,False,True,True,-0.0287,0.2138,-0.0287,False,b1957 (yodC),False,,151
+b4593,ymgI,uncharacterized protein YmgI,-,1222990,1223163,174,57,False,True,True,-0.0281,0.0176,-0.0281,False,b1172 (ymgG),False,Short peptide (<80 aa),152
+b4263,yjgR,DUF853 domain-containing protein YjgR,-,4488561,4490063,1503,500,False,True,True,-0.0268,0.0315,-0.0268,False,,False,,153
+b4568,ytjA,DUF1328 domain-containing protein YtjA,+,4612128,4612289,162,53,False,True,True,-0.0268,-0.0198,-0.0268,False,b4377 (yjjU),False,Short peptide (<80 aa),154
+b4023,yjbD,DUF3811 domain-containing protein YjbD,-,4231359,4231631,273,90,False,True,True,-0.0241,-0.0127,-0.0241,False,,False,,155
+b3242,aaeX,DUF1656 domain-containing protein AaeX,-,3389134,3389337,204,67,False,True,True,-0.024,0.0066,-0.024,False,b3241 (aaeA),False,Short peptide (<80 aa),156
+b4181,yjfI,DUF2170 domain-containing protein YjfI,+,4410133,4410534,402,133,False,True,True,-0.0232,0.0093,-0.0232,False,b4182 (yjfJ),False,,157
+b3466,yhhL,DUF1145 domain-containing protein YhhL,+,3604979,3605248,270,89,False,True,True,-0.0206,0.3403,-0.0206,False,,False,,158
+b1586,ynfD,DUF1161 domain-containing protein YnfD,+,1657565,1657870,306,101,False,True,True,0.0324,-0.0161,-0.0161,False,b1587 (ynfE),False,,159
+b0387,yaiI,DUF188 domain-containing protein YaiI,+,405764,406222,459,152,False,True,True,-0.0155,0.0003,-0.0155,False,b0388 (aroL),False,,160
+b4189,bsmA,DUF1471 domain-containing putative lipoprotein BsmA,-,4416441,4416770,330,109,False,True,True,-0.013,0.0888,-0.013,False,b4188 (yjfN),False,,161
+b0843,ybjH,uncharacterized protein YbjH,-,884946,885230,285,94,False,True,True,-0.0123,0.0001,-0.0123,False,,False,,162
+b3263,yhdU,DUF2556 domain-containing protein YhdU,+,3412621,3412800,180,59,False,True,True,-0.0115,0.1277,-0.0115,False,,False,Short peptide (<80 aa),163
+b1050,yceK,DUF1375 domain-containing lipoprotein YceK,+,1113579,1113806,228,75,False,True,True,-0.0104,0.079,-0.0104,False,,False,Short peptide (<80 aa),164
+b3238,yhcN,DUF1471 domain-containing stress-induced protein YhcN,+,3385538,3385801,264,87,False,True,True,-0.0083,0.0251,-0.0083,False,,False,,165
+b3674,yidF,uncharacterized protein YidF,-,3855114,3855611,498,165,False,True,True,0.0659,-0.0026,-0.0026,False,,False,,166
+b4183,yjfK,DUF2491 domain-containing protein YjfK,+,4411302,4411961,660,219,False,True,True,-0.0001,0.0704,-0.0001,False,b4184 (yjfL),False,,167
+b0301,rclC,DUF417 domain-containing inner membrane protein RclC,-,317726,318319,594,197,False,True,True,0.0002,0.132,0.0002,False,,False,,168
+b4461,yfjD,UPF0053 family inner membrane protein YfjD,+,2748774,2750060,1287,428,False,True,True,0.0016,0.3838,0.0016,False,,False,,169
+b4380,yjjI,DUF3029 domain-containing protein YjjI,-,4615515,4617065,1551,516,False,True,True,0.0028,0.0896,0.0028,False,b4379 (yjjW),False,,170
+b4360,yjjA,DUF2501 domain-containing protein YjjA,-,4599695,4600189,495,164,False,True,True,0.0067,0.197,0.0067,False,b4359 (opgB),False,,171
+b2549,yphG,DUF5107 domain-containing protein YphG,-,2679464,2682745,3282,1093,False,True,True,0.0091,0.1243,0.0091,False,b2548 (yphF),False,,172
+b4537,yecJ,DUF2766 domain-containing protein YecJ,-,1987507,1987758,252,83,False,True,True,0.0123,0.0147,0.0123,False,,False,,173
+b1523,yneG,DUF4186 domain-containing protein YneG,-,1611966,1612325,360,119,False,True,True,0.0151,0.1675,0.0151,False,b1522 (dgcF),False,,174
+b2123,yehR,DUF1307 domain-containing lipoprotein YehR,+,2211225,2211686,462,153,False,True,True,0.0172,0.0655,0.0172,False,,False,,175
+b3448,yhhA,DUF2756 domain-containing protein YhhA,+,3586943,3587383,441,146,False,True,True,0.0183,0.0323,0.0183,False,,False,,176
+b1824,yobF,DUF2527 domain-containing protein YobF,-,1907448,1907591,144,47,False,True,True,0.0222,0.2659,0.0222,False,b1823 (cspC),False,Short peptide (<80 aa),177
+b4482,yigE,DUF2233 domain-containing protein YigE,-,4000292,4001056,765,254,False,True,True,0.0251,0.1741,0.0251,False,,False,,178
+b0117,yacH,DUF3300 domain-containing protein YacH,-,129407,131260,1854,617,False,True,True,0.0274,0.0367,0.0274,False,,False,,179
+b2152,yeiB,DUF418 domain-containing protein YeiB,-,2241810,2242967,1158,385,False,True,True,0.0277,0.0812,0.0277,False,b2151 (galS),False,,180
+b2809,ygdI,DUF903 domain-containing lipoprotein YgdI,-,2942918,2943145,228,75,False,True,True,0.053,0.0328,0.0328,False,,False,Short peptide (<80 aa),181
+b0643,ybeL,DUF1451 domain-containing protein YbeL,+,675018,675500,483,160,False,True,True,0.0336,0.2279,0.0336,False,,False,,182
+b3097,yqjC,DUF1090 domain-containing protein YqjC,+,3248969,3249337,369,122,False,True,True,0.0494,0.1122,0.0494,False,b3098 (yqjD),False,,183
+b4068,yjcH,DUF485 domain-containing inner membrane protein YjcH,-,4284899,4285213,315,104,False,True,True,0.0498,0.0922,0.0498,False,b4067 (actP),False,,184
+b2080,yegP,DUF1508 domain-containing protein YegP,+,2165189,2165521,333,110,False,True,True,0.0529,0.0554,0.0529,False,b2081 (trhP),False,,185
+b3663,yicN,DUF1198 domain-containing protein YicN,-,3841950,3842402,453,150,False,True,True,0.0552,0.1233,0.0552,False,b3662 (nepI),False,,186
+b3689,yidR,DUF3748 domain-containing galacturonate catabolism protein YidR,-,3868062,3869309,1248,415,False,True,True,0.1329,0.0594,0.0594,False,,False,,187
+b4330,yjiH,uncharacterized protein YjiH,-,4559997,4560680,684,227,False,True,True,0.0724,0.0604,0.0604,False,b4329 (yjiG),False,,188
+b1792,yeaO,DUF488 domain-containing protein YeaO,+,1876909,1877256,348,115,False,True,True,0.0611,0.1076,0.0611,False,,False,,189
+b3688,yidQ,DUF1375 domain-containing putative lipoprotein YidQ,+,3867728,3868060,333,110,False,True,True,0.081,0.0636,0.0636,False,,False,,190
+b2671,ygaC,DUF2002 domain-containing protein YgaC,-,2799650,2799994,345,114,False,True,True,0.0638,0.2274,0.0638,False,,False,,191
+b4026,yjbE,uncharacterized protein YjbE,+,4235906,4236148,243,80,False,True,True,0.0673,0.2271,0.0673,False,b4027 (yjbF),False,,192
+b4001,yjaH,DUF1481 domain-containing protein YjaH,+,4200566,4201261,696,231,False,True,True,0.0703,0.1149,0.0703,False,,False,,193
+b1426,ydcH,DUF465 domain-containing protein YdcH,+,1498651,1498875,225,74,False,True,True,0.0762,0.0722,0.0722,False,b1427 (rimL),False,Short peptide (<80 aa),194
+b3861,yihF,DUF945 domain-containing protein YihF,+,4044199,4045629,1431,476,False,True,True,0.0767,0.1008,0.0767,False,,False,,195
+b2085,yegR,uncharacterized protein YegR,-,2167989,2168306,318,105,False,True,True,0.077,0.189,0.077,False,b2083 (yegZ),False,,196
+b1295,ymjA,DUF2543 domain-containing protein YmjA,-,1357423,1357668,246,81,False,True,True,0.17,0.0851,0.0851,False,b1294 (sapA),False,,197
+b2432,yfeY,DUF1131 domain-containing lipoprotein YfeY,-,2550641,2551216,576,191,False,True,True,0.0878,0.2243,0.0878,False,b2431 (yfeX),False,,198
+b1583,ynfB,DUF1283 domain-containing protein YnfB,+,1655808,1656149,342,113,False,True,True,0.094,0.1033,0.094,False,b1584 (speG),False,,199
+b0456,ybaA,DUF1428 domain-containing protein YbaA,+,476672,477025,354,117,False,True,True,0.1063,0.0991,0.0991,False,,False,,200
+b2953,yggU,DUF167 domain-containing protein YggU,+,3096383,3096673,291,96,False,True,True,0.1029,0.1173,0.1029,False,b2954 (rdgB),False,,201
+b0876,ybjD,DUF2813 domain-containing protein YbjD,+,916473,918131,1659,552,False,True,True,0.1718,0.2647,0.1718,False,,False,,202
+b4176,yjeT,DUF2065 domain-containing protein YjeT,+,4404386,4404583,198,65,False,True,True,0.1767,0.2426,0.1767,False,b4177 (purA),True,Co-directional downstream essential neighbor b4177 (purA); possible polarity; Short peptide (<80 aa),203
+b1726,yniB,uncharacterized protein YniB,-,1808697,1809233,537,178,False,True,True,0.1879,0.2448,0.1879,False,,False,,204
+b3369,yhfL,DUF4223 domain-containing lipoprotein YhfL,+,3499448,3499615,168,55,False,True,True,0.2418,0.3062,0.2418,False,b3370 (frlA),False,Short peptide (<80 aa),205
+b3086,ygjQ,DUF218 domain-containing protein YgjQ,+,3236540,3237232,693,230,False,True,True,0.363,0.2711,0.2711,False,b3087 (ygjR),False,,206
+b2118,yehI,DUF4132 domain-containing protein YehI,+,2200279,2203911,3633,1210,False,False,False,,,,False,b4541 (yehK),False,,207
+b1407,ydbD,DUF2773 domain-containing protein YdbD,+,1475144,1477450,2307,768,False,False,False,,,,False,b1408 (ynbA),False,,208
+b2120,yehM,uncharacterized protein YehM,+,2205695,2207974,2280,759,False,False,False,,,,False,b2121 (yehP),False,,209
+b1268,yciQ,DUF2207 domain-containing protein YciQ,+,1324746,1326641,1896,631,False,False,False,,,,False,b1269 (rluB),False,,210
+b2270,yfbK,IPR002035/DUF3520 domain-containing protein YfbK,-,2383995,2385722,1728,575,False,False,False,,,,False,,False,,211
+b2642,yfjW,uncharacterized protein YfjW,+,2773318,2775021,1704,567,False,False,False,,,,False,b4644 (ypjI),False,,212
+b2226,yfaQ,tandem DUF2300 domain-containing protein YfaQ,-,2328148,2329797,1650,549,False,False,False,,,,False,b2225 (yfaP),False,,213
+b3488,yhiJ,DUF4049 domain-containing protein YhiJ,-,3630968,3632590,1623,540,True,False,False,,,,False,b4790 (yhiY),False,,214
+b4342,yjiT,putative uncharacterized protein YjiT,+,4572414,4573931,1518,505,False,False,False,,,,False,b4486 (yjiV),False,,215
+b0321,yahG,DUF1116 domain-containing protein YahG,+,338325,339743,1419,472,False,False,False,,,,False,b0322 (yahH),False,,216
+b2625,yfjI,DUF3987 domain-containing protein YfjI,+,2758985,2760394,1410,469,False,False,False,,,,False,b2626 (yfjJ),False,,217
+b3377,yhfT,uncharacterized protein YhfT,-,3506032,3507336,1305,434,False,False,False,,,,False,b3376 (yhfS),False,,218
+b0821,ybiU,DUF1479 domain-containing protein YbiU,-,857796,859061,1266,421,False,False,False,,,,False,,False,,219
+b1001,yccE,uncharacterized protein YccE,+,1064036,1065292,1257,418,False,False,False,,,,False,b1002 (agp),False,,220
+b3121,yhaC,uncharacterized protein YhaC,+,3268415,3269602,1188,395,False,False,False,,,,False,,False,,221
+b3220,yhcG,DUF1016 domain-containing protein YhcG,+,3367827,3368954,1128,375,False,False,False,,,,False,,False,,222
+b3896,yiiG,DUF3829 domain-containing lipoprotein YiiG,+,4087002,4088057,1056,351,False,False,False,,,,False,,False,,223
+b1762,ynjI,DUF1266 domain-containing protein YnjI,-,1843831,1844871,1041,346,False,False,False,,,,False,,False,,224
+b1029,ycdU,uncharacterized protein YcdU,+,1095843,1096829,987,328,False,False,False,,,,False,,False,,225
+b2623,yfjH,uncharacterized protein YfjH,-,2757644,2758600,957,318,False,False,False,,,,False,,False,,226
+b1359,ydaU,DUF1376 domain-containing protein YdaU,+,1421119,1421976,858,285,False,False,False,,,,False,b1360 (ydaV),False,,227
+b2275,yfbP,uncharacterized protein YfbP,+,2389116,2389964,849,282,False,False,False,,,,False,,False,,228
+b4325,yjiC,DUF2686 domain-containing protein YjiC,-,4555490,4556320,831,276,False,False,False,,,,False,,False,,229
+b2360,yfdQ,DUF2303 domain-containing protein YfdQ,+,2474032,2474856,825,274,False,False,False,,,,False,b2361 (yfdR),False,,230
+b0252,yafZ,DUF932 domain-containing protein YafZ,-,267184,268005,822,273,False,False,False,,,,False,b4628 (ykfK),False,,231
+b2332,yfcO,DUF2544 domain-containing protein YfcO,-,2449228,2450049,822,273,False,False,False,,,,False,,False,,232
+b2633,yfjQ,DUF932 domain-containing protein YfjQ,+,2768665,2769486,822,273,False,False,False,,,,False,b2634 (yfjR),False,,233
+b0326,yahL,uncharacterized protein YahL,+,344176,344991,816,271,False,False,False,,,,False,b4845 (xtpA),False,,234
+b2450,yffS,uncharacterized protein YffS,+,2564523,2565332,810,269,False,False,False,,,,False,,False,,235
+b4204,yjfZ,DUF2686 domain-containing protein YjfZ,-,4426628,4427422,795,264,False,False,False,,,,False,,False,,236
+b2649,ypjB,DUF5508 domain-containing protein YpjB,-,2783638,2784429,792,263,False,False,False,,,,False,b2648 (pinH),False,,237
+b2273,yfbN,uncharacterized protein YfbN,-,2387710,2388426,717,238,False,False,False,,,,False,,False,,238
+b3219,yhcF,DUF1120 domain-containing protein YhcF,+,3366926,3367642,717,238,False,False,False,,,,False,b3220 (yhcG),False,,239
+b0645,ybeR,DUF1266 domain-containing protein YbeR,+,676711,677418,708,235,False,False,False,,,,False,b0646 (djlB),False,,240
+b0648,ybeU,DUF1266 domain-containing protein YbeU,+,679508,680215,708,235,False,False,False,,,,False,b0649 (djlC),False,,241
+b4048,yjbM,DUF2713 domain-containing protein YjbM,+,4260599,4261306,708,235,False,False,False,,,,False,b4049 (dusA),False,,242
+b1138,ymfE,uncharacterized protein YmfE,-,1197533,1198237,705,234,False,False,False,,,,False,b1137 (ymfD),False,,243
+b0310,ykgH,uncharacterized protein YkgH,-,324696,325364,669,222,False,False,False,,,,False,,False,,244
+b0056,yabP,putative uncharacterized protein YabP,+,58474,59124,651,216,False,False,False,,,,False,b0057 (yabQ),False,,245
+b2443,yffL,uncharacterized protein YffL,+,2560257,2560898,642,213,False,False,False,,,,False,b2444 (yffM),False,,246
+b0277,yagK,uncharacterized protein YagK,-,292322,292948,627,208,False,False,False,,,,False,,False,,247
+b0287,yagU,DUF1440 domain-containing inner membrane protein YagU,+,302991,303605,615,204,False,False,False,,,,False,,False,,248
+b2447,yffP,uncharacterized protein YffP,+,2562524,2563117,594,197,False,False,False,,,,False,b2448 (yffQ),False,,249
+b1153,ymfQ,DUF2313 domain-containing protein YmfQ,+,1206913,1207497,585,194,False,False,False,,,,False,b1154 (ycfK),False,,250
+b0704,ybfC,uncharacterized protein YbfC,+,735650,736219,570,189,False,False,False,,,,False,b4514 (ybfQ),False,,251
+b1361,ydaW,putative uncharacterized protein YdaW,+,1422752,1423312,561,186,False,False,False,,,,False,b1362 (rzpR),False,,252
+b1147,ymfL,uncharacterized protein YmfL,+,1203268,1203825,558,185,False,False,False,,,,False,b1148 (ymfM),False,,253
+b0707,ybgA,DUF1722 domain-containing protein YbgA,+,739001,739510,510,169,False,False,False,,,,False,b0708 (phr),False,,254
+b1257,yciE,DUF892 domain-containing protein YciE,-,1314718,1315224,507,168,False,False,False,,,,False,,False,,255
+b1258,yciF,DUF892 domain-containing protein YciF,-,1315270,1315770,501,166,False,False,False,,,,False,b1257 (yciE),False,,256
+b0317,yahC,uncharacterized protein YahC,-,334525,335022,498,165,False,False,False,,,,False,b0316 (yahB),False,,257
+b1553,rzpQ,DUF2514 domain-containing protein RzpQ,-,1639030,1639527,498,165,False,False,False,,,,False,b1552 (cspI),False,,258
+b2357,yfdN,uncharacterized protein YfdN,-,2472387,2472881,495,164,False,False,False,,,,False,b2356 (yfdM),False,,259
+b0012,mbiA,uncharacterized protein MbiA,+,10830,11315,486,161,False,False,False,,,,False,,False,,260
+b1457,ydcD,uncharacterized protein YdcD,+,1529922,1530404,483,160,False,False,False,,,,False,,False,,261
+b2650,ypjC,DUF5507 domain-containing protein YpjC,-,2784529,2785011,483,160,False,False,False,,,,False,b2649 (ypjB),False,,262
+b4586,ykfM,uncharacterized protein YkfM,-,238257,238736,480,159,False,False,False,,,,False,,False,,263
+b2637,yfjT,uncharacterized protein YfjT,+,2771148,2771615,468,155,False,False,False,,,,False,,False,,264
+b3576,yiaL,DUF386 domain-containing protein YiaL,+,3743743,3744210,468,155,False,False,False,,,,False,b3577 (yiaM),False,,265
+b2071,yegJ,DUF2314 domain-containing protein YegJ,+,2151185,2151646,462,153,False,False,False,,,,False,,False,,266
+b1196,ycgY,uncharacterized protein YcgY,+,1245160,1245600,441,146,False,False,False,,,,False,,False,,267
+b2274,yfbO,uncharacterized protein YfbO,+,2388635,2389057,423,140,False,False,False,,,,False,b2275 (yfbP),False,,268
+b2446,yffO,uncharacterized protein YffO,+,2562111,2562527,417,138,False,False,False,,,,False,b2447 (yffP),False,,269
+b0558,ybcV,DUF1398 domain-containing protein YbcV,-,579184,579594,411,136,False,False,False,,,,False,b0557 (borD),False,,270
+b1549,ydfO,DUF1398 domain-containing protein YdfO,+,1637047,1637457,411,136,False,False,False,,,,False,,False,,271
+b1161,ycgX,DUF1398 domain-containing protein YcgX,-,1212703,1213107,405,134,False,False,False,,,,False,b4739 (ymgL),False,,272
+b2449,yffR,uncharacterized protein YffR,+,2563980,2564372,393,130,False,False,False,,,,False,b2450 (yffS),False,,273
+b3817,yigF,DUF2628 domain-containing protein YigF,-,4002419,4002799,381,126,False,False,False,,,,False,,False,,274
+b2448,yffQ,uncharacterized protein YffQ,+,2563592,2563969,378,125,False,False,False,,,,False,b2449 (yffR),False,,275
+b2419,yfeK,DUF5329 domain-containing protein YfeK,+,2537342,2537716,375,124,False,False,False,,,,False,b2420 (yfeS),False,,276
+b2445,yffN,uncharacterized protein YffN,+,2561625,2561993,369,122,False,False,False,,,,False,b2446 (yffO),False,,277
+b2359,yfdP,uncharacterized protein YfdP,+,2473604,2473966,363,120,False,False,False,,,,False,b2360 (yfdQ),False,,278
+b1366,ydaY,putative uncharacterized protein YdaY,+,1425621,1425980,360,119,False,False,False,,,,False,b1368 (ynaA),False,,279
+b4538,yoeF,putative uncharacterized protein YoeF,+,2078575,2078931,357,118,False,False,False,,,,False,,False,,280
+b1289,ycjD,DUF559 domain-containing protein YcjD,-,1351407,1351760,354,117,False,False,False,,,,False,b1288 (fabI),True,Co-directional downstream essential neighbor b1288 (fabI); possible polarity,281
+b3378,yhfU,DUF2620 domain-containing protein YhfU,-,3507348,3507701,354,117,False,False,False,,,,False,b3377 (yhfT),False,,282
+b1143,ymfI,uncharacterized protein YmfI,+,1201497,1201838,342,113,False,False,False,,,,False,,False,,283
+b3027,ygiZ,DUF2645 domain-containing inner membrane protein YgiZ,-,3171879,3172211,333,110,False,False,False,,,,False,,False,,284
+b4277,yjgZ,uncharacterized protein YjgZ,+,4501260,4501589,330,109,False,False,False,,,,False,,False,,285
+b0702,ybfB,uncharacterized protein YbfB,+,733776,734102,327,108,False,False,False,,,,False,b0703 (ybfO),False,,286
+b1383,ydbL,DUF1318 domain-containing protein YdbL,+,1445880,1446206,327,108,False,False,False,,,,False,,False,,287
+b0322,yahH,putative uncharacterized protein YahH,+,339769,340089,321,106,False,False,False,,,,False,b0323 (yahI),False,,288
+b4541,yehK,uncharacterized protein YehK,+,2203972,2204289,318,105,False,False,False,,,,False,b2119 (yehL),False,,289
+b4157,yjeN,uncharacterized protein YjeN,+,4385393,4385707,315,104,False,False,False,,,,False,b4158 (yjeO),False,,290
+b4158,yjeO,DUF2645 domain-containing inner membrane protein YjeO,+,4385704,4386018,315,104,False,False,False,,,,False,,False,,291
+b1144,ymfJ,uncharacterized protein YmfJ,-,1201776,1202084,309,102,False,False,False,,,,False,,False,,292
+b1472,yddL,putative uncharacterized protein YddL,-,1545738,1546028,291,96,False,False,False,,,,False,b1471 (yddK),False,,293
+b2112,yehE,DUF2574 domain-containing protein YehE,-,2192515,2192796,282,93,False,False,False,,,,False,b2111 (yehD),False,,294
+b3427,yzgL,putative uncharacterized protein YzgL,-,3563724,3564005,282,93,False,False,False,,,,False,,False,,295
+b1228,ychS,putative uncharacterized protein YchS,+,1286709,1286984,276,91,False,False,False,,,,False,,False,,296
+b4047,yjbL,uncharacterized protein YjbL,+,4260321,4260575,255,84,False,False,False,,,,False,b4048 (yjbM),False,,297
+b0327,yahM,uncharacterized protein YahM,+,345404,345649,246,81,False,False,False,,,,False,,False,,298
+b2444,yffM,uncharacterized protein YffM,+,2561368,2561613,246,81,False,False,False,,,,False,b2445 (yffN),False,,299
+b2635,ypjK,uncharacterized protein YpjK,+,2770445,2770681,237,78,False,False,False,,,,False,b2636 (yfjS),False,Short peptide (<80 aa),300
+b1375,ynaE,uncharacterized protein YnaE,-,1433991,1434224,234,77,False,False,False,,,,False,b1374 (pinR),False,Short peptide (<80 aa),301
+b4533,ynfO,DUF3950 domain-containing protein YnfO,+,1636756,1636989,234,77,False,False,False,,,,False,b1549 (ydfO),False,Short peptide (<80 aa),302
+b1436,yncJ,DUF2554 domain-containing protein YncJ,-,1508834,1509064,231,76,False,False,False,,,,False,,False,Short peptide (<80 aa),303
+b0295,ykgL,uncharacterized protein YkgL,+,312112,312339,228,75,False,False,False,,,,False,,False,Short peptide (<80 aa),304
+b2003,yeeT,DUF987 domain-containing protein YeeT,+,2076817,2077038,222,73,False,False,False,,,,False,b2004 (cbeA),False,Short peptide (<80 aa),305
+b4504,ykfH,DUF987 domain-containing protein YkfH,-,264026,264247,222,73,False,False,False,,,,False,b0246 (yafW),False,Short peptide (<80 aa),306
+b1573,ydfC,uncharacterized protein YdfC,+,1648823,1649041,219,72,False,False,False,,,,False,b1574 (dicF),False,Short peptide (<80 aa),307
+b0380,yaiZ,DUF2754 domain-containing protein YaiZ,+,399593,399805,213,70,False,False,False,,,,False,,False,Short peptide (<80 aa),308
+b1455,yncH,DUF5445 domain-containing protein YncH,+,1526940,1527152,213,70,False,False,False,,,,False,b1456 (rhsE),False,Short peptide (<80 aa),309
+b0559,ybcW,uncharacterized protein YbcW,+,579880,580086,207,68,False,False,False,,,,False,,False,Short peptide (<80 aa),310
+b4621,yjbS,uncharacterized protein YjbS,-,4268809,4269012,204,67,False,False,False,,,,False,,False,Short peptide (<80 aa),311
+b4548,ypjJ,DUF987 domain-containing protein YpjJ,+,2776877,2777077,201,66,False,False,False,,,,False,b2645 (yfjZ),False,Short peptide (<80 aa),312
+b2006,yeeW,putative uncharacterized protein YeeW,+,2077940,2078134,195,64,False,False,False,,,,False,,False,Short peptide (<80 aa),313
+b4589,ylcI,DUF3950 domain-containing protein YlcI,-,580251,580445,195,64,False,False,False,,,,False,,False,Short peptide (<80 aa),314
+b1837,yebW,DUF1482 domain-containing protein YebW,+,1922121,1922312,192,63,False,False,False,,,,False,,False,Short peptide (<80 aa),315
+b4594,ymgJ,uncharacterized protein YmgJ,+,1223264,1223449,186,61,False,False,False,,,,False,b4521 (ycgI),False,Short peptide (<80 aa),316
+b4525,ymjC,putative uncharacterized protein YmjC,-,1390680,1390862,183,60,False,False,False,,,,False,b1326 (mpaA),False,Short peptide (<80 aa),317
+b4341,yjiS,DUF1127 domain-containing protein YjiS,+,4571751,4571915,165,54,False,False,False,,,,False,b4342 (yjiT),False,Short peptide (<80 aa),318
+b0466,ybaM,DUF2496 domain-containing protein YbaM,-,490110,490271,162,53,False,False,False,,,,False,,False,Short peptide (<80 aa),319
+b1571,ydfA,DUF1391 domain-containing protein YdfA,+,1648508,1648663,156,51,False,False,False,,,,False,b1572 (ydfB),False,Short peptide (<80 aa),320
+b4527,ydaF,DUF1391 domain-containing protein YdaF,-,1419156,1419311,156,51,False,False,False,,,,False,,False,Short peptide (<80 aa),321
+b4612,yrhD,uncharacterized protein YrhD,+,3584404,3584559,156,51,False,False,False,,,,False,b3446 (yrhB),False,Short peptide (<80 aa),322
+b4509,ylcG,uncharacterized protein YlcG,+,573730,573870,141,46,False,False,False,,,,False,b0551 (quuD),False,Short peptide (<80 aa),323
+b4545,ypdJ,putative uncharacterized protein YpdJ,+,2476094,2476234,141,46,False,False,False,,,,False,b4501 (torI),False,Short peptide (<80 aa),324
+b1355,ydaG,uncharacterized protein YdaG,-,1419322,1419456,135,44,False,False,False,,,,False,b4527 (ydaF),False,Short peptide (<80 aa),325
+b1572,ydfB,uncharacterized protein YdfB,+,1648665,1648793,129,42,False,False,False,,,,False,b1573 (ydfC),False,Short peptide (<80 aa),326
+b4655,ythA,uncharacterized protein YthA,+,4506448,4506573,126,41,False,False,False,,,,False,,False,Short peptide (<80 aa),327
+b4588,ylcH,uncharacterized protein YlcH,+,572368,572469,102,33,False,False,False,,,,False,b0547 (ybcN),False,Short peptide (<80 aa),328
+b4683,yqeL,uncharacterized protein YqeL,-,2989819,2989899,81,26,False,False,False,,,,False,,False,Short peptide (<80 aa),329
+b4675,yoaJ,uncharacterized protein YoaJ,+,1878874,1878948,75,24,False,False,False,,,,False,,False,Short peptide (<80 aa),330
+b4673,ymjD,uncharacterized protein YmjD,-,1390868,1390933,66,21,False,False,False,,,,False,b4525 (ymjC),False,Short peptide (<80 aa),331
+b4674,ynbG,uncharacterized protein YnbG,-,1465165,1465230,66,21,False,False,False,,,,False,,False,Short peptide (<80 aa),332
+b4677,yobI,uncharacterized protein YobI,-,1946115,1946180,66,21,False,False,False,,,,False,b1861 (ruvA),False,Short peptide (<80 aa),333
+b4678,yoeI,uncharacterized protein YoeI,-,2087052,2087114,63,20,False,False,False,,,,False,b2014 (plaP),False,Short peptide (<80 aa),334
+b4606,ypfM,uncharacterized protein YpfM,-,2590807,2590866,60,19,False,False,False,,,,False,,False,Short peptide (<80 aa),335
+b4670,yjeV,uncharacterized protein YjeV,+,4392892,4392945,54,17,False,False,False,,,,False,,False,Short peptide (<80 aa),336
+b4669,ilvX,uncharacterized protein IlvX,+,3950507,3950557,51,16,False,False,False,,,,False,b4488 (ilvG),False,Short peptide (<80 aa),337

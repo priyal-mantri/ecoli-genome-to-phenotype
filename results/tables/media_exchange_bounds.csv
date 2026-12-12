@@ -1,0 +1,663 @@
+condition,reaction_id,reaction_name,nutrient_category,lower_bound,upper_bound,uptake_enabled,max_uptake_rate,wildtype_fba_flux
+M9_glucose_aerobic,EX_12ppd__R_e,"(R)-Propane-1,2-diol exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_12ppd__S_e,"(S)-Propane-1,2-diol exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_14glucan_e,"1,4-alpha-D-glucan exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_15dap_e,"1,5-Diaminopentane exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_23camp_e,"2',3'-Cyclic AMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_23ccmp_e,"2',3'-Cyclic CMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_23cgmp_e,"2',3'-Cyclic GMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_23cump_e,"2',3'-Cyclic UMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_23dappa_e,"2,3-diaminopropionate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_26dap__M_e,"Meso-2,6-Diaminoheptanedioate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_2ddglcn_e,2-Dehydro-3-deoxy-D-gluconate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_2dglc_e,2-Deoxy-D-glucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_34dhpac_e,"3,4-Dihydroxyphenylacetaldehyde exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3amp_e,3'-AMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3cmp_e,3'-cmp exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3gmp_e,3'-GMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3hcinnm_e,3-hydroxycinnamic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3hpp_e,3-Hydroxypropanoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3hpppn_e,3-(3-hydroxy-phenyl)propionate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_3ump_e,3'-UMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_4abut_e,4-Aminobutanoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_4abzglu_e,4-aminobenzoyl-glutamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_4hoxpacd_e,4-Hydroxyphenylacetaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_5dglcn_e,5-Dehydro-D-gluconate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_5mtr_e,5-Methylthio-D-ribose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_LalaDgluMdapDala_e,"L-alanine-D-glutamate-meso-2,6-diaminoheptanedioate-D-alanine exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_LalaDgluMdap_e,"L-alanine-D-glutamate-meso-2,6-diaminoheptanedioate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_LalaDglu_e,L-alanine-D-glutamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_LalaLglu_e,L-alanine-L-glutamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ac_e,Acetate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acac_e,Acetoacetate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acald_e,Acetaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acgal1p_e,N-Acetyl-D-galactosamine 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acgal_e,N-Acetyl-D-galactosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acgam1p_e,N-Acetyl-D-glucosamine 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acgam_e,N-Acetyl-D-glucosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acmana_e,N-Acetyl-D-mannosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acmum_e,N-Acetylmuramate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acnam_e,N-Acetylneuraminate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_acser_e,O-Acetyl-L-serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ade_e,Adenine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_adn_e,Adenosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_adocbl_e,Adenosylcobalamin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ag_e,Silver exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_agm_e,Agmatine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_akg_e,2-Oxoglutarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ala_B_e,Beta-Alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ala__D_e,D-Alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ala__L_e,L-Alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_alaala_e,D-Alanyl-D-alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_all__D_e,D-Allose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_alltn_e,Allantoin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_amp_e,AMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_anhgm_e,N-Acetyl-D-glucosamine(anhydrous)N-Acetylmuramic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_arab__L_e,L-Arabinose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_arbt_e,Arbutin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_arbtn_e,Aerobactin minus Fe3 exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_arbtn_fe3_e,Aerobactin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_arg__L_e,L-Arginine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ascb__L_e,L-Ascorbate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_asn__L_e,L-Asparagine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_aso3_e,Arsenite exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_asp__L_e,L-Aspartate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_btn_e,Biotin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_but_e,Butyrate (n-C4:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_butso3_e,Butanesulfonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ca2_e,Calcium exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00456477
+M9_glucose_aerobic,EX_cbi_e,Cobinamide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cbl1_e,Cob(I)alamin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cd2_e,Cadmium exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cellb_e,Cellobiose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cgly_e,Cys-Gly exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ch4_e,EX ch4 LPAREN e RPAREN,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_chol_e,Choline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_chtbs_e,Chitobiose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cit_e,Citrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cl_e,Chloride exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00456477
+M9_glucose_aerobic,EX_cm_e,Chloramphenicol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cmp_e,CMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_co2_e,CO2 exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,24.00329327
+M9_glucose_aerobic,EX_cobalt2_e,Co2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-2.192e-05
+M9_glucose_aerobic,EX_cpgn_e,Coprogen exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cpgn_un_e,Coprogen unloaded (no Fe(III)) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_crn__D_e,D-carnitine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_crn_e,L-Carnitine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cs1_e,Cesium ion exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_csn_e,Cytosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cu2_e,Cu2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00062179
+M9_glucose_aerobic,EX_cu_e,Cu+ exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cyan_e,Hydrogen cyanide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cynt_e,Cyanate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cys__D_e,D-Cysteine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cys__L_e,L-Cysteine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_cytd_e,Cytidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dad_2_e,Deoxyadenosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_damp_e,DAMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dca_e,Decanoate (n-C10:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dcmp_e,DCMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dcyt_e,Deoxycytidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ddca_e,Dodecanoate (n-C12:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dgmp_e,DGMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dgsn_e,Deoxyguanosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dha_e,Dihydroxyacetone exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dhps_e,"2,3-Dihydroxypropane-1-sulfonate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dimp_e,DIMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_din_e,Deoxyinosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dms_e,Dimethyl sulfide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dmso_e,Dimethyl sulfoxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dopa_e,Dopamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_doxrbcn_e,Doxorubicin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dtmp_e,DTMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dump_e,DUMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_duri_e,Deoxyuridine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_dxylnt_e,D-Xylonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_eca4colipa_e,(enterobacterial common antigen)x4 core oligosaccharide lipid A exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_enlipa_e,Phosphoethanolamine KDO(2)-lipid (A) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_enter_e,Enterochelin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_etha_e,Ethanolamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ethso3_e,Ethanesulfonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_etoh_e,Ethanol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_f6p_e,D-fructose 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fad_e,Exchange of Flavin adenine dinucleotide oxidized,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fald_e,Formaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fe2_e,Fe2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.01408545
+M9_glucose_aerobic,EX_fe3_e,Fe3+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+M9_glucose_aerobic,EX_fe3dcit_e,Fe(III)dicitrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fe3dhbzs_e,"Ferric 2,3-dihydroxybenzoylserine exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fe3hox_e,Fe(III)hydroxamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fe3hox_un_e,"Fe(III)hydoxamate, unloaded exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fecrm_e,Ferrichrome exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fecrm_un_e,Ferrichrome minus Fe(III) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_feenter_e,Fe-enterobactin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_feoxam_e,Ferroxamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_feoxam_un_e,Ferroxamine minus Fe(3) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fmn_e,FMN exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_for_e,Formate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fru_e,D-Fructose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_frulys_e,Fructoselysine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fruur_e,D-Fructuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fuc__L_e,L-Fucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fum_e,Fumarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_fusa_e,Fusidic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g1p_e,D-Glucose 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g3pc_e,Sn-Glycero-3-phosphocholine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g3pe_e,Sn-Glycero-3-phosphoethanolamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g3pg_e,Glycerophosphoglycerol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g3pi_e,Sn-Glycero-3-phospho-1-inositol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g3ps_e,Glycerophosphoserine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_g6p_e,D-Glucose 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gal1p_e,Alpha-D-Galactose 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gal_bD_e,Beta D-Galactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gal_e,D-Galactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_galct__D_e,D-Galactarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_galctn__D_e,D-Galactonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_galctn__L_e,L-Galactonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_galt_e,Galactitol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_galur_e,D-Galacturonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gam6p_e,D-Glucosamine 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gam_e,D-Glucosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gbbtn_e,Gamma-butyrobetaine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gdp_e,GDP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glc__D_e,D-Glucose exchange,carbon_source,-10.0,1000.0,True,10.0,-10.0
+M9_glucose_aerobic,EX_glcn_e,D-Gluconate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glcr_e,D-Glucarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glcur1p_e,D-Glucuronate 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glcur_e,D-Glucuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gln__L_e,L-Glutamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glu__L_e,L-Glutamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gly_e,Glycine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyald_e,D-Glyceraldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyb_e,Glycine betaine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyc2p_e,Glycerol 2-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyc3p_e,Glycerol 3-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyc__R_e,(R)-Glycerate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyc_e,Glycerol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_glyclt_e,Glycolate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gmp_e,GMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gsn_e,Guanosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gthox_e,Oxidized glutathione exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gthrd_e,Reduced glutathione exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gtp_e,GTP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_gua_e,Guanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_h2_e,H2 exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_h2o2_e,Hydrogen peroxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_h2o_e,H2O exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,47.16236481
+M9_glucose_aerobic,EX_h2s_e,Hydrogen sulfide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_h_e,H+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,8.05820033
+M9_glucose_aerobic,EX_hacolipa_e,Hepta-acylated core oligosaccharide lipid A (E. coli) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_halipa_e,Hepta-acylated KDO(2)-lipid (A) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_hdca_e,Hexadecanoate (n-C16:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_hdcea_e,Hexadecenoate (n-C16:1) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_hg2_e,Hg2+ exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_his__L_e,L-Histidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_hom__L_e,L-Homoserine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_hxa_e,Hexanoate (n-C6:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_hxan_e,Hypoxanthine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_idon__L_e,L-Idonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ile__L_e,L-Isoleucine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_imp_e,IMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_indole_e,Indole exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_inost_e,Myo-Inositol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ins_e,Inosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_isetac_e,Isethionic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_k_e,K+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.17118372
+M9_glucose_aerobic,EX_lac__D_e,D-lactate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_lac__L_e,L-Lactate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_lcts_e,Lactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_leu__L_e,L-Leucine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_lipoate_e,Lipoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_lys__L_e,L-Lysine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_lyx__L_e,L-Lyxose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mal__D_e,D-Malate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mal__L_e,L-Malate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_malt_e,Maltose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_malthx_e,Maltohexaose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_maltpt_e,Maltopentaose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_malttr_e,Maltotriose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_maltttr_e,Maltotetraose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_man6p_e,D-Mannose 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_man_e,D-Mannose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_manglyc_e,2(alpha-D-Mannosyl)-D-glycerate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_melib_e,Melibiose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_meoh_e,Methanol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,1.75e-06
+M9_glucose_aerobic,EX_mepn_e,Methylphosphonic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_met__D_e,D-Methionine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_met__L_e,L-Methionine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_metglcur_e,1-O-methyl-Beta-D-glucuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_metsox_R__L_e,L-methionine-R-sulfoxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_metsox_S__L_e,L-Methionine S-oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mg2_e,Mg exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00760795
+M9_glucose_aerobic,EX_mincyc_e,Minocycline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_minohp_e,Myo-Inositol hexakisphosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mmet_e,S-Methyl-L-methionine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mn2_e,Mn2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00060601
+M9_glucose_aerobic,EX_mnl_e,D-Mannitol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mobd_e,Molybdate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-6.14e-06
+M9_glucose_aerobic,EX_mso3_e,Methanesulfonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_mththf_e,"(2R,4S)-2-methyl-2,3,3,4-tetrahydroxytetrahydrofuran exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_n2o_e,Nitrous oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_na1_e,Sodium exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+M9_glucose_aerobic,EX_nac_e,Nicotinate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_nh4_e,Ammonia exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-9.47149537
+M9_glucose_aerobic,EX_ni2_e,Ni2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00028327
+M9_glucose_aerobic,EX_nmn_e,NMN exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_no2_e,Nitrite exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_no3_e,Nitrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_no_e,Nitric oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_novbcn_e,Novobiocin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_o2_e,O2 exchange,oxygen,-1000.0,1000.0,True,1000.0,-22.13176324
+M9_glucose_aerobic,EX_o2s_e,Superoxide anion exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ocdca_e,Octadecanoate (n-C18:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ocdcea_e,Octadecenoate (n-C18:1) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_octa_e,Octanoate (n-C8:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_orn_e,Ornithine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_orot_e,Orotate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pacald_e,Phenylacetaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_peamn_e,Phenethylamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_phe__L_e,L-Phenylalanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pheme_e,Protoheme exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pi_e,Phosphate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.84595678
+M9_glucose_aerobic,EX_pnto__R_e,(R)-Pantothenate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ppa_e,Propionate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ppal_e,Propanal exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pppn_e,Phenylpropanoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ppt_e,Phosphonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pro__L_e,L-Proline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_progly_e,L-Prolinylglycine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_psclys_e,Psicoselysine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pser__L_e,O-Phospho-L-serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ptrc_e,Putrescine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pydam_e,Pyridoxamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pydx_e,Pyridoxal exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pydxn_e,Pyridoxine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_pyr_e,Pyruvate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_quin_e,Quinate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_r5p_e,Alpha-D-Ribose 5-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_rfamp_e,Rifampin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_rib__D_e,D-Ribose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_rmn_e,L-Rhamnose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_sbt__D_e,D-Sorbitol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_sel_e,Selenate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+M9_glucose_aerobic,EX_ser__D_e,D-Serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ser__L_e,L-Serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_skm_e,Shikimate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_slnt_e,Selenite exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+M9_glucose_aerobic,EX_so2_e,Sulfur dioxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_so3_e,Sulfite exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_so4_e,Sulfate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.22084544
+M9_glucose_aerobic,EX_spmd_e,Spermidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_sq_e,Sulphoquinovose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_succ_e,Succinate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_sucr_e,Sucrose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_sulfac_e,Sulfoacetate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tartr__D_e,D-tartrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tartr__L_e,L-tartrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_taur_e,Taurine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tcynt_e,Thiocyanate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_thm_e,Thiamin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_thr__L_e,L-Threonine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_thrp_e,L-Threonine O-3-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_thym_e,Thymine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_thymd_e,Thymidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tma_e,Trimethylamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tmao_e,Trimethylamine N-oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tre_e,Trehalose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_trp__L_e,L-Tryptophan exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tsul_e,Thiosulfate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ttdca_e,Tetradecanoate (n-C14:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ttdcea_e,Tetradecenoate (n-C14:1) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ttrcyc_e,Tetracycline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tungs_e,Tungstate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+M9_glucose_aerobic,EX_tym_e,Tyramine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tyr__L_e,L-Tyrosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_tyrp_e,Phosphotyrosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_uacgam_e,UDP-N-acetyl-D-glucosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_udpacgal_e,UDP-N-acetyl-D-galactosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_udpg_e,UDPglucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_udpgal_e,UDPgalactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_udpglcur_e,UDP-D-glucuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ump_e,UMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_ura_e,Uracil exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_urate_e,Urate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_urea_e,Urea exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_uri_e,Uridine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_val__L_e,L-Valine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_xan_e,Xanthine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_xmp_e,Xanthosine 5'-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_xtsn_e,Xanthosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_xyl__D_e,D-Xylose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_xylu__L_e,L-Xylulose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+M9_glucose_aerobic,EX_zn2_e,Zinc exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00029906
+LB_aerobic,EX_12ppd__R_e,"(R)-Propane-1,2-diol exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_12ppd__S_e,"(S)-Propane-1,2-diol exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_14glucan_e,"1,4-alpha-D-glucan exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_15dap_e,"1,5-Diaminopentane exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_23camp_e,"2',3'-Cyclic AMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_23ccmp_e,"2',3'-Cyclic CMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_23cgmp_e,"2',3'-Cyclic GMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_23cump_e,"2',3'-Cyclic UMP exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_23dappa_e,"2,3-diaminopropionate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_26dap__M_e,"Meso-2,6-Diaminoheptanedioate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_2ddglcn_e,2-Dehydro-3-deoxy-D-gluconate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_2dglc_e,2-Deoxy-D-glucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_34dhpac_e,"3,4-Dihydroxyphenylacetaldehyde exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3amp_e,3'-AMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3cmp_e,3'-cmp exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3gmp_e,3'-GMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3hcinnm_e,3-hydroxycinnamic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3hpp_e,3-Hydroxypropanoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3hpppn_e,3-(3-hydroxy-phenyl)propionate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_3ump_e,3'-UMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_4abut_e,4-Aminobutanoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_4abzglu_e,4-aminobenzoyl-glutamate exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,-0.00143671
+LB_aerobic,EX_4hoxpacd_e,4-Hydroxyphenylacetaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_5dglcn_e,5-Dehydro-D-gluconate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_5mtr_e,5-Methylthio-D-ribose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_LalaDgluMdapDala_e,"L-alanine-D-glutamate-meso-2,6-diaminoheptanedioate-D-alanine exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_LalaDgluMdap_e,"L-alanine-D-glutamate-meso-2,6-diaminoheptanedioate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_LalaDglu_e,L-alanine-D-glutamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_LalaLglu_e,L-alanine-L-glutamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ac_e,Acetate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acac_e,Acetoacetate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acald_e,Acetaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acgal1p_e,N-Acetyl-D-galactosamine 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acgal_e,N-Acetyl-D-galactosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acgam1p_e,N-Acetyl-D-glucosamine 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acgam_e,N-Acetyl-D-glucosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acmana_e,N-Acetyl-D-mannosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acmum_e,N-Acetylmuramate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acnam_e,N-Acetylneuraminate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_acser_e,O-Acetyl-L-serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ade_e,Adenine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_adn_e,Adenosine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_adocbl_e,Adenosylcobalamin exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,0.0
+LB_aerobic,EX_ag_e,Silver exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_agm_e,Agmatine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_akg_e,2-Oxoglutarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ala_B_e,Beta-Alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ala__D_e,D-Alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ala__L_e,L-Alanine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_alaala_e,D-Alanyl-D-alanine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_all__D_e,D-Allose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_alltn_e,Allantoin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_amp_e,AMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_anhgm_e,N-Acetyl-D-glucosamine(anhydrous)N-Acetylmuramic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_arab__L_e,L-Arabinose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_arbt_e,Arbutin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_arbtn_e,Aerobactin minus Fe3 exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_arbtn_fe3_e,Aerobactin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_arg__L_e,L-Arginine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_ascb__L_e,L-Ascorbate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_asn__L_e,L-Asparagine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_aso3_e,Arsenite exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_asp__L_e,L-Aspartate exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_btn_e,Biotin exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,-4.3e-06
+LB_aerobic,EX_but_e,Butyrate (n-C4:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_butso3_e,Butanesulfonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ca2_e,Calcium exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.01117796
+LB_aerobic,EX_cbi_e,Cobinamide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cbl1_e,Cob(I)alamin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cd2_e,Cadmium exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cellb_e,Cellobiose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cgly_e,Cys-Gly exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ch4_e,EX ch4 LPAREN e RPAREN,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_chol_e,Choline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_chtbs_e,Chitobiose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cit_e,Citrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cl_e,Chloride exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.01117796
+LB_aerobic,EX_cm_e,Chloramphenicol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cmp_e,CMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_co2_e,CO2 exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,69.93631542
+LB_aerobic,EX_cobalt2_e,Co2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-5.369e-05
+LB_aerobic,EX_cpgn_e,Coprogen exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cpgn_un_e,Coprogen unloaded (no Fe(III)) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_crn__D_e,D-carnitine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_crn_e,L-Carnitine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cs1_e,Cesium ion exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_csn_e,Cytosine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_cu2_e,Cu2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00152261
+LB_aerobic,EX_cu_e,Cu+ exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cyan_e,Hydrogen cyanide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cynt_e,Cyanate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cys__D_e,D-Cysteine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_cys__L_e,L-Cysteine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_cytd_e,Cytidine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_dad_2_e,Deoxyadenosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_damp_e,DAMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dca_e,Decanoate (n-C10:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dcmp_e,DCMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dcyt_e,Deoxycytidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ddca_e,Dodecanoate (n-C12:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dgmp_e,DGMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dgsn_e,Deoxyguanosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dha_e,Dihydroxyacetone exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dhps_e,"2,3-Dihydroxypropane-1-sulfonate exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dimp_e,DIMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_din_e,Deoxyinosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dms_e,Dimethyl sulfide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dmso_e,Dimethyl sulfoxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dopa_e,Dopamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_doxrbcn_e,Doxorubicin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dtmp_e,DTMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dump_e,DUMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_duri_e,Deoxyuridine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_dxylnt_e,D-Xylonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_eca4colipa_e,(enterobacterial common antigen)x4 core oligosaccharide lipid A exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_enlipa_e,Phosphoethanolamine KDO(2)-lipid (A) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_enter_e,Enterochelin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_etha_e,Ethanolamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ethso3_e,Ethanesulfonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_etoh_e,Ethanol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_f6p_e,D-fructose 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fad_e,Exchange of Flavin adenine dinucleotide oxidized,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fald_e,Formaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fe2_e,Fe2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.03449168
+LB_aerobic,EX_fe3_e,Fe3+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+LB_aerobic,EX_fe3dcit_e,Fe(III)dicitrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fe3dhbzs_e,"Ferric 2,3-dihydroxybenzoylserine exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fe3hox_e,Fe(III)hydroxamate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fe3hox_un_e,"Fe(III)hydoxamate, unloaded exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fecrm_e,Ferrichrome exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fecrm_un_e,Ferrichrome minus Fe(III) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_feenter_e,Fe-enterobactin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,-0.0
+LB_aerobic,EX_feoxam_e,Ferroxamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_feoxam_un_e,Ferroxamine minus Fe(3) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fmn_e,FMN exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_for_e,Formate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fru_e,D-Fructose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_frulys_e,Fructoselysine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fruur_e,D-Fructuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fuc__L_e,L-Fucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fum_e,Fumarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_fusa_e,Fusidic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g1p_e,D-Glucose 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g3pc_e,Sn-Glycero-3-phosphocholine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g3pe_e,Sn-Glycero-3-phosphoethanolamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g3pg_e,Glycerophosphoglycerol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g3pi_e,Sn-Glycero-3-phospho-1-inositol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g3ps_e,Glycerophosphoserine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_g6p_e,D-Glucose 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gal1p_e,Alpha-D-Galactose 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gal_bD_e,Beta D-Galactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gal_e,D-Galactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_galct__D_e,D-Galactarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_galctn__D_e,D-Galactonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_galctn__L_e,L-Galactonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_galt_e,Galactitol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_galur_e,D-Galacturonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gam6p_e,D-Glucosamine 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gam_e,D-Glucosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gbbtn_e,Gamma-butyrobetaine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gdp_e,GDP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glc__D_e,D-Glucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glcn_e,D-Gluconate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glcr_e,D-Glucarate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glcur1p_e,D-Glucuronate 1-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glcur_e,D-Glucuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gln__L_e,L-Glutamine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_glu__L_e,L-Glutamate exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_gly_e,Glycine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_glyald_e,D-Glyceraldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glyb_e,Glycine betaine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glyc2p_e,Glycerol 2-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glyc3p_e,Glycerol 3-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glyc__R_e,(R)-Glycerate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glyc_e,Glycerol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_glyclt_e,Glycolate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gmp_e,GMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gsn_e,Guanosine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_gthox_e,Oxidized glutathione exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gthrd_e,Reduced glutathione exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gtp_e,GTP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_gua_e,Guanine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_h2_e,H2 exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_h2o2_e,Hydrogen peroxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_h2o_e,H2O exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,25.48909584
+LB_aerobic,EX_h2s_e,Hydrogen sulfide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,1.79953551
+LB_aerobic,EX_h_e,H+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-38.63986739
+LB_aerobic,EX_hacolipa_e,Hepta-acylated core oligosaccharide lipid A (E. coli) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_halipa_e,Hepta-acylated KDO(2)-lipid (A) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_hdca_e,Hexadecanoate (n-C16:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_hdcea_e,Hexadecenoate (n-C16:1) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_hg2_e,Hg2+ exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_his__L_e,L-Histidine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.20345387
+LB_aerobic,EX_hom__L_e,L-Homoserine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_hxa_e,Hexanoate (n-C6:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_hxan_e,Hypoxanthine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_idon__L_e,L-Idonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ile__L_e,L-Isoleucine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.62392334
+LB_aerobic,EX_imp_e,IMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_indole_e,Indole exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,1.87792725
+LB_aerobic,EX_inost_e,Myo-Inositol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ins_e,Inosine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_isetac_e,Isethionic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_k_e,K+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.41918524
+LB_aerobic,EX_lac__D_e,D-lactate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_lac__L_e,L-Lactate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_lcts_e,Lactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_leu__L_e,L-Leucine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.96753441
+LB_aerobic,EX_lipoate_e,Lipoate exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,0.0
+LB_aerobic,EX_lys__L_e,L-Lysine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.73695279
+LB_aerobic,EX_lyx__L_e,L-Lyxose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mal__D_e,D-Malate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mal__L_e,L-Malate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_malt_e,Maltose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_malthx_e,Maltohexaose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_maltpt_e,Maltopentaose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_malttr_e,Maltotriose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_maltttr_e,Maltotetraose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_man6p_e,D-Mannose 6-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_man_e,D-Mannose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_manglyc_e,2(alpha-D-Mannosyl)-D-glycerate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_melib_e,Melibiose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_meoh_e,Methanol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mepn_e,Methylphosphonic acid exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_met__D_e,D-Methionine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_met__L_e,L-Methionine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.3305261
+LB_aerobic,EX_metglcur_e,1-O-methyl-Beta-D-glucuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_metsox_R__L_e,L-methionine-R-sulfoxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_metsox_S__L_e,L-Methionine S-oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mg2_e,Mg exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.01862993
+LB_aerobic,EX_mincyc_e,Minocycline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_minohp_e,Myo-Inositol hexakisphosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mmet_e,S-Methyl-L-methionine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mn2_e,Mn2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00148395
+LB_aerobic,EX_mnl_e,D-Mannitol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mobd_e,Molybdate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-1.503e-05
+LB_aerobic,EX_mso3_e,Methanesulfonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_mththf_e,"(2R,4S)-2-methyl-2,3,3,4-tetrahydroxytetrahydrofuran exchange",closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_n2o_e,Nitrous oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_na1_e,Sodium exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+LB_aerobic,EX_nac_e,Nicotinate exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,-0.0048921
+LB_aerobic,EX_nh4_e,Ammonia exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,34.97023911
+LB_aerobic,EX_ni2_e,Ni2+ exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00069366
+LB_aerobic,EX_nmn_e,NMN exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_no2_e,Nitrite exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_no3_e,Nitrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_no_e,Nitric oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_novbcn_e,Novobiocin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_o2_e,O2 exchange,oxygen,-1000.0,1000.0,True,1000.0,-50.79106287
+LB_aerobic,EX_o2s_e,Superoxide anion exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ocdca_e,Octadecanoate (n-C18:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ocdcea_e,Octadecenoate (n-C18:1) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_octa_e,Octanoate (n-C8:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_orn_e,Ornithine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_orot_e,Orotate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_pacald_e,Phenylacetaldehyde exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_peamn_e,Phenethylamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_phe__L_e,L-Phenylalanine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.39786444
+LB_aerobic,EX_pheme_e,Protoheme exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,0.0
+LB_aerobic,EX_pi_e,Phosphate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-2.07153225
+LB_aerobic,EX_pnto__R_e,(R)-Pantothenate exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,-0.00144744
+LB_aerobic,EX_ppa_e,Propionate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ppal_e,Propanal exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_pppn_e,Phenylpropanoate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ppt_e,Phosphonate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_pro__L_e,L-Proline exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_progly_e,L-Prolinylglycine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_psclys_e,Psicoselysine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_pser__L_e,O-Phospho-L-serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ptrc_e,Putrescine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_pydam_e,Pyridoxamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_pydx_e,Pyridoxal exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,0.0
+LB_aerobic,EX_pydxn_e,Pyridoxine exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,-0.0004789
+LB_aerobic,EX_pyr_e,Pyruvate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_quin_e,Quinate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_r5p_e,Alpha-D-Ribose 5-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_rfamp_e,Rifampin exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_rib__D_e,D-Ribose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_rmn_e,L-Rhamnose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_sbt__D_e,D-Sorbitol exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_sel_e,Selenate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+LB_aerobic,EX_ser__D_e,D-Serine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ser__L_e,L-Serine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_skm_e,Shikimate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_slnt_e,Selenite exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+LB_aerobic,EX_so2_e,Sulfur dioxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_so3_e,Sulfite exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_so4_e,Sulfate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00931604
+LB_aerobic,EX_spmd_e,Spermidine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_sq_e,Sulphoquinovose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_succ_e,Succinate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_sucr_e,Sucrose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_sulfac_e,Sulfoacetate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tartr__D_e,D-tartrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tartr__L_e,L-tartrate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_taur_e,Taurine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tcynt_e,Thiocyanate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_thm_e,Thiamin exchange,vitamin_or_cofactor,-0.5,1000.0,True,0.5,-0.0004789
+LB_aerobic,EX_thr__L_e,L-Threonine exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_thrp_e,L-Threonine O-3-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_thym_e,Thymine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,0.44380741
+LB_aerobic,EX_thymd_e,Thymidine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_tma_e,Trimethylamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tmao_e,Trimethylamine N-oxide exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tre_e,Trehalose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_trp__L_e,L-Tryptophan exchange,amino_acid,-2.0,1000.0,True,2.0,-2.0
+LB_aerobic,EX_tsul_e,Thiosulfate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ttdca_e,Tetradecanoate (n-C14:0) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ttdcea_e,Tetradecenoate (n-C14:1) exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ttrcyc_e,Tetracycline exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tungs_e,Tungstate exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,0.0
+LB_aerobic,EX_tym_e,Tyramine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_tyr__L_e,L-Tyrosine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.2961375
+LB_aerobic,EX_tyrp_e,Phosphotyrosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_uacgam_e,UDP-N-acetyl-D-glucosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_udpacgal_e,UDP-N-acetyl-D-galactosamine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_udpg_e,UDPglucose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_udpgal_e,UDPgalactose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_udpglcur_e,UDP-D-glucuronate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ump_e,UMP exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_ura_e,Uracil exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,0.84579632
+LB_aerobic,EX_urate_e,Urate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_urea_e,Urea exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_uri_e,Uridine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_val__L_e,L-Valine exchange,amino_acid,-2.0,1000.0,True,2.0,-0.90875832
+LB_aerobic,EX_xan_e,Xanthine exchange,nucleobase_or_nucleoside,-0.5,1000.0,True,0.5,-0.5
+LB_aerobic,EX_xmp_e,Xanthosine 5'-phosphate exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_xtsn_e,Xanthosine exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_xyl__D_e,D-Xylose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_xylu__L_e,L-Xylulose exchange,closed_or_secretion_only,0.0,1000.0,False,0.0,0.0
+LB_aerobic,EX_zn2_e,Zinc exchange,inorganic_salt_or_ion,-1000.0,1000.0,True,1000.0,-0.00073231

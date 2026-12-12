@@ -2,7 +2,7 @@
 
 This register documents the authoritative sources, version identifiers, retrieval timestamps, file sizes, and SHA-256 checksums for all primary datasets, metabolic reconstructions, and external annotation queries used across Stages 1–10.
 
-> **Data Policy:** Primary raw files under `data/raw/` and external bulk data under `data/external/` remain excluded from Git version control via `.gitignore` and are preserved unmodified. Derived tables under `data/processed/` and `results/tables/` are reproducible from tracked scripts.
+> **Data Policy:** Primary raw files under `data/raw/` (~50 MB) and external API caches under `data/external/` remain excluded from Git tracking via `.gitignore` and must be acquired via the download scripts to re-run Stages 1–4 from scratch. Lightweight derived summary tables (`results/tables/*.csv`) alongside per-gene knockout and matched comparison datasets (`data/processed/knockout_sweep_1515_genes.csv`, `data/processed/comparison_lb.csv`, and `data/processed/comparison_m9_glucose.csv`) are committed so all reported findings, downstream GPR/polarity analyses, exploratory notebooks `04`–`05`, and summary visualizations can be inspected and reproduced directly from a fresh clone.
 
 ## 1. Reference Genome (Stage 1)
 

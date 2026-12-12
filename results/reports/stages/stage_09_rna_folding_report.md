@@ -79,6 +79,10 @@ ryhB_loop_39A>U         : ((((...((....)).))))((((....((..((((......))))..))....
 
 Base-pair arc diagrams and partition-function pairing probability profiles were generated for both sRNAs:
 
+![MicA secondary-structure comparison](../../figures/mutations/rna_structure_micA.png)
+
+![RyhB secondary-structure comparison](../../figures/mutations/rna_structure_ryhB.png)
+
 - `results/figures/mutations/rna_structure_micA.png`
 - `results/figures/mutations/rna_structure_ryhB.png`
 
@@ -86,8 +90,9 @@ Base-pair arc diagrams and partition-function pairing probability profiles were 
 
 1. **Computational prediction vs. physical structure:** `ViennaRNA` MFE and partition-function outputs are thermodynamic nearest-neighbor predictions, not experimentally solved crystal, cryo-EM, or SHAPE-probed structures.
 2. **MFE ΔG is an estimate:** Nearest-neighbor energy parameters omit pseudoknots, Mg2+ coordination details, co-transcriptional folding kinetics, and cellular protein chaperones (especially **Hfq**, which stabilizes both `MicA` and `RyhB` *in vivo*).
-3. **Structural shift does not prove biological loss of function:** Even a high `bp_distance` rearrangement or MFE shift does not prove altered target mRNA pairing, RNase E turnover, or cellular growth phenotype without wet-lab validation.
-4. **Compensatory interpretation boundary:** Restoration of predicted WT dot-bracket structure and MFE demonstrates base-pair complementarity *in silico*, not experimental rescue of sRNA regulatory activity.
+3. **Terminator-stem vs. target-seed region scope:** All tested substitutions target predicted internal or 3' Rho-independent structural terminator hairpins (`53C-66G` / loop `59` in `micA`; `71C-85G` / loop `39` in `ryhB`) and do **not** directly mutate or assay the target-mRNA base-pairing seed regions (e.g., the `ompA` interaction region of `MicA`).
+4. **Structural shift does not prove biological loss of function:** Even a high `bp_distance` rearrangement or MFE shift does not prove altered target mRNA pairing, RNase E turnover, or cellular growth phenotype without wet-lab validation.
+5. **Compensatory interpretation boundary:** Restoration of predicted WT dot-bracket structure and MFE demonstrates base-pair complementarity *in silico*, not experimental rescue of sRNA regulatory activity.
 
 ## 9. Generated Outputs
 

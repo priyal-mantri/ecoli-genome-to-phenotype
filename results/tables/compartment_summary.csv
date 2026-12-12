@@ -1,0 +1,4 @@
+compartment_id,compartment_name,metabolite_count,reaction_count
+c,cytosol,1071,1865
+e,extracellular space,341,691
+p,periplasm,465,1024

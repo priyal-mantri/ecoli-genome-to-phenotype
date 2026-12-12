@@ -1,0 +1,71 @@
+biomass_reaction_id,biomass_reaction_name,objective_coefficient,metabolite_id,metabolite_name,stoichiometric_coefficient,role
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,atp_c,ATP C10H12N5O13P3,-75.55223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,h2o_c,H2O H2O,-70.028756,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,gly_c,Glycine,-0.612638,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ala__L_c,L-Alanine,-0.513689,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,leu__L_c,L-Leucine,-0.450531,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,val__L_c,L-Valine,-0.423162,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,lys__L_c,L-Lysine,-0.343161,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,arg__L_c,L-Arginine,-0.295792,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ile__L_c,L-Isoleucine,-0.290529,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,gln__L_c,L-Glutamine,-0.26316,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,glu__L_c,L-Glutamate,-0.26316,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,thr__L_c,L-Threonine,-0.253687,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,asn__L_c,L-Asparagine,-0.241055,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,asp__L_c,L-Aspartate,-0.241055,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,pro__L_c,L-Proline,-0.221055,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ser__L_c,L-Serine,-0.215792,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,gtp_c,GTP C10H12N5O14P3,-0.215096,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,k_c,Potassium,-0.195193,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,phe__L_c,L-Phenylalanine,-0.185265,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,met__L_c,L-Methionine,-0.153686,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,utp_c,UTP C9H11N2O15P3,-0.144104,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,tyr__L_c,L-Tyrosine,-0.137896,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ctp_c,CTP C9H12N3O14P3,-0.133508,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,his__L_c,L-Histidine,-0.094738,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,cys__L_c,L-Cysteine,-0.09158,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,pe161_p,"Phosphatidylethanolamine (dihexadec-9enoyl, n-C16:1)",-0.075214,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,pe160_p,"Phosphatidylethanolamine (dihexadecanoyl, n-C16:0)",-0.063814,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,trp__L_c,L-Tryptophan,-0.056843,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,dctp_c,DCTP C9H12N3O13P3,-0.027017,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,dgtp_c,DGTP C10H12N5O13P3,-0.027017,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,datp_c,DATP C10H12N5O12P3,-0.026166,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,dttp_c,DTTP C10H13N2O14P3,-0.026166,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,kdo2lipid4_e,KDO(2)-lipid IV(A),-0.019456,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,murein5px4p_p,"Two disacharide linked murein units, pentapeptide crosslinked tetrapeptide (A2pm->D-ala) (middle of chain)",-0.013894,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,nh4_c,Ammonium,-0.013013,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,mg2_c,Magnesium,-0.008675,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,fe3_c,Iron (Fe3+),-0.007808,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,fe2_c,Fe2+ mitochondria,-0.006715,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ca2_c,Calcium,-0.005205,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,cl_c,Chloride,-0.005205,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,so4_c,Sulfate,-0.004338,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,nad_c,Nicotinamide adenine dinucleotide,-0.001831,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,cu2_c,Copper,-0.000709,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,mn2_c,Manganese,-0.000691,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,coa_c,Coenzyme A,-0.000576,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,nadp_c,Nicotinamide adenine dinucleotide phosphate,-0.000447,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,zn2_c,Zinc,-0.000341,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ni2_c,Nickel,-0.000323,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,4fe4s_c,[4Fe-4S] iron-sulfur cluster,-0.00026,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,10fthf_c,10-Formyltetrahydrofolate,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,2ohph_c,2-Octaprenyl-6-hydroxyphenol,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,amet_c,S-Adenosyl-L-methionine,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,fad_c,Flavin adenine dinucleotide oxidized,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,mlthf_c,"5,10-Methylenetetrahydrofolate",-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,pheme_c,Protoheme C34H30FeN4O4,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,pydx5p_c,Pyridoxal 5'-phosphate,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ribflv_c,Riboflavin C17H20N4O6,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,sheme_c,Siroheme C42H36FeN4O16,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,thf_c,"5,6,7,8-Tetrahydrofolate",-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,thmpp_c,Thiamine diphosphate,-0.000223,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,succoa_c,Succinyl-CoA,-9.8e-05,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,udcpdp_c,Undecaprenyl diphosphate,-5.5e-05,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,2fe2s_c,[2Fe-2S] iron-sulfur cluster,-2.6e-05,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,cobalt2_c,Co2+,-2.5e-05,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,mobd_c,Molybdate,-7e-06,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,btn_c,Biotin,-2e-06,substrate
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,ppi_c,Diphosphate,0.773903,product
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,pi_c,Phosphate,75.37323,product
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,adp_c,ADP C10H12N5O10P2,75.37723,product
+BIOMASS_Ec_iML1515_core_75p37M,E. coli biomass objective function (iML1515) - core - with 75.37 GAM estimate,1.0,h_c,H+,75.37723,product

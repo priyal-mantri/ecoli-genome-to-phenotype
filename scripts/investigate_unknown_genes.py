@@ -316,10 +316,11 @@ def _format_stage8_report(
             "  - Structural Data: AlphaFold DB (`AF-P0A8W5-F1` & `AF-P0A8J4-F1`, v6) and RCSB PDB (`1RWU`, `2MUI`, `2AJ2`).",
             "- **Methodological boundaries:** CRISPRi knockdowns do not separate intrinsic gene essentiality from operon polarity without non-polar genetic deletions; absence from `iML1515` means metabolic FBA cannot assign a predicted knockout phenotype; homology to uncharacterized structural-genomics PDB structures restricts annotation to fold classification rather than biochemical catalysis.",
             "",
-            "## 6. Generated Stage 8 Outputs",
+            "## 6. Generated Stage 10 Outputs",
             "",
             "- `results/tables/unknown_gene_candidates.csv`",
             "- `results/tables/unknown_gene_evidence.csv`",
+            "- `results/tables/unknown_gene_neighborhood.csv`",
         ]
     )
     for pp in profile_paths:
@@ -386,6 +387,27 @@ def run_stage8_investigation(args: argparse.Namespace) -> dict[str, Any]:
         )
     evidence_csv = write_csv_rows(args.tables_dir / "unknown_gene_evidence.csv", evidence_rows)
 
+    neighborhood_rows = []
+    for p in profiles:
+        for nb in p["neighborhood"]:
+            neighborhood_rows.append(
+                {
+                    "target_locus_tag": p["locus_tag"],
+                    "target_gene_symbol": p["gene_symbol"],
+                    "locus_tag": nb["locus_tag"],
+                    "gene_symbol": nb["gene_symbol"],
+                    "start": nb["start"],
+                    "end": nb["end"],
+                    "strand": nb["strand"],
+                    "gap_bp_to_target": nb["gap_bp_to_target"],
+                    "in_iml1515": nb["in_iml1515"],
+                    "exp_lb_score": nb["exp_lb_score"],
+                    "exp_m9_score": nb["exp_m9_score"],
+                    "product": nb["product"],
+                }
+            )
+    neighborhood_csv = write_csv_rows(args.tables_dir / "unknown_gene_neighborhood.csv", neighborhood_rows)
+
     profiles_dir = args.profiles_dir
     profiles_dir.mkdir(parents=True, exist_ok=True)
     profile_paths: list[Path] = []
@@ -413,6 +435,7 @@ def run_stage8_investigation(args: argparse.Namespace) -> dict[str, Any]:
         "investigated": [p["locus_tag"] for p in profiles],
         "candidates_csv": str(candidates_csv),
         "evidence_csv": str(evidence_csv),
+        "neighborhood_csv": str(neighborhood_csv),
         "profile_paths": [str(p) for p in profile_paths],
         "report_path": str(report_path),
     }

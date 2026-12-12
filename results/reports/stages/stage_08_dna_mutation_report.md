@@ -102,12 +102,22 @@ Conventions and validation checks enforced programmatically:
   - mRNA window: `ref ...GUGAUGGGGUCCAAAAGCG...` → `mut ...GUGAUGGGGCCAAAAGCGA...`
   - Protein window: `ref ...VAIVMGSKSDWAT...` → `mut ...VAIVMGPKATGLP...`
 
-## 5. Interpretation by Mutation Category
+## 5. Relation to Metabolic Essentiality & Interpretation by Mutation Category
+
+| Gene (`Locus`) | `iML1515` Model Classification | Rousset CRISPRi (LB / M9) | Mutation Classes Tested | Sequence-Level Consequence Range |
+| --- | --- | --- | --- | --- |
+| `lpxD` (`b0179`, `+`) | Core essential (`0.000` in LB & M9) | `-9.78` / `-9.25` | `silent`, `missense`, `nonsense`, `frameshift_deletion` | `341` aa unchanged (`A10A`), single `E16K` substitution (`341` aa), or truncated `10` / `50` aa |
+| `murI` (`b3967`, `+`) | Core essential (`0.000` in LB & M9) | `-8.86` / `-8.80` | `silent`, `missense`, `nonsense`, `frameshift_deletion` | `285` aa unchanged (`T10T`), single `A14E` substitution (`285` aa), or truncated `18` / `123` aa |
+| `purE` (`b0523`, `-`) | M9-specific essential (`1.000` LB / `0.000` M9) | `-0.35` / `-9.23` | `silent`, `missense`, `nonsense`, `frameshift_deletion` | `169` aa unchanged (`A11A`), single `D19N` substitution (`169` aa), or truncated `23` / `32` aa |
+
+Whereas single-gene FBA deletions represent binary absence of reaction flux, coding-sequence analysis shows why different point mutations diverge sharply in molecular outcome:
 
 - **Silent mutations:** Alter the third ('wobble') position of a codon (`GCG→GCA`, `ACA→ACG`, `GCC→GCT`) without changing the decoded amino acid or reading frame.
-- **Missense mutations:** Substitute a single amino acid (`Glu16Lys` in `lpxD`; `Ala14Glu` in `murI`; `Asp19Asn` in `purE`) while leaving the remainder of the polypeptide frame and length intact.
-- **Nonsense mutations:** Convert an internal sense codon directly into an amber/ochre stop (`CAG→TAG`, `GAA→TAA`), prematurely terminating translation and sharply truncating the polypeptide.
-- **Frameshift deletions:** Removing 1 nucleotide disrupts every downstream codon triad from the deletion site onward, altering amino-acid sequence and rapidly encountering an out-of-frame stop codon.
+- **Missense mutations:** Substitute a single amino acid (`Glu16Lys` in `lpxD`; `Ala14Glu` in `murI`; `Asp19Asn` in `purE`) while leaving the remainder of the polypeptide frame and length intact (whose catalytic effect cannot be predicted from primary sequence alone).
+- **Nonsense mutations:** Convert an internal sense codon directly into an amber/ochre stop (`CAG→TAG`, `GAA→TAA`), prematurely terminating translation (`10`–`23` aa, removing >86% of native polypeptide length) and modelling a severe loss-of-function allele analogous in severity to metabolic gene knockout.
+- **Frameshift deletions:** Removing 1 nucleotide disrupts every downstream codon triad from the deletion site onward, altering amino-acid sequence and rapidly encountering an out-of-frame stop codon (`32`–`123` aa).
+
+These sequence-level consequences illustrate the genetic basis of loss-of-function vs. benign substitutions without claiming experimental validation of *in vivo* fitness.
 
 ## 6. Limitations
 

@@ -29,8 +29,8 @@ def _import_rna() -> Any:
         import RNA  # type: ignore[import-not-found]
     except ImportError as exc:
         raise ImportError(
-            "ViennaRNA Python bindings ('RNA') are required for Stage 7 RNA folding. "
-            "Install with: pip install ViennaRNA"
+            "ViennaRNA Python bindings ('RNA') are required for Stage 9 RNA folding. "
+            "Install with: pip install '.[rna]' (or pip install ViennaRNA)"
         ) from exc
     return RNA
 

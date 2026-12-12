@@ -1,0 +1,11 @@
+metric,value,percentage
+accession,NC_000913.3,
+genome_length_bp,4641652,100.0
+count_A,1142742,24.619295
+count_T,1141382,24.589995
+count_G,1177437,25.366766
+count_C,1180091,25.423944
+count_ambiguous,0,0.0
+gc_content_fraction,0.5079071,50.79071
+sequences_identical_fasta_gbff,True,
+total_annotated_gene_entries,4651,

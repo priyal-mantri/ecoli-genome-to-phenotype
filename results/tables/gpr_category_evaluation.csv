@@ -1,0 +1,41 @@
+condition,scope,gpr_category,n_genes,exp_positive_count,model_positive_count,tp,fp,tn,fn,precision,recall,specificity,balanced_accuracy,sufficiency_status,limitation_note
+LB_aerobic,primary_gpr_tier,single_gene,502,85,81,61,20,397,24,0.753086,0.717647,0.952038,0.834843,sufficient,All binary metrics defined.
+LB_aerobic,primary_gpr_tier,isoenzymes_or,260,13,0,0,0,247,13,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+LB_aerobic,primary_gpr_tier,complex_and,210,22,14,13,1,187,9,0.928571,0.590909,0.994681,0.792795,sufficient,All binary metrics defined.
+LB_aerobic,primary_gpr_tier,mixed_and_or,152,11,5,5,0,141,6,1.0,0.454545,1.0,0.727273,sufficient,All binary metrics defined.
+LB_aerobic,primary_gpr_tier,isoenzymes_or;single_gene,91,11,2,1,1,79,10,0.5,0.090909,0.9875,0.539205,sufficient,All binary metrics defined.
+LB_aerobic,primary_gpr_tier,complex_and;mixed_and_or,64,2,0,0,0,62,2,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+LB_aerobic,primary_gpr_tier,other_multi_gpr_pleiotropic,19,2,0,0,0,17,2,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+LB_aerobic,exact_gpr_signature,single_gene,502,85,81,61,20,397,24,0.753086,0.717647,0.952038,0.834843,sufficient,All binary metrics defined.
+LB_aerobic,exact_gpr_signature,isoenzymes_or,260,13,0,0,0,247,13,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+LB_aerobic,exact_gpr_signature,complex_and,210,22,14,13,1,187,9,0.928571,0.590909,0.994681,0.792795,sufficient,All binary metrics defined.
+LB_aerobic,exact_gpr_signature,mixed_and_or,152,11,5,5,0,141,6,1.0,0.454545,1.0,0.727273,sufficient,All binary metrics defined.
+LB_aerobic,exact_gpr_signature,isoenzymes_or;single_gene,91,11,2,1,1,79,10,0.5,0.090909,0.9875,0.539205,sufficient,All binary metrics defined.
+LB_aerobic,exact_gpr_signature,complex_and;mixed_and_or,64,2,0,0,0,62,2,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+LB_aerobic,exact_gpr_signature,complex_and;single_gene,7,1,0,0,0,6,1,NA,0.0,1.0,0.5,insufficient_small_sample,small sample size (n=7 < 10); zero model-positive predictions (precision undefined)
+LB_aerobic,exact_gpr_signature,isoenzymes_or;mixed_and_or,4,0,0,0,0,4,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=4 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+LB_aerobic,exact_gpr_signature,mixed_and_or;single_gene,3,0,0,0,0,3,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=3 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+LB_aerobic,exact_gpr_signature,isoenzymes_or;mixed_and_or;single_gene,2,0,0,0,0,2,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=2 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+LB_aerobic,exact_gpr_signature,complex_and;isoenzymes_or,1,0,0,0,0,1,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=1 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+LB_aerobic,exact_gpr_signature,complex_and;isoenzymes_or;mixed_and_or,1,0,0,0,0,1,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=1 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+LB_aerobic,exact_gpr_signature,complex_and;mixed_and_or;single_gene,1,1,0,0,0,0,1,NA,0.0,NA,NA,insufficient_small_sample,small sample size (n=1 < 10); zero model-positive predictions (precision undefined); zero experimentally non-essential observations (specificity undefined)
+M9_glucose_aerobic,primary_gpr_tier,single_gene,502,136,142,116,26,340,20,0.816901,0.852941,0.928962,0.890951,sufficient,All binary metrics defined.
+M9_glucose_aerobic,primary_gpr_tier,isoenzymes_or,260,19,0,0,0,241,19,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+M9_glucose_aerobic,primary_gpr_tier,complex_and,210,37,31,23,8,165,14,0.741935,0.621622,0.953757,0.787689,sufficient,All binary metrics defined.
+M9_glucose_aerobic,primary_gpr_tier,mixed_and_or,152,15,7,6,1,136,9,0.857143,0.4,0.992701,0.69635,sufficient,All binary metrics defined.
+M9_glucose_aerobic,primary_gpr_tier,isoenzymes_or;single_gene,91,13,9,5,4,74,8,0.555556,0.384615,0.948718,0.666667,sufficient,All binary metrics defined.
+M9_glucose_aerobic,primary_gpr_tier,complex_and;mixed_and_or,64,4,2,2,0,60,2,1.0,0.5,1.0,0.75,sufficient,All binary metrics defined.
+M9_glucose_aerobic,primary_gpr_tier,other_multi_gpr_pleiotropic,19,2,3,2,1,16,0,0.666667,1.0,0.941176,0.970588,sufficient,All binary metrics defined.
+M9_glucose_aerobic,exact_gpr_signature,single_gene,502,136,142,116,26,340,20,0.816901,0.852941,0.928962,0.890951,sufficient,All binary metrics defined.
+M9_glucose_aerobic,exact_gpr_signature,isoenzymes_or,260,19,0,0,0,241,19,NA,0.0,1.0,0.5,degenerate_class_distribution,zero model-positive predictions (precision undefined)
+M9_glucose_aerobic,exact_gpr_signature,complex_and,210,37,31,23,8,165,14,0.741935,0.621622,0.953757,0.787689,sufficient,All binary metrics defined.
+M9_glucose_aerobic,exact_gpr_signature,mixed_and_or,152,15,7,6,1,136,9,0.857143,0.4,0.992701,0.69635,sufficient,All binary metrics defined.
+M9_glucose_aerobic,exact_gpr_signature,isoenzymes_or;single_gene,91,13,9,5,4,74,8,0.555556,0.384615,0.948718,0.666667,sufficient,All binary metrics defined.
+M9_glucose_aerobic,exact_gpr_signature,complex_and;mixed_and_or,64,4,2,2,0,60,2,1.0,0.5,1.0,0.75,sufficient,All binary metrics defined.
+M9_glucose_aerobic,exact_gpr_signature,complex_and;single_gene,7,2,3,2,1,4,0,0.666667,1.0,0.8,0.9,insufficient_small_sample,small sample size (n=7 < 10)
+M9_glucose_aerobic,exact_gpr_signature,isoenzymes_or;mixed_and_or,4,0,0,0,0,4,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=4 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+M9_glucose_aerobic,exact_gpr_signature,mixed_and_or;single_gene,3,0,0,0,0,3,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=3 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+M9_glucose_aerobic,exact_gpr_signature,isoenzymes_or;mixed_and_or;single_gene,2,0,0,0,0,2,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=2 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+M9_glucose_aerobic,exact_gpr_signature,complex_and;isoenzymes_or,1,0,0,0,0,1,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=1 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+M9_glucose_aerobic,exact_gpr_signature,complex_and;isoenzymes_or;mixed_and_or,1,0,0,0,0,1,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=1 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)
+M9_glucose_aerobic,exact_gpr_signature,complex_and;mixed_and_or;single_gene,1,0,0,0,0,1,0,NA,NA,1.0,NA,insufficient_small_sample,small sample size (n=1 < 10); zero model-positive predictions (precision undefined); zero experimentally essential observations (recall undefined)

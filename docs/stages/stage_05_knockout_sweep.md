@@ -27,6 +27,6 @@ python3 scripts/run_knockout_sweep.py
 
 ## Key Artifacts
 
-- **Processed tables:** [knockout_lb_aerobic.csv](../../data/processed/knockout_lb_aerobic.csv), [knockout_m9_glucose_aerobic.csv](../../data/processed/knockout_m9_glucose_aerobic.csv), [knockout_sweep_1515_genes.csv](../../data/processed/knockout_sweep_1515_genes.csv)
+- **Committed per-gene sweep table:** [knockout_sweep_1515_genes.csv](../../data/processed/knockout_sweep_1515_genes.csv) (per-medium `knockout_lb_aerobic.csv` and `knockout_m9_glucose_aerobic.csv` are generated locally)
 - **Summary table & overview plot:** [knockout_phenotype_summary.csv](../../results/tables/knockout_phenotype_summary.csv), [knockout_sweep_summary.png](../../results/figures/overview/knockout_sweep_summary.png)
 - **Report:** [stage_05_knockout_sweep_report.md](../../results/reports/stages/stage_05_knockout_sweep_report.md)

@@ -1,0 +1,12 @@
+metric,value
+cobrapy_version,0.32.1
+optlang_version,1.9.1
+swiglpk_glpk_version,5.0
+solver_interface,optlang.glpk_interface
+objective_expression,1.0*BIOMASS_Ec_iML1515_core_75p37M - 1.0*BIOMASS_Ec_iML1515_core_75p37M_reverse_35685
+optimization_status,optimal
+objective_value,0.87699721
+is_feasible,True
+supports_positive_biomass_growth,True
+default_medium_uptake_count,24
+total_exchange_reactions,331

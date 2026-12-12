@@ -1,6 +1,6 @@
 # Stage 10 Report — Poorly Characterized Gene Investigation
 
-Generated (UTC): `2026-12-12T11:59:35Z`
+Generated (UTC): `2026-12-12T14:12:24Z`
 
 > **Scope & Interpretation Caveat:** This computational investigation integrates local *E. coli* K-12 MG1655 (`NC_000913.3`) annotations, `iML1515` mapping, Rousset et al. (2021) CRISPRi scores, and external UniProtKB, InterPro, MMseqs2, RCSB PDB, and AlphaFold DB records. It proposes **cautious hypotheses**, not confirmed biochemical functions or experimental discoveries.
 
@@ -76,6 +76,7 @@ Within the **`337`** `unknown_hypothetical_duf` genes, **`6`** exhibit a strong 
 
 - `results/tables/unknown_gene_candidates.csv`
 - `results/tables/unknown_gene_evidence.csv`
+- `results/tables/unknown_gene_neighborhood.csv`
 - `results/reports/gene_profiles/b2948_yqgE_profile.md`
 - `results/reports/gene_profiles/b0631_ybeD_profile.md`
 - `results/reports/stages/stage_10_unknown_gene_report.md`

@@ -24,5 +24,5 @@ python3 scripts/process_rousset_data.py
 
 ## Key Artifacts
 
-- **Processed datasets:** [rousset_mg1655_lb.csv](../../data/processed/rousset_mg1655_lb.csv), [rousset_mg1655_m9_glucose.csv](../../data/processed/rousset_mg1655_m9_glucose.csv)
+- **Local processed datasets (regenerable from raw workbook):** `data/processed/rousset_mg1655_lb.csv`, `data/processed/rousset_mg1655_m9_glucose.csv`
 - **Summary & note:** [rousset_mg1655_summary.csv](../../results/tables/rousset_mg1655_summary.csv), [stage_03_rousset_data_note.md](../../results/reports/stages/stage_03_rousset_data_note.md)

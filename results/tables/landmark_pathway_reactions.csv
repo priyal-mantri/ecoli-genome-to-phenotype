@@ -1,0 +1,8 @@
+functional_area,expected_landmarks,present_landmarks,missing_landmarks,present_count,total_checked,subsystem_annotations_in_model
+Glycolysis,HEX1;PGI;PFK;FBA;TPI;GAPD;PGK;PGM;ENO;PYK,HEX1;PGI;PFK;FBA;TPI;GAPD;PGK;PGM;ENO;PYK,,10,10,Glycolysis/Gluconeogenesis
+Pentose phosphate pathway,G6PDH2r;PGL;GND;RPE;RPI;TKT1;TKT2;TALA,G6PDH2r;PGL;GND;RPE;RPI;TKT1;TKT2;TALA,,8,8,Pentose Phosphate Pathway
+Entner-Doudoroff pathway,EDD;EDA,EDD;EDA,,2,2,Pentose Phosphate Pathway
+Pyruvate metabolism,PDH;PFL;LDH_D;PPS,PDH;PFL;LDH_D;PPS,,4,4,Glycolysis/Gluconeogenesis;Pyruvate Metabolism
+TCA cycle,CS;ACONTa;ACONTb;ICDHyr;AKGDH;SUCOAS;SUCDi;FUM;MDH,CS;ACONTa;ACONTb;ICDHyr;AKGDH;SUCOAS;SUCDi;FUM;MDH,,9,9,Citric Acid Cycle;Oxidative Phosphorylation
+Energy metabolism,NADH16pp;CYTBO3_4pp;CYTBDpp;ATPS4rpp,NADH16pp;CYTBO3_4pp;CYTBDpp;ATPS4rpp,,4,4,Oxidative Phosphorylation
+Biomass synthesis,BIOMASS_Ec_iML1515_core_75p37M;BIOMASS_Ec_iML1515_WT_75p37M;ATPM,BIOMASS_Ec_iML1515_core_75p37M;BIOMASS_Ec_iML1515_WT_75p37M;ATPM,,3,3,Biomass and maintenance functions

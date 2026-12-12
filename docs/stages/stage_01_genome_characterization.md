@@ -24,7 +24,7 @@ python3 scripts/run_sequence_analysis.py
 
 ## Key Artifacts
 
-- **Processed data:** [mg1655_genes.csv](../../data/processed/mg1655_genes.csv)
+- **Local intermediate data (regenerable via script):** `data/processed/mg1655_genes.csv`
 - **Tables:** [sequence_summary.csv](../../results/tables/sequence_summary.csv), [gc_skew.csv](../../results/tables/gc_skew.csv), [kmer_frequencies.csv](../../results/tables/kmer_frequencies.csv)
 - **Stage figures:** `results/figures/overview/gc_skew.png`, `results/figures/overview/kmer_distribution.png`
 - **Report:** [stage_01_genome_characterization_report.md](../../results/reports/stages/stage_01_genome_characterization_report.md)

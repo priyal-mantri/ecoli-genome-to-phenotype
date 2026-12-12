@@ -1,0 +1,13 @@
+category,metric,value
+all_reactions,total_reactions,2712
+all_reactions,forward_only,2048
+all_reactions,reverse_only,0
+all_reactions,reversible,663
+all_reactions,blocked_zero_bounds,1
+all_reactions,invalid_bounds,0
+all_reactions,blocked_reaction_ids,"[""FHL""]"
+all_reactions,reverse_only_reaction_ids,[]
+all_reactions,exchange_total,331
+all_reactions,exchange_bounds_breakdown,"{""reversible"": 24, ""forward_only"": 307}"
+all_reactions,transport_total,833
+all_reactions,transport_bounds_breakdown,"{""reversible"": 380, ""forward_only"": 453}"

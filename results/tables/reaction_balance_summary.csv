@@ -1,0 +1,9 @@
+metric,value
+total_reactions,2712
+checked_internal_reactions,2373
+balanced_internal_reactions,2372
+imbalanced_internal_reactions,1
+uncheckable_internal_reactions,0
+boundary_reactions_excluded_from_balance,337
+biomass_reactions_excluded_from_balance,2
+imbalanced_reaction_ids,PUACGAMS

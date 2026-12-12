@@ -1,0 +1,14 @@
+scope,category,gene_count
+LB_aerobic,essential_no_growth,103
+LB_aerobic,moderate_growth_impairment,25
+LB_aerobic,no_substantial_effect,1379
+LB_aerobic,strong_growth_impairment,8
+M9_glucose_aerobic,essential_no_growth,195
+M9_glucose_aerobic,moderate_growth_impairment,20
+M9_glucose_aerobic,no_substantial_effect,1292
+M9_glucose_aerobic,strong_growth_impairment,8
+combined_cross_condition,condition_dependent_impairment,10
+combined_cross_condition,essential_both,103
+combined_cross_condition,impaired_both,25
+combined_cross_condition,m9_specific_essential,92
+combined_cross_condition,no_substantial_effect_both,1285

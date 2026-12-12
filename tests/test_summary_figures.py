@@ -10,7 +10,9 @@ import pytest
 from ecoli_project.visualization.summary_plots import (
     plot_dna_rna_mutation_summary,
     plot_experimental_validation_summary,
+    plot_gpr_category_performance,
     plot_knockout_sweep_summary,
+    plot_operon_polarity_analysis,
     plot_unknown_gene_profiles,
 )
 
@@ -163,3 +165,35 @@ def test_dna_rna_and_unknown_gene_summary_plots(tmp_path: Path) -> None:
     )
     png4, _ = plot_unknown_gene_profiles(ev_csv, genes_csv, lb_csv, m9_csv, tmp_path / "fig4.png", tmp_path / "fig4.svg")
     assert png4.exists()
+
+
+def test_gpr_and_polarity_summary_plots(tmp_path: Path) -> None:
+    """GPR-category performance and operon-polarity plots render cleanly from synthetic CSVs."""
+    gpr_csv = _write_csv(
+        tmp_path / "gpr.csv",
+        ["condition", "scope", "gpr_category", "n_genes", "tp", "fp", "tn", "fn", "precision", "recall", "specificity", "balanced_accuracy", "sufficiency_status"],
+        [
+            ["LB_aerobic", "primary_gpr_tier", "single_gene", 100, 15, 5, 75, 5, 0.75, 0.75, 0.9375, 0.84375, "sufficient"],
+            ["LB_aerobic", "primary_gpr_tier", "isoenzymes_or", 50, 0, 0, 45, 5, "NA", 0.0, 1.0, 0.5, "degenerate_class_distribution"],
+            ["M9_glucose_aerobic", "primary_gpr_tier", "single_gene", 100, 20, 4, 72, 4, 0.8333, 0.8333, 0.9474, 0.8904, "sufficient"],
+            ["M9_glucose_aerobic", "primary_gpr_tier", "isoenzymes_or", 50, 0, 0, 42, 8, "NA", 0.0, 1.0, 0.5, "degenerate_class_distribution"],
+        ],
+    )
+    png_gpr, svg_gpr = plot_gpr_category_performance(gpr_csv, tmp_path / "gpr.png", tmp_path / "gpr.svg")
+    assert png_gpr.exists() and svg_gpr is not None and svg_gpr.exists()
+
+    pol_rows = []
+    for cond in ("LB_aerobic", "M9_glucose_aerobic"):
+        for thr, is_p in [("<= 50 bp", "False"), ("<= 100 bp", "True"), ("<= 150 bp", "False"), ("any_same_strand", "False")]:
+            pol_rows.append([cond, thr, is_p, "disagree_model_dispensable_exp_defect", 65, 18, 0.277, 0.18, 0.39, 30.0, "1.0e-12"])
+            pol_rows.append([cond, thr, is_p, "agree_non_essential", 1000, 10, 0.01, 0.005, 0.018, "", ""])
+            if is_p == "True":
+                pol_rows.append([cond, thr, is_p, "all_non_discordant", 1200, 40, 0.033, 0.024, 0.045, 10.0, "1.0e-9"])
+                pol_rows.append([cond, thr, is_p, "agree_essential", 80, 30, 0.375, 0.27, 0.48, "", ""])
+    pol_csv = _write_csv(
+        tmp_path / "pol.csv",
+        ["condition", "intergenic_threshold", "is_primary_threshold", "stratum", "n_genes", "flagged_count", "flagged_proportion", "ci95_low", "ci95_high", "fisher_odds_ratio", "fisher_p_value"],
+        pol_rows,
+    )
+    png_pol, svg_pol = plot_operon_polarity_analysis(pol_csv, tmp_path / "pol.png", tmp_path / "pol.svg")
+    assert png_pol.exists() and svg_pol is not None and svg_pol.exists()

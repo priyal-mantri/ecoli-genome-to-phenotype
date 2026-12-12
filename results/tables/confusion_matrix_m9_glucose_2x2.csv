@@ -1,0 +1,3 @@
+experimental_binary,model_essential_no_growth,model_viable_or_non_essential,row_total
+essential_strong_defect (score < -3),154,72,226
+non_essential_or_intermediate (score >= -3),40,1032,1072

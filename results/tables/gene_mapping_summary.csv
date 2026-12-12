@@ -1,0 +1,11 @@
+metric,value,denominator
+total_reference_loci,4651,All unique locus_tag entries in NC_000913.3
+total_reference_cds_loci,4308,Reference loci with has_cds=True
+total_model_genes,1516,All gene entries in iML1515
+matched_genes,1514,Exact locus_tag matches (non-ambiguous)
+unmatched_model_genes,2,iML1515 genes absent from NC_000913.3 locus_tag
+reference_genes_absent_from_model,3137,NC_000913.3 loci absent from iML1515
+ambiguous_or_duplicate_mappings,0,Duplicate identifiers in genome or model
+model_gene_mapping_pct,99.8681,matched_genes / total_model_genes (1516)
+reference_genome_coverage_pct,32.5521,matched_genes / total_reference_loci (4651)
+reference_cds_coverage_pct,35.1207,matched_cds_loci / total_reference_cds_loci (4308)

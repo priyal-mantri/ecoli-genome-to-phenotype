@@ -1,0 +1,11 @@
+metric,value
+model_id,iML1515
+model_name,(empty in SBML)
+total_genes,1516
+unique_gene_ids,1516
+total_reactions,2712
+unique_reaction_ids,2712
+total_metabolites,1877
+unique_metabolite_ids,1877
+total_compartments,3
+compartments,c;e;p

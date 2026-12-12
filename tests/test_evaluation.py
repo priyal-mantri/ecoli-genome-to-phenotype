@@ -15,15 +15,18 @@ from ecoli_project.benchmarking import (
     ClassificationMetrics,
     ExperimentalDatasetSpec,
     analyze_condition_dependent_effects,
+    analyze_operon_polarity_risk,
     build_binary_essentiality_evaluation,
     build_category_confusion_matrix,
     categorize_prediction_errors,
     classify_agreement,
     compute_classification_metrics,
+    evaluate_by_gpr_category,
     load_experimental_dataset,
     match_knockouts_to_rousset,
     match_predictions_to_observations,
     prepare_rousset_cds_dataset,
+    wilson_confidence_interval,
 )
 from ecoli_project.visualization import (
     plot_benchmark_comparison,
@@ -426,3 +429,106 @@ def test_stage4_matching_confusion_and_outputs(tmp_path: Path) -> None:
     for p_str in out["outputs"].values():
         p = Path(p_str)
         assert p.is_file() and p.stat().st_size > 0
+
+
+def test_evaluate_by_gpr_category_handles_degenerate_and_small_strata() -> None:
+    """Stratified GPR evaluation computes exact metrics and flags insufficient/degenerate strata."""
+    rows = []
+    # 10 single_gene rows: 4 TP, 1 FP, 4 TN, 1 FN -> sufficient
+    for i in range(4):
+        rows.append({"gpr_categories": "single_gene", "exp_phenotype_category": "essential_strong_defect", "predicted_phenotype_category": "essential_no_growth"})
+    rows.append({"gpr_categories": "single_gene", "exp_phenotype_category": "no_substantial_defect", "predicted_phenotype_category": "essential_no_growth"})
+    for i in range(4):
+        rows.append({"gpr_categories": "single_gene", "exp_phenotype_category": "no_substantial_defect", "predicted_phenotype_category": "no_substantial_effect"})
+    rows.append({"gpr_categories": "single_gene", "exp_phenotype_category": "essential_strong_defect", "predicted_phenotype_category": "no_substantial_effect"})
+
+    # 10 isoenzymes_or rows: 0 model positives -> degenerate_class_distribution (Precision = NA)
+    for i in range(8):
+        rows.append({"gpr_categories": "isoenzymes_or", "exp_phenotype_category": "no_substantial_defect", "predicted_phenotype_category": "no_substantial_effect"})
+    for i in range(2):
+        rows.append({"gpr_categories": "isoenzymes_or", "exp_phenotype_category": "essential_strong_defect", "predicted_phenotype_category": "no_substantial_effect"})
+
+    # 3 rare pleiotropic rows -> insufficient_small_sample
+    for i in range(3):
+        rows.append({"gpr_categories": "complex_and;isoenzymes_or", "exp_phenotype_category": "no_substantial_defect", "predicted_phenotype_category": "no_substantial_effect"})
+
+    out = evaluate_by_gpr_category(rows, "LB_aerobic", min_group_size=10, min_primary_tier_size=10)
+    by_scope_cat = {(r["scope"], r["gpr_category"]): r for r in out}
+
+    sg = by_scope_cat[("exact_gpr_signature", "single_gene")]
+    assert sg["n_genes"] == 10
+    assert sg["precision"] == pytest.approx(0.8)
+    assert sg["recall"] == pytest.approx(0.8)
+    assert sg["specificity"] == pytest.approx(0.8)
+    assert sg["balanced_accuracy"] == pytest.approx(0.8)
+    assert sg["sufficiency_status"] == "sufficient"
+
+    iso = by_scope_cat[("exact_gpr_signature", "isoenzymes_or")]
+    assert iso["precision"] == "NA"
+    assert iso["recall"] == pytest.approx(0.0)
+    assert iso["sufficiency_status"] == "degenerate_class_distribution"
+
+    rare = by_scope_cat[("exact_gpr_signature", "complex_and;isoenzymes_or")]
+    assert rare["sufficiency_status"] == "insufficient_small_sample"
+    assert ("primary_gpr_tier", "other_multi_gpr_pleiotropic") in by_scope_cat
+
+
+def test_analyze_operon_polarity_risk_forward_and_reverse_strands() -> None:
+    """Polarity indicator respects strand orientation, intergenic distance, and enrichment counts."""
+    genes = [
+        # + strand: b0001 (0..99) -> 20bp -> b0002 (120..219, strong defect)
+        {"locus_tag": "b0001", "gene_symbol": "g1", "start": "1", "end": "100", "strand": "+", "product": "u1"},
+        {"locus_tag": "b0002", "gene_symbol": "g2", "start": "121", "end": "220", "strand": "+", "product": "ess2"},
+        # - strand: b0003 (300..399, strong defect) <- 30bp <- b0004 (430..529, discordant)
+        {"locus_tag": "b0003", "gene_symbol": "g3", "start": "300", "end": "399", "strand": "-", "product": "ess3"},
+        {"locus_tag": "b0004", "gene_symbol": "g4", "start": "430", "end": "529", "strand": "-", "product": "u4"},
+        # + strand non-discordant neutral gene -> distant downstream (+ strand, 250bp away)
+        {"locus_tag": "b0005", "gene_symbol": "g5", "start": "600", "end": "699", "strand": "+", "product": "u5"},
+        {"locus_tag": "b0006", "gene_symbol": "g6", "start": "950", "end": "1049", "strand": "+", "product": "ess6"},
+    ]
+    exp_map = {
+        "b0001": {"has_usable_measurement": "True", "gene_score": "-4.0", "score_category": "essential_strong_defect"},
+        "b0002": {"has_usable_measurement": "True", "gene_score": "-5.0", "score_category": "essential_strong_defect"},
+        "b0003": {"has_usable_measurement": "True", "gene_score": "-6.0", "score_category": "essential_strong_defect"},
+        "b0004": {"has_usable_measurement": "True", "gene_score": "-4.5", "score_category": "essential_strong_defect"},
+        "b0005": {"has_usable_measurement": "True", "gene_score": "0.1", "score_category": "no_substantial_defect"},
+        "b0006": {"has_usable_measurement": "True", "gene_score": "-4.0", "score_category": "essential_strong_defect"},
+    }
+    matched = [
+        {
+            "gene_id": "b0001", "locus_tag": "b0001", "gene_symbol": "g1",
+            "exp_gene_score": -4.0, "relative_growth": 1.0,
+            "agreement_category": "disagree_model_dispensable_exp_defect",
+            "gpr_categories": "isoenzymes_or", "subsystems": "Test",
+        },
+        {
+            "gene_id": "b0004", "locus_tag": "b0004", "gene_symbol": "g4",
+            "exp_gene_score": -4.5, "relative_growth": 1.0,
+            "agreement_category": "disagree_model_dispensable_exp_defect",
+            "gpr_categories": "single_gene", "subsystems": "Test",
+        },
+        {
+            "gene_id": "b0005", "locus_tag": "b0005", "gene_symbol": "g5",
+            "exp_gene_score": 0.1, "relative_growth": 1.0,
+            "agreement_category": "agree_non_essential",
+            "gpr_categories": "single_gene", "subsystems": "Test",
+        },
+    ]
+
+    res = analyze_operon_polarity_risk(matched, genes, exp_map, "LB_aerobic", max_intergenic_bp=100)
+    by_lt = {r["locus_tag"]: r for r in res["discordant_cases"]}
+    assert by_lt["b0001"]["intergenic_gap_bp"] == 20
+    assert by_lt["b0001"]["potential_polarity_flag"] is True
+    assert by_lt["b0004"]["downstream_locus_tag"] == "b0003"
+    assert by_lt["b0004"]["intergenic_gap_bp"] == 30
+    assert by_lt["b0004"]["potential_polarity_flag"] is True
+
+    by_sum = {
+        (r["intergenic_threshold"], r["stratum"]): r for r in res["summary_rows"]
+    }
+    assert by_sum[("<= 100 bp", "disagree_model_dispensable_exp_defect")]["flagged_count"] == 2
+    assert by_sum[("<= 100 bp", "agree_non_essential")]["flagged_count"] == 0
+    assert by_sum[("any_same_strand", "agree_non_essential")]["flagged_count"] == 1
+
+    lo, hi = wilson_confidence_interval(19, 65)
+    assert 0.18 < lo < 0.21 and 0.40 < hi < 0.43
