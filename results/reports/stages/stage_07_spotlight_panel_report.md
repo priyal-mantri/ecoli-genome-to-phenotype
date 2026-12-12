@@ -1,4 +1,4 @@
-# Stage 5 Report — Evidence-Based Spotlight Panel Selection
+# Stage 7 Report — Evidence-Based Spotlight Panel Selection
 
 Generated (UTC): `2026-12-12T11:23:45Z`
 
@@ -59,7 +59,7 @@ Selection was guided by biological interpretability, clear GPR/pathway context, 
 
 ## 4. Final Spotlight Panel (8 Genes)
 
-| # | Locus Tag | Symbol | Category | Exp LB | Exp M9 | Mod LB Rel | Mod M9 Rel | CDS (bp / aa / strand) | Stage 6 DNA |
+| # | Locus Tag | Symbol | Category | Exp LB | Exp M9 | Mod LB Rel | Mod M9 Rel | CDS (bp / aa / strand) | Stage 8 DNA |
 | ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |
 | 1 | `b0179` | `lpxD` | `core_essential` | -9.781 | -9.251 | 0.000 | 0.000 | 1026 bp / 341 aa (+) | Proposed |
 | 2 | `b3967` | `murI` | `core_essential` | -8.863 | -8.805 | 0.000 | 0.000 | 858 bp / 285 aa (+) | Proposed |
@@ -160,12 +160,12 @@ Selection was guided by biological interpretability, clear GPR/pathway context, 
 - **Biological interpretation:** TALA carries GPR 'b0008 or b2464' (talB or talA), allowing non-oxidative PPP transaldolase activity to proceed via the alternate isozyme or redistributed PPP/glycolytic flux.
 - **Caveats:** Single-gene non-essentiality in both model and CRISPRi is consistent with isozyme or pathway buffering, but double-knockout or flux data would be needed to prove redundancy.
 
-## 6. Proposed Stage 6 DNA Mutation Candidates (3 Genes)
+## 6. Proposed Stage 8 DNA Mutation Candidates (3 Genes)
 
-The following Spotlight Panel members are proposed for Stage 6 DNA-to-protein mutation demonstrations (silent, missense, nonsense, and frameshift), based on confirmed essential or M9-specific roles and verified `transl_table=11` CDS annotations in `NC_000913.3.gbff`:
+The following Spotlight Panel members are selected for Stage 8 DNA-to-protein mutation demonstrations (silent, missense, nonsense, and frameshift), based on confirmed essential or M9-specific roles and verified `transl_table=11` CDS annotations in `NC_000913.3.gbff`:
 
 - **`b0179` (`lpxD`, core_essential):** `1026` bp (`341` aa, strand `+`, start `ATG`, `translation_matches_genbank=True`). Core essential (+ strand, 1,026 bp / 341 aa, ATG start, exact GenBank translation); well-suited for silent, missense, nonsense, and frameshift mutation demonstrations.
-- **`b3967` (`murI`, core_essential):** `858` bp (`285` aa, strand `+`, start `ATG`, `translation_matches_genbank=True`). Core essential (+ strand, 858 bp / 285 aa, ATG start, exact GenBank translation); compact single-gene coding sequence ideal for Stage 6 mutation experiments.
+- **`b3967` (`murI`, core_essential):** `858` bp (`285` aa, strand `+`, start `ATG`, `translation_matches_genbank=True`). Core essential (+ strand, 858 bp / 285 aa, ATG start, exact GenBank translation); compact single-gene coding sequence ideal for Stage 8 mutation experiments.
 - **`b0523` (`purE`, condition_specific_m9):** `510` bp (`169` aa, strand `-`, start `ATG`, `translation_matches_genbank=True`). M9-specific essential (- strand, 510 bp / 169 aa, ATG start, exact GenBank translation); compact CDS that also exercises reverse-complement strand translation in Biopython.
 
 ## 7. Limitations and Unresolved Questions
@@ -174,10 +174,10 @@ The following Spotlight Panel members are proposed for Stage 6 DNA-to-protein mu
 2. **Unweighted `OR` rules in iML1515:** Boolean isozyme rules (e.g., `fbaA or fbaB`; `pfkA or pfkB`; `talB or talA`) treat isoenzymes as interchangeable at steady state without enzyme kinetics or regulatory expression constraints.
 3. **Non-essentiality does not prove functional compensation:** Dispensability of `pfkB` or `talB` in single-gene screens is consistent with buffering by an alternate enzyme or pathway, but only double-knockout or flux measurements could confirm redundancy experimentally.
 4. **Steady-state mass balance artifacts:** Under `Sv = 0`, any un-exported or un-sunk metabolic intermediate (`rhcys_c` for `luxS`) forces FBA growth to zero even if non-steady-state dilution or unmodeled clearance tolerates loss *in vivo*.
-5. **Pending Stage 6 review:** No DNA mutations, RNA folding, or unknown-gene investigations have been generated in Stage 5.
+5. **Scope boundary:** Stage 7 covers candidate prioritization and selection only; downstream DNA mutagenesis, RNA secondary-structure folding, and poorly characterized gene profiling are documented separately in Stages 8–10.
 
-## 8. Generated Stage 5 Outputs
+## 8. Generated Stage 7 Outputs
 
 - `results/tables/spotlight_candidate_shortlist.csv`
 - `results/tables/spotlight_panel.csv`
-- `results/reports/stage5_spotlight_panel_report.md`
+- `results/reports/stages/stage_07_spotlight_panel_report.md`

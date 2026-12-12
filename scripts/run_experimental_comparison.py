@@ -1,6 +1,6 @@
-"""CLI entrypoint for Stage 4 experimental comparison and validation.
+"""CLI entrypoint for Stage 6 experimental comparison and validation.
 
-Compares Stage 3 iML1515 single-gene knockout predictions against Stage 1
+Compares Stage 5 iML1515 single-gene knockout predictions against Stage 3
 Rousset et al. MG1655 CRISPRi measurements independently in LB and M9-glucose.
 
 Run from the repository root:
@@ -43,41 +43,41 @@ def build_parser() -> argparse.ArgumentParser:
         "--ko-lb",
         type=Path,
         default=paths.data_processed / "knockout_lb_aerobic.csv",
-        help="Stage 3 LB knockout CSV.",
+        help="Stage 5 LB knockout CSV.",
     )
     parser.add_argument(
         "--ko-m9",
         type=Path,
         default=paths.data_processed / "knockout_m9_glucose_aerobic.csv",
-        help="Stage 3 M9-glucose knockout CSV.",
+        help="Stage 5 M9-glucose knockout CSV.",
     )
     parser.add_argument(
         "--exp-lb",
         type=Path,
         default=paths.data_processed / "rousset_mg1655_lb.csv",
-        help="Stage 1 processed MG1655 LB CSV.",
+        help="Stage 3 processed MG1655 LB CSV.",
     )
     parser.add_argument(
         "--exp-m9",
         type=Path,
         default=paths.data_processed / "rousset_mg1655_m9_glucose.csv",
-        help="Stage 1 processed MG1655 M9-glucose CSV.",
+        help="Stage 3 processed MG1655 M9-glucose CSV.",
     )
     parser.add_argument(
         "--mapping",
         type=Path,
         default=paths.data_processed / "gene_model_mapping.csv",
-        help="Phase 2 gene_model_mapping.csv.",
+        help="Stage 2 gene_model_mapping.csv.",
     )
     parser.add_argument(
         "--gpr-summary",
         type=Path,
         default=paths.data_processed / "iml1515_gpr_summary.csv",
-        help="Phase 2 iml1515_gpr_summary.csv for GPR/subsystem context.",
+        help="Stage 2 iml1515_gpr_summary.csv for GPR/subsystem context.",
     )
     parser.add_argument("--processed-dir", type=Path, default=paths.data_processed)
     parser.add_argument("--tables-dir", type=Path, default=paths.results_tables)
-    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports)
+    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports / "stages")
     return parser
 
 
@@ -140,13 +140,13 @@ def _build_stage4_report(
         for r in sample_ess
     )
 
-    return f"""# Stage 4 Experimental Comparison Report — `iML1515` vs. Rousset et al. MG1655 CRISPRi
+    return f"""# Stage 6 Experimental Comparison Report — `iML1515` vs. Rousset et al. MG1655 CRISPRi
 
 Generated (UTC): `{generated_utc}`
 
 ## 1. Objective & Experimental Context
 
-Compare Stage 3 single-gene knockout predictions (`iML1515`, 1,515 biological genes) against Stage 1 *E. coli* K-12 MG1655 CRISPRi scores (`MG1655_LB` and `MG1655_M9`) from Rousset et al. (2021) independently in both growth environments.
+Compare Stage 5 single-gene knockout predictions (`iML1515`, 1,515 biological genes) against Stage 3 *E. coli* K-12 MG1655 CRISPRi scores (`MG1655_LB` and `MG1655_M9`) from Rousset et al. (2021) independently in both growth environments.
 
 > **Methodological distinction:** Rousset et al. measured **CRISPRi transcriptional repression** (knockdown via dCas9 + sgRNA), whereas COBRApy FBA simulates **complete metabolic gene deletion** at steady state. Disagreements therefore reflect both modelling assumptions and experimental assay differences rather than proving either dataset "wrong".
 
@@ -234,7 +234,7 @@ Disagreements between `iML1515` FBA knockouts and Rousset et al. CRISPRi screens
 - `results/tables/confusion_matrix_m9_glucose_2x2.csv` & `confusion_matrix_m9_glucose_3x4.csv`
 - `results/tables/comparison_condition_dependent.csv`
 - `results/tables/comparison_key_disagreements.csv`
-- `results/reports/stage4_experimental_comparison_report.md`
+- `results/reports/stages/stage_06_experimental_comparison_report.md`
 """
 
 
@@ -321,7 +321,7 @@ def run_stage4_comparison(
     summary_csv = write_csv_rows(tables_dir / "comparison_summary.csv", summary_rows)
 
     reports_dir.mkdir(parents=True, exist_ok=True)
-    report_md = reports_dir / "stage4_experimental_comparison_report.md"
+    report_md = reports_dir / "stage_06_experimental_comparison_report.md"
     report_md.write_text(
         _build_stage4_report(
             lb_data=lb_raw,

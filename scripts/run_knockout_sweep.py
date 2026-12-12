@@ -44,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create the CLI argument parser."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description=f"Run Stage 3 single-gene knockout sweep on {MODEL_ID} (excluding s0001)."
+        description=f"Run Stage 5 single-gene knockout sweep on {MODEL_ID} (excluding s0001)."
     )
     parser.add_argument(
         "--model",
@@ -67,8 +67,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reports-dir",
         type=Path,
-        default=paths.results_reports,
-        help="Directory for Stage 3 markdown report.",
+        default=paths.results_reports / "stages",
+        help="Directory for Stage 5 markdown report.",
     )
     return parser
 
@@ -130,13 +130,13 @@ def _build_stage3_report(
         f"`{r['gene_id']}` ({r['gene_symbol'] or 'no_symbol'})" for r in m9_spec_examples
     )
 
-    return f"""# Stage 3 Single-Gene Knockout Sweep Report — `{MODEL_ID}`
+    return f"""# Stage 5 Single-Gene Knockout Sweep Report — `{MODEL_ID}`
 
 Generated (UTC): `{generated_utc}`
 
 ## 1. Objective & Scope
 
-Perform independent in-silico single-gene deletions across all **{len(lb_res):,} biological genes** in `data/raw/{model_path.name}` (explicitly excluding `{', '.join(sorted(EXCLUDED_MODEL_GENES))}`) under both Stage 2 aerobic environments (`LB_aerobic` and `M9_glucose_aerobic`). No Stage 4 experimental comparisons or Spotlight selections were performed in this stage.
+Perform independent in-silico single-gene deletions across all **{len(lb_res):,} biological genes** in `data/raw/{model_path.name}` (explicitly excluding `{', '.join(sorted(EXCLUDED_MODEL_GENES))}`) under both Stage 4 aerobic environments (`LB_aerobic` and `M9_glucose_aerobic`). No Stage 6 experimental comparisons or Spotlight selections were performed in this stage.
 
 ## 2. Methods & Classification Thresholds
 
@@ -181,11 +181,11 @@ Sample `m9_specific_essential` genes (auxotrophic/minimal-medium essential in FB
 - `data/processed/knockout_m9_glucose_aerobic.csv`
 - `data/processed/knockout_sweep_1515_genes.csv`
 - `results/tables/knockout_phenotype_summary.csv`
-- `results/reports/stage3_knockout_sweep_report.md`
+- `results/reports/stages/stage_05_knockout_sweep_report.md`
 
 ## 7. Limitations
 
-- Model-predicted essentiality reflects stoichiometric biomass feasibility under the Stage 2 `M9_glucose_aerobic` and approximate `LB_aerobic` bounds, **not** experimentally established essentiality.
+- Model-predicted essentiality reflects stoichiometric biomass feasibility under the Stage 4 `M9_glucose_aerobic` and approximate `LB_aerobic` bounds, **not** experimentally established essentiality.
 - Static FBA assumes metabolic steady state and optimal biomass yield without transcriptional regulation, kinetics, or non-metabolic cellular processes.
 """
 
@@ -225,7 +225,7 @@ def run_stage3_sweep(
     summary_csv = write_csv_rows(tables_dir / "knockout_phenotype_summary.csv", summary_rows)
 
     reports_dir.mkdir(parents=True, exist_ok=True)
-    report_md = reports_dir / "stage3_knockout_sweep_report.md"
+    report_md = reports_dir / "stage_05_knockout_sweep_report.md"
     report_md.write_text(_build_stage3_report(model_path, sweep, wt_after), encoding="utf-8")
 
     return {

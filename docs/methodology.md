@@ -1,89 +1,85 @@
 # Methodology
 
-This document outlines the planned workflow, inputs, methods, outputs, assumptions, and limitations for each phase of the project. Implementation proceeds incrementally, one phase at a time.
+This document summarizes the computational methods, mathematical formulations, thresholds, outputs, and limitations across Stages 1–10. Detailed per-stage execution specifications are linked under [docs/stages/](stages/stage_01_genome_characterization.md).
 
 ---
 
-## Phase 1 — Reference Genome Retrieval and Sequence Analysis
+## Stage 1 — Reference Genome Retrieval and Sequence Characterization
 
-- **Objective:** Obtain and characterize the reference genome sequence and gene annotations of *E. coli* K-12 MG1655.
-- **Input Data:**
-  - Reference genome FASTA (`NC_000913.3` / `U00096.3`)
-  - Reference genome annotation in GenBank format (`NC_000913.3` / `U00096.3`)
-- **Processing Steps & Methods:**
-  - Retrieve and verify checksums/metadata for the reference FASTA and GenBank files (stored under `data/raw/`).
-  - Parse records with Biopython (`Bio.SeqIO`).
-  - Compute genome length, nucleotide counts/fractions (`A`, `T`, `G`, `C`, and ambiguous bases if present), overall GC content, sliding-window GC skew `(G - C) / (G + C)`, and selected *k*-mer frequencies.
-  - Extract annotated gene/CDS metadata (e.g., locus tag / `b`-number, gene symbol, genomic coordinates, strand, product description).
-- **Planned Output Files:**
-  - `data/processed/mg1655_genes.csv` (extracted gene-level table)
-  - `results/tables/sequence_summary.csv` and k-mer/GC-skew tables
-  - `results/figures/` sequence plots (GC skew, k-mer distributions)
-  - `results/reports/phase1_sequence_analysis.md`
-- **Assumptions & Limitations:**
-  - Relies on the current RefSeq/GenBank annotation (`NC_000913.3` / `U00096.3`); unannotated ORFs or updated functional curations outside this release are not automatically reflected.
-  - Sequence composition metrics characterize genomic structure rather than gene expression or metabolic flux.
+- **Inputs:** Official NCBI RefSeq `NC_000913.3` (`U00096.3`) FASTA (`data/raw/NC_000913.3.fasta`) and GenBank flat file (`data/raw/NC_000913.3.gbff`).
+- **Methods:** Parsed via Biopython (`Bio.SeqIO`) to verify identical FASTA and GenBank sequence SHA-256 digests (`4,641,652` bp), compute nucleotide composition (`A`, `T`, `G`, `C`, ambiguous bases), global GC content (`50.7907%`), non-overlapping 10,000 bp sliding-window GC skew `(G - C) / (G + C)` and cumulative skew (tracking `oriC` and *ter* asymmetry), canonical 3-mer frequencies (`64` trinucleotides), and deduplicated locus annotations (`4,651` unique loci, `4,308` CDS entries including `18` pseudogene-annotated CDS).
+- **Key Outputs:** `data/processed/mg1655_genes.csv`, `results/tables/sequence_summary.csv`, `kmer_frequencies.csv`, `gc_skew.csv`, `results/figures/overview/gc_skew.png`, `results/figures/overview/kmer_distribution.png`, `results/reports/stages/stage_01_genome_characterization_report.md`.
+- **Limitations:** Feature annotations reflect the static `NC_000913.3` release; compositional metrics describe sequence structure rather than expression or flux.
 
 ---
 
-## Phase 2 — Functional and Metabolic Model Analysis
+## Stage 2 — Metabolic Model Characterization, GPR Parsing, and Mapping
 
-- **Objective:** Characterize the `iML1515` genome-scale metabolic model, its functional pathway coverage, GPR Boolean relationships, structural/stoichiometric quality, baseline feasibility, and mapping to the `NC_000913.3` MG1655 reference genome.
-- **Input Data:**
-  - `data/raw/iML1515.xml` (authoritative BiGG SBML model, preserved unmodified) and `data/raw/iML1515.json` (read-only companion subsystem metadata).
-  - Phase 1 extracted gene table (`data/processed/mg1655_genes.csv`, `NC_000913.3`).
-- **Processing Steps & Methods:**
-  - Load `iML1515.xml` using COBRApy (`cobra.io.read_sbml_model`) and verify model identity, compartments, and baseline dimensions (`1,516` genes, `2,712` reactions, `1,877` metabolites, `3` compartments).
-  - Parse GPR Boolean expressions using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`) to classify rules (`single_gene`, `complex_and`, `isoenzymes_or`, `mixed_and_or`, `no_gpr`).
-  - Verify representation of 12 target metabolic areas and landmark reactions directly against model reactions and companion BiGG subsystem annotations.
-  - Map model gene IDs (Blattner `b`-numbers) to Phase 1 `locus_tag`s deterministically without forcing ambiguous or symbol-only matches.
-  - Audit structural integrity, reaction bounds, stoichiometric mass/charge balance (`rxn.check_mass_balance()`), biomass objective configuration, and wild-type baseline FBA feasibility on an unmodified model copy.
-- **Generated Output Files:**
-  - `data/processed/iml1515_genes.csv`, `iml1515_reactions.csv`, `iml1515_metabolites.csv`, `iml1515_gpr_summary.csv`, `gene_model_mapping.csv`
-  - `results/tables/` (`model_summary.csv`, `compartment_summary.csv`, `subsystem_summary.csv`, `functional_areas_summary.csv`, `landmark_pathway_reactions.csv`, `gpr_metrics_summary.csv`, `gene_mapping_summary.csv`, `structural_checks_summary.csv`, `reaction_balance_audit.csv`, `reaction_balance_summary.csv`, `reaction_bounds_summary.csv`, `biomass_objective_summary.csv`, `baseline_feasibility_summary.csv`, `default_medium_exchanges.csv`)
-  - `results/figures/` (`functional_subsystems.png`, `gpr_breakdown.png`, `genome_model_coverage.png`)
-  - `results/reports/gpr_analysis_summary.md` and `results/reports/phase2_metabolic_model_analysis.md`
-- **Assumptions & Limitations:**
-  - GPR rules represent static Boolean logic and omit enzyme kinetics, transcriptional regulation, and protein abundance.
-  - The BiGG SBML Level 3 export leaves `subsystem` tags empty across all reactions, requiring read-only cross-reference to BiGG `iML1515.json` for subsystem labels.
-  - Unmatched identifiers (`s0001` spontaneous placeholder, `b4104`/`phnE` pseudogene split) and non-metabolic genomic loci are preserved explicitly rather than force-merged.
+- **Inputs:** BiGG `iML1515.xml` (SBML Level 3, preserved unmodified), read-only `iML1515.json` companion metadata (providing curated reaction `subsystem` labels omitted from the SBML file), and `data/processed/mg1655_genes.csv`.
+- **Methods:** Loaded via `cobra.io.read_sbml_model` (`1,516` genes, `2,712` reactions, `1,877` metabolites, `3` compartments: `c`, `p`, `e`). Boolean GPR rules were classified via COBRApy's AST-based `GPR` parser into `single_gene` (`1,210`), `complex_and` (`490`), `isoenzymes_or` (`378`), `mixed_and_or` (`121`), and `no_gpr` (`513`). Deterministic `locus_tag` matching linked `1,514 / 1,516` model genes to `NC_000913.3` (`s0001` spontaneous placeholder and `b4104`/`phnE` pseudogene split left explicitly unmapped). Structural, reaction-bound, and `check_mass_balance()` audits verified biomass objective `BIOMASS_Ec_iML1515_core_75p37M`.
+- **Key Outputs:** `data/processed/iml1515_*.csv`, `data/processed/gene_model_mapping.csv`, `results/tables/model_summary.csv`, `gpr_metrics_summary.csv`, `gene_mapping_summary.csv`, `structural_checks_summary.csv`, `reaction_balance_summary.csv`, `results/figures/metabolism/*.png`, `results/reports/stages/stage_02_metabolic_model_report.md`.
+- **Limitations:** Static Boolean GPR rules exclude transcriptional regulation, enzyme kinetics, and protein abundance.
 
 ---
 
-## Phase 3 — Computational Modelling and In-Silico Gene Knockouts
+## Stage 3 — Experimental CRISPRi Data Processing
 
-- **Objective:** Predict single-gene deletion effects on biomass production across selected environmental conditions using Flux Balance Analysis (FBA).
-- **Mathematical Formulation:**
+- **Inputs:** Rousset et al. (2021) supplementary workbook `data/raw/41564_2020_839_MOESM4_ESM.xlsx` (`Table S3` and `Table S4`, DOI `10.1038/s41564-020-00839-y`).
+- **Methods:** Extracted MG1655-specific gene fitness scores (`MG1655_LB` and `MG1655_M9` across `3,424` rows: `3,276` CDS, `147` noncoding RNAs, `1` non-targeting control). Tracked `duplicate_occurrence` (`b0470`/`dnaX` duplicate flagged) and `has_usable_measurement` (`3,272` non-duplicate usable CDS records after excluding `b1210`, `b1212`, `b3560` missing values). Classified scores using fixed documented thresholds: `< -3.0` (`essential_strong_defect`), `[-3.0, -1.0]` (`intermediate_effect`), and `> -1.0` (`no_substantial_defect`).
+- **Key Outputs:** `data/processed/rousset_mg1655_lb.csv`, `data/processed/rousset_mg1655_m9_glucose.csv`, `results/tables/rousset_mg1655_summary.csv`, `results/reports/stages/stage_03_rousset_data_note.md`.
+- **Limitations:** Pooled CRISPRi measures transcriptional repression across ~15 generations and is sensitive to partial knockdown and operon polarity.
+
+---
+
+## Stage 4 — Growth Media Configuration and Baseline FBA
+
+- **Formulation:** Standard steady-state Flux Balance Analysis:
   $$\max_{v} \; c^{\top} v \quad \text{subject to} \quad S v = 0, \quad l \le v \le u$$
-  where $S$ is the stoichiometric matrix, $v$ is the vector of reaction fluxes, $c$ is the objective coefficient vector (biomass reaction), and $l, u$ are lower and upper flux bounds reflecting thermodynamic reversibility and nutrient uptake constraints.
-- **Processing Steps & Methods:**
-  - Define explicit exchange-reaction bounds for each selected growth medium/condition (e.g., aerobic minimal glucose medium and additional curated conditions selected before execution).
-  - Compute wild-type baseline growth rate via FBA.
-  - Perform systematic single-gene deletions (`cobra.flux_analysis.single_gene_deletion` or equivalent controlled knockout loop) under each condition.
-  - Record solver status, mutant biomass flux, and relative growth ratio (`mutant_growth / wildtype_growth`).
-- **Planned Output Files:**
-  - `data/processed/knockout_predictions.csv` (or condition-indexed results table)
-  - `results/tables/knockout_summary_by_condition.csv`
-- **Assumptions & Limitations:**
-  - FBA assumes metabolic steady state ($Sv = 0$) and optimality of biomass yield, which may not hold immediately after gene perturbation or under sub-optimal regulatory states.
-  - Choice of exchange bounds and growth-viability threshold directly influences essentiality calls.
+  maximizing `BIOMASS_Ec_iML1515_core_75p37M`.
+- **Environments:**
+  - `M9_glucose_aerobic`: defined minimal salts, inorganic phosphate/sulfate/ammonium, trace metals, aerobic `EX_o2_e` (`1000.0`), and `EX_glc__D_e` uptake `10.0 mmol/gDW/h`, yielding wild-type growth `0.876997 h^-1`.
+  - `LB_aerobic`: curated rich-medium approximation (`M9` salts/trace ions plus 20 L-amino acids capped at `5.0`, purine/pyrimidine nucleobases/nucleosides capped at `2.0`, and vitamins at `0.1 mmol/gDW/h`, with glucose uptake `0.0`), yielding wild-type growth `2.147542 h^-1`.
+- **Key Outputs:** `results/tables/media_exchange_bounds.csv`, `wildtype_baseline_growth.csv`, `results/reports/stages/stage_04_growth_media_report.md`.
+- **Limitations:** `LB_aerobic` uses monomeric amino-acid/nucleobase bounds rather than unmodeled Miller's LB oligopeptides.
 
 ---
 
-## Phase 4 — Experimental Comparison, Evaluation, and Error Analysis
+## Stage 5 — Genome-Scale Single-Gene Knockout Sweep
 
-- **Objective:** Benchmark FBA knockout predictions and a simpler GPR baseline against verified public experimental knockout datasets.
-- **Processing Steps & Methods:**
-  - Audit candidate experimental datasets for strain identity (explicitly distinguishing K-12 MG1655 vs. K-12 BW25113), growth medium, gene identifiers, and phenotype definitions.
-  - Match model genes to experimental genes using verified identifier tables.
-  - Implement a simple GPR-based baseline predictor (without stoichiometric flux optimization) for direct comparison.
-  - Compute condition-specific confusion matrices, precision, recall, specificity, and balanced accuracy.
-  - Categorize false positives and false negatives by GPR type, subsystem, model coverage, strain differences, and medium discrepancies, clearly separating established observations from explanatory hypotheses.
-- **Planned Output Files:**
-  - `results/tables/benchmark_metrics.csv`
-  - `results/tables/error_analysis_cases.csv`
-  - `results/figures/` ROC/confusion/comparison figures
-  - `results/reports/phase4_benchmark_and_error_analysis.md`
-- **Assumptions & Limitations:**
-  - Experimental fitness screens often use BW25113 (e.g., Keio collection backgrounds) rather than MG1655; known strain-specific deletions/mutations must be accounted for rather than ignored.
-  - Continuous experimental fitness measurements require transparent binarization thresholds when evaluating binary growth/no-growth accuracy.
+- **Methods:** Independent single-gene deletions via `cobra.flux_analysis.single_gene_deletion` across all `1,515` biological genes in `iML1515` (excluding `s0001`) under both `LB_aerobic` and `M9_glucose_aerobic`, preserving the unmodified model state (`with model:` context). Phenotypes classified by relative growth ratio `r = v_KO / v_WT`: `r < 1e-6` (`essential_no_growth`), `1e-6 <= r < 0.5` (`strong_growth_impairment`), `0.5 <= r < 0.95` (`moderate_growth_impairment`), and `r >= 0.95` (`no_substantial_effect`).
+- **Key Outputs:** `data/processed/knockout_lb_aerobic.csv`, `knockout_m9_glucose_aerobic.csv`, `knockout_sweep_1515_genes.csv`, `results/tables/knockout_phenotype_summary.csv`, `results/reports/stages/stage_05_knockout_sweep_report.md`.
+
+---
+
+## Stage 6 — Experimental Benchmarking and Discrepancy Analysis
+
+- **Methods:** Deterministic primary `locus_tag` join between the `1,515` Stage 5 biological model genes and the `3,272` usable non-duplicate CDS entries from Stage 3 yields **`1,298` matched genes** per medium (`217` model genes unmatched; `1,974` experimental non-metabolic CDS absent from `iML1515`). Generated 3x4 multi-category confusion matrices alongside binary essentiality statistics (`essential_no_growth` vs. `score < -3.0`: precision, recall, specificity, and balanced accuracy) and condition-dependent shift classifications.
+- **Key Outputs:** `data/processed/comparison_lb.csv`, `comparison_m9_glucose.csv`, `comparison_unmatched.csv`, `results/tables/comparison_summary.csv`, `confusion_matrix_*`, `comparison_condition_dependent.csv`, `comparison_key_disagreements.csv`, `results/reports/stages/stage_06_experimental_comparison_report.md`.
+
+---
+
+## Stage 7 — Evidence-Based Spotlight Panel Selection
+
+- **Methods:** Programmatic candidate screening across the `1,298` matched genes into five defined categories (`core_essential`, `condition_specific_m9`, `disagreement_model_dispensable_exp_defect`, `disagreement_model_essential_exp_no_defect`, and `non_essential_redundant_gpr`), verified against `NC_000913.3.gbff` CDS boundaries and `iML1515` GPR/reaction tables, yielding an eight-gene panel (`lpxD`, `murI`, `ilvD`, `purE`, `fbaA`, `luxS`, `pfkB`, `talB`).
+- **Key Outputs:** `results/tables/spotlight_candidate_shortlist.csv`, `results/tables/spotlight_panel.csv`, `results/reports/stages/stage_07_spotlight_panel_report.md`.
+
+---
+
+## Stage 8 — DNA-to-Protein Mutation Experiments
+
+- **Methods:** Extracted 5'->3' coding sequences for `lpxD` (`b0179`, `+`), `murI` (`b3967`, `+`), and `purE` (`b0523`, `-` reverse-complemented) directly from `NC_000913.3.gbff`, verified exact `transl_table=11` translation identity, and introduced validated `silent`, `missense`, `nonsense`, and 1-bp `frameshift_deletion` variants (`12` variants total) avoiding the start codon.
+- **Key Outputs:** `results/tables/mutation_summary.csv`, `mutation_sequence_comparison.csv`, `results/sequences/b*_{dna,mrna,protein}.fasta`, `results/reports/stages/stage_08_dna_mutation_report.md`.
+
+---
+
+## Stage 9 — Small-RNA Sequence and Secondary-Structure Experiments
+
+- **Methods:** Extracted 5'->3' `ncRNA` sequences for `micA` (`b4442`, `73` nt, `+`) and `ryhB` (`b4451`, `95` nt, `-`) from `NC_000913.3.gbff`, converted `T -> U`, and predicted wild-type and variant MFE structures, McCaskill ensemble free energies, centroid structures, base-pair distances (`RNA.bp_distance`), and tree-edit distances using the optional `ViennaRNA` (`RNA` v`2.8.0`) package at `37.0 °C`. Four variants per sRNA tested 5'-arm stem disruption, 3'-arm stem disruption, compensatory double-mutant restoration, and apical loop substitution.
+- **Key Outputs:** `results/tables/rna_folding_summary.csv`, `rna_mutation_comparison.csv`, `results/sequences/b*_rna.fasta`, `results/structures/b*_structures.dbn`, `results/figures/mutations/rna_structure_{micA,ryhB}.png`, `results/reports/stages/stage_09_rna_folding_report.md`.
+
+---
+
+## Stage 10 — Poorly Characterized Gene Investigation
+
+- **Methods:** Screened all `4,308` CDS entries in `mg1655_genes.csv` into four annotation tiers (`337` `unknown_hypothetical_duf` loci), cross-referenced CRISPRi fitness defects and `iML1515` absence, excluded likely annotation artifacts (`ANF00069` on `yqgD`) and annotated ribosome-maturation genes (`yceD`), and queried UniProtKB, InterPro/Pfam, ColabFold MMseqs2 (`UniRef100`), RCSB PDB, and AlphaFold DB for `yqgE` (`b2948`) and `ybeD` (`b0631`).
+- **Key Outputs:** `results/tables/unknown_gene_candidates.csv`, `unknown_gene_evidence.csv`, `results/reports/gene_profiles/b2948_yqgE_profile.md`, `b0631_ybeD_profile.md`, `results/reports/stages/stage_10_unknown_gene_report.md`.

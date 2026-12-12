@@ -328,6 +328,7 @@ def test_stage8_investigation_and_script_outputs(tmp_path: Path, monkeypatch: py
     monkeypatch.setattr(s8_mod, "DEFAULT_STAGE8_TARGETS", targets)
     tables_dir = tmp_path / "tables"
     reports_dir = tmp_path / "reports"
+    profiles_dir = tmp_path / "gene_profiles"
     rc = stage8_main(
         [
             "--genbank", str(fx["gb"]),
@@ -338,11 +339,12 @@ def test_stage8_investigation_and_script_outputs(tmp_path: Path, monkeypatch: py
             "--external-dir", str(fx["ext"]),
             "--tables-dir", str(tables_dir),
             "--reports-dir", str(reports_dir),
+            "--profiles-dir", str(profiles_dir),
         ]
     )
     assert rc == 0
     assert (tables_dir / "unknown_gene_candidates.csv").is_file()
     assert (tables_dir / "unknown_gene_evidence.csv").is_file()
-    assert (reports_dir / "gene_profiles" / "b_unk1_yunkA_profile.md").is_file()
-    assert (reports_dir / "gene_profiles" / "b_unk2_yunkB_profile.md").is_file()
-    assert (reports_dir / "stage8_unknown_gene_investigation_report.md").is_file()
+    assert (profiles_dir / "b_unk1_yunkA_profile.md").is_file()
+    assert (profiles_dir / "b_unk2_yunkB_profile.md").is_file()
+    assert (reports_dir / "stage_10_unknown_gene_report.md").is_file()

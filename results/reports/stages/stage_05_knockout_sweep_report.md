@@ -1,10 +1,10 @@
-# Stage 3 Single-Gene Knockout Sweep Report — `iML1515`
+# Stage 5 Single-Gene Knockout Sweep Report — `iML1515`
 
 Generated (UTC): `2026-12-12T11:11:00Z`
 
 ## 1. Objective & Scope
 
-Perform independent in-silico single-gene deletions across all **1,515 biological genes** in `data/raw/iML1515.xml` (explicitly excluding `s0001`) under both Stage 2 aerobic environments (`LB_aerobic` and `M9_glucose_aerobic`). No Stage 4 experimental comparisons or Spotlight selections were performed in this stage.
+Perform independent in-silico single-gene deletions across all **1,515 biological genes** in `data/raw/iML1515.xml` (explicitly excluding `s0001`) under both Stage 4 aerobic environments (`LB_aerobic` and `M9_glucose_aerobic`). Experimental comparison and Spotlight Panel selection follow in Stages 6–7.
 
 ## 2. Methods & Classification Thresholds
 
@@ -53,9 +53,9 @@ Sample `m9_specific_essential` genes (auxotrophic/minimal-medium essential in FB
 - `data/processed/knockout_m9_glucose_aerobic.csv`
 - `data/processed/knockout_sweep_1515_genes.csv`
 - `results/tables/knockout_phenotype_summary.csv`
-- `results/reports/stage3_knockout_sweep_report.md`
+- `results/reports/stages/stage_05_knockout_sweep_report.md`
 
 ## 7. Limitations
 
-- Model-predicted essentiality reflects stoichiometric biomass feasibility under the Stage 2 `M9_glucose_aerobic` and approximate `LB_aerobic` bounds, **not** experimentally established essentiality.
+- Model-predicted essentiality reflects stoichiometric biomass feasibility under the Stage 4 `M9_glucose_aerobic` and approximate `LB_aerobic` bounds, **not** experimentally established essentiality.
 - Static FBA assumes metabolic steady state and optimal biomass yield without transcriptional regulation, kinetics, or non-metabolic cellular processes.

@@ -1,13 +1,13 @@
-"""CLI entrypoint to run Phase 1 sequence analysis on E. coli K-12 MG1655.
+"""CLI entrypoint to run Stage 1 sequence analysis on E. coli K-12 MG1655.
 
 Generates:
 - data/processed/mg1655_genes.csv
 - results/tables/sequence_summary.csv
 - results/tables/kmer_frequencies.csv
 - results/tables/gc_skew.csv
-- results/figures/gc_skew.png
-- results/figures/kmer_distribution.png
-- results/reports/phase1_sequence_analysis.md
+- results/figures/overview/gc_skew.png
+- results/figures/overview/kmer_distribution.png
+- results/reports/stages/stage_01_genome_characterization_report.md
 
 Run from the repository root:
     python3 scripts/run_sequence_analysis.py
@@ -43,7 +43,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create the CLI argument parser."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description=f"Run Phase 1 sequence analysis for {REFSEQ_ACCESSION}."
+        description=f"Run Stage 1 sequence analysis for {REFSEQ_ACCESSION}."
     )
     parser.add_argument(
         "--accession",
@@ -77,13 +77,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--figures-dir",
         type=Path,
-        default=paths.results_figures,
+        default=paths.results_figures / "overview",
         help="Directory for generated PNG figures.",
     )
     parser.add_argument(
         "--reports-dir",
         type=Path,
-        default=paths.results_reports,
+        default=paths.results_reports / "stages",
         help="Directory for generated markdown reports.",
     )
     parser.add_argument(
@@ -226,15 +226,15 @@ In circular bacterial chromosomes, cumulative GC skew extrema typically correspo
 - `results/tables/sequence_summary.csv`
 - `results/tables/gc_skew.csv`
 - `results/tables/kmer_frequencies.csv`
-- `results/figures/gc_skew.png`
-- `results/figures/kmer_distribution.png`
-- `results/reports/phase1_sequence_analysis.md`
+- `results/figures/overview/gc_skew.png`
+- `results/figures/overview/kmer_distribution.png`
+- `results/reports/stages/stage_01_genome_characterization_report.md`
 
 ## 7. Assumptions & Limitations
 
 - All annotations reflect the NCBI RefSeq `{validation['expected_accession']}` flat-file release; newly proposed ORFs or post-release re-annotations are not reflected unless updated from RefSeq.
 - Sequence composition, GC skew, and *k*-mer profiles describe genomic organization rather than gene expression levels, enzyme activity, or metabolic flux.
-- Functional metabolic roles and gene–protein–reaction (GPR) mappings are deferred to Phase 2 (`iML1515`).
+- Functional metabolic roles and gene–protein–reaction (GPR) mappings are performed in Stage 2 (`iML1515`).
 """
 
 
@@ -345,7 +345,7 @@ def run_phase1_analysis(
     )
 
     # 5. Markdown report
-    report_path = reports_dir / "phase1_sequence_analysis.md"
+    report_path = reports_dir / "stage_01_genome_characterization_report.md"
     report_text = _build_phase1_report(
         validation=validation,
         summary=summary,

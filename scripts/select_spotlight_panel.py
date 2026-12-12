@@ -1,9 +1,9 @@
-"""CLI entrypoint for Stage 5 evidence-based Spotlight Panel selection.
+"""CLI entrypoint for Stage 7 evidence-based Spotlight Panel selection.
 
-Screens all matched Stage 4 genes across core-essential, condition-specific,
+Screens all matched Stage 6 genes across core-essential, condition-specific,
 model-experiment disagreement, and non-essential OR-rule candidate pools,
 verifies CDS integrity in NC_000913.3.gbff, writes ranked shortlist and
-Spotlight Panel CSVs, and builds results/reports/stage5_spotlight_panel_report.md.
+Spotlight Panel CSVs, and builds results/reports/stages/stage_07_spotlight_panel_report.md.
 
 Run from the repository root:
     python3 scripts/select_spotlight_panel.py
@@ -37,7 +37,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for Stage 5 Spotlight Panel selection."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description="Select evidence-based Spotlight Panel genes and Stage 6 DNA candidates."
+        description="Select evidence-based Spotlight Panel genes and Stage 8 DNA candidates."
     )
     parser.add_argument("--comp-lb", type=Path, default=paths.data_processed / "comparison_lb.csv")
     parser.add_argument(
@@ -53,7 +53,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--top-n", type=int, default=5, help="Candidates per category in shortlist.")
     parser.add_argument("--tables-dir", type=Path, default=paths.results_tables)
-    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports)
+    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports / "stages")
     return parser
 
 
@@ -70,7 +70,7 @@ def _format_stage5_report(
     stage6_rows = [r for r in panel_rows if r["proposed_for_stage6_dna"]]
 
     lines: list[str] = [
-        "# Stage 5 Report — Evidence-Based Spotlight Panel Selection",
+        "# Stage 7 Report — Evidence-Based Spotlight Panel Selection",
         "",
         f"Generated (UTC): `{timestamp}`",
         "",
@@ -125,7 +125,7 @@ def _format_stage5_report(
             "",
             f"## 4. Final Spotlight Panel ({len(panel_rows)} Genes)",
             "",
-            "| # | Locus Tag | Symbol | Category | Exp LB | Exp M9 | Mod LB Rel | Mod M9 Rel | CDS (bp / aa / strand) | Stage 6 DNA |",
+            "| # | Locus Tag | Symbol | Category | Exp LB | Exp M9 | Mod LB Rel | Mod M9 Rel | CDS (bp / aa / strand) | Stage 8 DNA |",
             "| ---: | --- | --- | --- | ---: | ---: | ---: | ---: | --- | --- |",
         ]
     )
@@ -164,9 +164,9 @@ def _format_stage5_report(
 
     lines.extend(
         [
-            f"## 6. Proposed Stage 6 DNA Mutation Candidates ({len(stage6_rows)} Genes)",
+            f"## 6. Proposed Stage 8 DNA Mutation Candidates ({len(stage6_rows)} Genes)",
             "",
-            "The following Spotlight Panel members are proposed for Stage 6 DNA-to-protein mutation demonstrations (silent, missense, nonsense, and frameshift), based on confirmed essential or M9-specific roles and verified `transl_table=11` CDS annotations in `NC_000913.3.gbff`:",
+            "The following Spotlight Panel members are proposed for Stage 8 DNA-to-protein mutation demonstrations (silent, missense, nonsense, and frameshift), based on confirmed essential or M9-specific roles and verified `transl_table=11` CDS annotations in `NC_000913.3.gbff`:",
             "",
         ]
     )
@@ -193,7 +193,7 @@ def _format_stage5_report(
             "",
             "- `results/tables/spotlight_candidate_shortlist.csv`",
             "- `results/tables/spotlight_panel.csv`",
-            "- `results/reports/stage5_spotlight_panel_report.md`",
+            "- `results/reports/stages/stage_07_spotlight_panel_report.md`",
             "",
         ]
     )
@@ -233,7 +233,7 @@ def run_stage5_selection(args: argparse.Namespace) -> dict[str, Any]:
     panel_csv = write_csv_rows(args.tables_dir / "spotlight_panel.csv", panel_rows)
 
     args.reports_dir.mkdir(parents=True, exist_ok=True)
-    report_path = args.reports_dir / "stage5_spotlight_panel_report.md"
+    report_path = args.reports_dir / "stage_07_spotlight_panel_report.md"
     report_text = _format_stage5_report(
         matched_count=len(records),
         pool_counts=pool_counts,
@@ -263,7 +263,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Category pool counts: {summary['pool_counts']}")
     print(f"Shortlist rows written: {summary['shortlist_count']} -> {summary['shortlist_csv']}")
     print(f"Spotlight panel genes: {summary['panel_count']} -> {summary['panel_csv']}")
-    print(f"Proposed Stage 6 DNA candidates: {summary['stage6_candidates']}")
+    print(f"Proposed Stage 8 DNA candidates: {summary['stage6_candidates']}")
     print(f"Report written: {summary['report_path']}")
     return 0
 

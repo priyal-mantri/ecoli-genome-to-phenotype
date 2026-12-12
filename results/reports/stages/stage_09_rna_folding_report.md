@@ -1,4 +1,4 @@
-# Stage 7 Report — Small-RNA Sequence and Secondary-Structure Experiments
+# Stage 9 Report — Small-RNA Sequence and Secondary-Structure Experiments
 
 Generated (UTC): `2026-12-12T11:43:35Z`
 
@@ -79,8 +79,8 @@ ryhB_loop_39A>U         : ((((...((....)).))))((((....((..((((......))))..))....
 
 Base-pair arc diagrams and partition-function pairing probability profiles were generated for both sRNAs:
 
-- `results/figures/rna_structure_micA.png`
-- `results/figures/rna_structure_ryhB.png`
+- `results/figures/mutations/rna_structure_micA.png`
+- `results/figures/mutations/rna_structure_ryhB.png`
 
 ## 8. Limitations and Interpretation
 
@@ -97,6 +97,6 @@ Base-pair arc diagrams and partition-function pairing probability profiles were 
 - `results/sequences/b4451_ryhB_rna.fasta`
 - `results/structures/b4442_micA_structures.dbn`
 - `results/structures/b4451_ryhB_structures.dbn`
-- `results/figures/rna_structure_micA.png`
-- `results/figures/rna_structure_ryhB.png`
-- `results/reports/stage7_rna_folding_report.md`
+- `results/figures/mutations/rna_structure_micA.png`
+- `results/figures/mutations/rna_structure_ryhB.png`
+- `results/reports/stages/stage_09_rna_folding_report.md`

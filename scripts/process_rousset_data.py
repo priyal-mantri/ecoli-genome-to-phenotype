@@ -1,10 +1,10 @@
-"""CLI entrypoint to extract and document MG1655 CRISPRi data from Rousset et al. (2021).
+"""CLI entrypoint to extract and document MG1655 CRISPRi data from Rousset et al. (2021) (Stage 3).
 
 Generates:
 - data/processed/rousset_mg1655_lb.csv
 - data/processed/rousset_mg1655_m9_glucose.csv
 - results/tables/rousset_mg1655_summary.csv
-- results/reports/stage1_rousset_data_note.md
+- results/reports/stages/stage_03_rousset_data_note.md
 
 Run from the repository root:
     python3 scripts/process_rousset_data.py
@@ -62,14 +62,14 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reports-dir",
         type=Path,
-        default=paths.results_reports,
+        default=paths.results_reports / "stages",
         help="Directory for the data-source and processing note.",
     )
     return parser
 
 
 def _build_processing_note(workbook_path: Path, extracted: dict[str, Any]) -> str:
-    """Generate the Stage 1 Rousset et al. data-source and processing note."""
+    """Generate the Stage 3 Rousset et al. data-source and processing note."""
     insp = extracted["inspection"]
     s1 = insp.get("table_s1_mg1655", {})
     s3 = extracted["table_s3_summary"]
@@ -77,7 +77,7 @@ def _build_processing_note(workbook_path: Path, extracted: dict[str, Any]) -> st
     m9 = extracted["m9_summary"]
     generated_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    return f"""# Stage 1 Experimental Data Note — Rousset et al. (2021) MG1655 CRISPRi Screens
+    return f"""# Stage 3 Experimental Data Note — Rousset et al. (2021) MG1655 CRISPRi Screens
 
 Generated (UTC): `{generated_utc}`
 
@@ -134,7 +134,7 @@ Generated (UTC): `{generated_utc}`
 - `data/processed/rousset_mg1655_lb.csv`
 - `data/processed/rousset_mg1655_m9_glucose.csv`
 - `results/tables/rousset_mg1655_summary.csv`
-- `results/reports/stage1_rousset_data_note.md`
+- `results/reports/stages/stage_03_rousset_data_note.md`
 """
 
 
@@ -166,7 +166,7 @@ def process_rousset_mg1655(
     summary_csv = write_csv_rows(tables_dir / "rousset_mg1655_summary.csv", summary_rows)
 
     reports_dir.mkdir(parents=True, exist_ok=True)
-    note_path = reports_dir / "stage1_rousset_data_note.md"
+    note_path = reports_dir / "stage_03_rousset_data_note.md"
     note_path.write_text(_build_processing_note(workbook_path, extracted), encoding="utf-8")
 
     return {

@@ -1,4 +1,4 @@
-# Phase 2 Metabolic Model Analysis Report — `iML1515`
+# Stage 2 Metabolic Model Analysis Report — `iML1515`
 
 Generated (UTC): `2026-12-07T07:06:07Z`
 
@@ -30,7 +30,7 @@ Generated (UTC): `2026-12-07T07:06:07Z`
 
 ## 3. Functional Metabolic Representation
 
-All 12 target metabolic areas were verified directly against `iML1515` reactions and companion BiGG subsystem annotations (see `results/tables/subsystem_summary.csv`, `results/tables/functional_areas_summary.csv`, and `results/figures/functional_subsystems.png`).
+All 12 target metabolic areas were verified directly against `iML1515` reactions and companion BiGG subsystem annotations (see `results/tables/subsystem_summary.csv`, `results/tables/functional_areas_summary.csv`, and `results/figures/metabolism/functional_subsystems.png`).
 
 | Functional Area | Reactions | Verification Basis | Sample Verified Landmarks |
 | --- | ---: | --- | --- |
@@ -64,7 +64,7 @@ All 12 target metabolic areas were verified directly against `iML1515` reactions
 
 ## 4. Gene–Protein–Reaction (GPR) Relationships
 
-Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data/processed/iml1515_gpr_summary.csv`, `results/reports/gpr_analysis_summary.md`, and `results/figures/gpr_breakdown.png`.
+Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data/processed/iml1515_gpr_summary.csv`, `results/reports/stages/stage_02_gpr_analysis_summary.md`, and `results/figures/metabolism/gpr_breakdown.png`.
 
 | GPR Metric | Count |
 | --- | ---: |
@@ -85,7 +85,7 @@ Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data
 
 ## 5. Genome-to-Model Gene Mapping (`NC_000913.3` vs. `iML1515`)
 
-`iML1515` uses Blattner `b`-number locus identifiers (`b0001`, `b0002`, ...), directly matching the `locus_tag` schema of Phase 1 `data/processed/mg1655_genes.csv` (see `data/processed/gene_model_mapping.csv` and `results/figures/genome_model_coverage.png`).
+`iML1515` uses Blattner `b`-number locus identifiers (`b0001`, `b0002`, ...), directly matching the `locus_tag` schema of Stage 1 `data/processed/mg1655_genes.csv` (see `data/processed/gene_model_mapping.csv` and `results/figures/metabolism/genome_model_coverage.png`).
 
 | Mapping Metric | Value | Denominator / Definition |
 | --- | ---: | --- |
@@ -153,11 +153,10 @@ Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data
 ## 9. Limitations & Unresolved Issues
 
 1. **Empty SBML `subsystem` tags:** `iML1515.xml` omits reaction `subsystem` and SBML `groups`; subsystem-level pathway reporting requires cross-referencing BiGG's companion `iML1515.json`.
-2. **Non-chromosomal & pseudogene discrepancies:** `s0001` (spontaneous reactions) and `b4104` (`phnE`, pseudogenized/split in `NC_000913.3`) do not match RefSeq MG1655 `locus_tag`s; strain differences (such as MG1655 vs. BW25113 in experimental datasets) must also be explicitly tracked in Phases 3–4.
+2. **Non-chromosomal & pseudogene discrepancies:** `s0001` (spontaneous reactions) and `b4104` (`phnE`, pseudogenized/split in `NC_000913.3`) do not match RefSeq MG1655 `locus_tag`s; strain differences (such as MG1655 vs. BW25113 in experimental datasets) are explicitly tracked in downstream benchmarking (Stage 6).
 3. **Static stoichiometric scope:** `iML1515` covers ~32.6% of all MG1655 annotated loci (~35.1% of CDS loci) and omits regulation, kinetics, and non-metabolic essential genes.
 4. **Polymer mass imbalance (`PUACGAMS`):** Retained untouched per original model fidelity.
 
-## 10. Readiness for Phase 3
+## 10. Downstream Modelling Readiness
 
-- `iML1515.xml` loads cleanly, has zero duplicate/missing identifiers, is structurally sound, maps unambiguously to **1,514** MG1655 reference loci by `locus_tag`, has a verified active biomass objective (`BIOMASS_Ec_iML1515_core_75p37M`), and solves cleanly to wild-type optimal growth (`0.876997`).
-- Phase 3 in-silico single-gene knockout simulations have **not** been started and can proceed upon approval.
+- `iML1515.xml` loads cleanly, has zero duplicate/missing identifiers, is structurally sound, maps unambiguously to **1,514** MG1655 reference loci by `locus_tag`, has a verified active biomass objective (`BIOMASS_Ec_iML1515_core_75p37M`), and solves cleanly to wild-type optimal growth (`0.876997` h^-1).

@@ -1,8 +1,8 @@
-"""Orchestrator script for Phase 2 Functional and Metabolic Model Analysis.
+"""Orchestrator script for Stage 2 Functional and Metabolic Model Analysis.
 
-Loads the verified ``iML1515.xml`` SBML model once, runs Tasks 2-7 analyses via
-the modular Phase 2 scripts/package functions, and generates the programmatic
-Phase 2 report ``results/reports/phase2_metabolic_model_analysis.md``.
+Loads the verified ``iML1515.xml`` SBML model once, runs all model characterization,
+GPR, mapping, and validation steps, and generates the programmatic Stage 2 report
+``results/reports/stages/stage_02_metabolic_model_report.md``.
 
 Run from the repository root:
     python3 scripts/run_phase2_analysis.py
@@ -44,7 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create the CLI argument parser."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description=f"Run all Phase 2 analyses for {MODEL_ID} and generate the final Phase 2 report."
+        description=f"Run all Stage 2 analyses for {MODEL_ID} and generate the Stage 2 report."
     )
     parser.add_argument("--model", type=Path, default=paths.data_raw / f"{MODEL_ID}.xml")
     parser.add_argument("--companion-json", type=Path, default=paths.data_raw / f"{MODEL_ID}.json")
@@ -53,8 +53,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--processed-dir", type=Path, default=paths.data_processed)
     parser.add_argument("--tables-dir", type=Path, default=paths.results_tables)
-    parser.add_argument("--figures-dir", type=Path, default=paths.results_figures)
-    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports)
+    parser.add_argument("--figures-dir", type=Path, default=paths.results_figures / "metabolism")
+    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports / "stages")
     return parser
 
 
@@ -118,7 +118,7 @@ def _build_phase2_report(
         f"`{k}` ({v:g})" for k, v in list(feas["default_medium"].items())[:12]
     )
 
-    return f"""# Phase 2 Metabolic Model Analysis Report — `{MODEL_ID}`
+    return f"""# Stage 2 Metabolic Model Analysis Report — `{MODEL_ID}`
 
 Generated (UTC): `{generated_utc}`
 
@@ -148,7 +148,7 @@ Generated (UTC): `{generated_utc}`
 
 ## 3. Functional Metabolic Representation
 
-All 12 target metabolic areas were verified directly against `iML1515` reactions and companion BiGG subsystem annotations (see `results/tables/subsystem_summary.csv`, `results/tables/functional_areas_summary.csv`, and `results/figures/functional_subsystems.png`).
+All 12 target metabolic areas were verified directly against `iML1515` reactions and companion BiGG subsystem annotations (see `results/tables/subsystem_summary.csv`, `results/tables/functional_areas_summary.csv`, and `results/figures/metabolism/functional_subsystems.png`).
 
 | Functional Area | Reactions | Verification Basis | Sample Verified Landmarks |
 | --- | ---: | --- | --- |
@@ -165,7 +165,7 @@ All 12 target metabolic areas were verified directly against `iML1515` reactions
 
 ## 4. Gene–Protein–Reaction (GPR) Relationships
 
-Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data/processed/iml1515_gpr_summary.csv`, `results/reports/gpr_analysis_summary.md`, and `results/figures/gpr_breakdown.png`.
+Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data/processed/iml1515_gpr_summary.csv`, `results/reports/stages/stage_02_gpr_analysis_summary.md`, and `results/figures/metabolism/gpr_breakdown.png`.
 
 | GPR Metric | Count |
 | --- | ---: |
@@ -186,7 +186,7 @@ Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data
 
 ## 5. Genome-to-Model Gene Mapping (`NC_000913.3` vs. `iML1515`)
 
-`iML1515` uses Blattner `b`-number locus identifiers (`b0001`, `b0002`, ...), directly matching the `locus_tag` schema of Phase 1 `data/processed/mg1655_genes.csv` (see `data/processed/gene_model_mapping.csv` and `results/figures/genome_model_coverage.png`).
+`iML1515` uses Blattner `b`-number locus identifiers (`b0001`, `b0002`, ...), directly matching the `locus_tag` schema of Stage 1 `data/processed/mg1655_genes.csv` (see `data/processed/gene_model_mapping.csv` and `results/figures/metabolism/genome_model_coverage.png`).
 
 | Mapping Metric | Value | Denominator / Definition |
 | --- | ---: | --- |
@@ -254,14 +254,13 @@ Parsed using COBRApy's AST-based `GPR` parser (`cobra.core.gene.GPR`); see `data
 ## 9. Limitations & Unresolved Issues
 
 1. **Empty SBML `subsystem` tags:** `iML1515.xml` omits reaction `subsystem` and SBML `groups`; subsystem-level pathway reporting requires cross-referencing BiGG's companion `iML1515.json`.
-2. **Non-chromosomal & pseudogene discrepancies:** `s0001` (spontaneous reactions) and `b4104` (`phnE`, pseudogenized/split in `NC_000913.3`) do not match RefSeq MG1655 `locus_tag`s; strain differences (such as MG1655 vs. BW25113 in experimental datasets) must also be explicitly tracked in Phases 3–4.
+2. **Non-chromosomal & pseudogene discrepancies:** `s0001` (spontaneous reactions) and `b4104` (`phnE`, pseudogenized/split in `NC_000913.3`) do not match RefSeq MG1655 `locus_tag`s; strain differences (such as MG1655 vs. BW25113 in experimental datasets) must also be explicitly tracked in downstream benchmarking (Stage 6).
 3. **Static stoichiometric scope:** `iML1515` covers ~32.6% of all MG1655 annotated loci (~35.1% of CDS loci) and omits regulation, kinetics, and non-metabolic essential genes.
 4. **Polymer mass imbalance (`PUACGAMS`):** Retained untouched per original model fidelity.
 
-## 10. Readiness for Phase 3
+## 10. Downstream Modelling Readiness
 
 - `iML1515.xml` loads cleanly, has zero duplicate/missing identifiers, is structurally sound, maps unambiguously to **1,514** MG1655 reference loci by `locus_tag`, has a verified active biomass objective (`BIOMASS_Ec_iML1515_core_75p37M`), and solves cleanly to wild-type optimal growth (`{feas['objective_value']:.6f}`).
-- Phase 3 in-silico single-gene knockout simulations have **not** been started and can proceed upon approval.
 """
 
 
@@ -297,7 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     validation = run_model_validation(model=model, tables_dir=args.tables_dir)
 
     args.reports_dir.mkdir(parents=True, exist_ok=True)
-    report_path = args.reports_dir / "phase2_metabolic_model_analysis.md"
+    report_path = args.reports_dir / "stage_02_metabolic_model_report.md"
     report_path.write_text(
         _build_phase2_report(
             model_path=args.model,

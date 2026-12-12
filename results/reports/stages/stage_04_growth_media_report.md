@@ -1,10 +1,10 @@
-# Stage 2 Growth Media & Wild-Type Baseline FBA Report — `iML1515`
+# Stage 4 Growth Media & Wild-Type Baseline FBA Report — `iML1515`
 
 Generated (UTC): `2026-12-12T10:52:22Z`
 
 ## 1. Purpose
 
-Configure two reproducible aerobic growth environments (`M9_glucose_aerobic` and `LB_aerobic`) on unmodified `data/raw/iML1515.xml` and verify wild-type baseline biomass production prior to Stage 3 single-gene knockouts.
+Configure two reproducible aerobic growth environments (`M9_glucose_aerobic` and `LB_aerobic`) on unmodified `data/raw/iML1515.xml` and verify wild-type baseline biomass production prior to Stage 5 single-gene knockouts.
 
 ## 2. Wild-Type Baseline FBA Results
 
@@ -43,4 +43,4 @@ All exchange reactions not listed as open below are explicitly constrained to `l
 
 - `LB_aerobic` is a stoichiometric approximation of rich medium using defined free amino acids, nucleobases/nucleosides, and vitamins/cofactors; it does not capture unmodeled oligopeptides, complex yeast-extract trace components, osmoregulation, or transcriptional regulation.
 - Both environments share unconstrained aerobic oxygen (`EX_o2_e` lower bound `-1000.0`) so differences reflect nutrient composition rather than an arbitrary oxygen cap below M9's own demand (`~22.13` mmol/gDW/h).
-- No gene knockouts were performed in Stage 2.
+- Single-gene knockouts are executed separately in Stage 5 under these validated baseline media bounds.

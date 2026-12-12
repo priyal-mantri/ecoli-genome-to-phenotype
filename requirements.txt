@@ -9,3 +9,6 @@ openpyxl>=3.1.0
 jupyter>=1.0.0
 ipykernel>=6.29.0
 pytest>=8.0.0
+
+# Optional dependency for Stage 9 small-RNA folding:
+# pip install ".[rna]"  (or: pip install ViennaRNA>=2.6.0)

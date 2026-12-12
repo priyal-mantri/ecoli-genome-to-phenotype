@@ -1,10 +1,10 @@
-"""CLI entrypoint for Stage 7 small-RNA sequence and secondary-structure experiments.
+"""CLI entrypoint for Stage 9 small-RNA sequence and secondary-structure experiments.
 
 Extracts annotated MG1655 sRNAs (micA / b4442 and ryhB / b4451) from
 NC_000913.3.gbff, designs stem, loop, and compensatory nucleotide substitutions,
 predicts MFE and partition-function structures with ViennaRNA, generates
 dot-bracket structure files, FASTA files, summary CSVs, visual comparisons,
-and results/reports/stage7_rna_folding_report.md.
+and results/reports/stages/stage_09_rna_folding_report.md.
 
 Run from the repository root:
     python3 scripts/run_rna_folding_experiments.py
@@ -66,7 +66,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for Stage 7 RNA folding experiments."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description="Run Stage 7 ViennaRNA folding experiments on selected E. coli MG1655 sRNAs."
+        description="Run Stage 9 ViennaRNA folding experiments on selected E. coli MG1655 sRNAs."
     )
     parser.add_argument(
         "--genbank",
@@ -78,8 +78,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--tables-dir", type=Path, default=paths.results_tables)
     parser.add_argument("--sequences-dir", type=Path, default=paths.root / "results" / "sequences")
     parser.add_argument("--structures-dir", type=Path, default=paths.root / "results" / "structures")
-    parser.add_argument("--figures-dir", type=Path, default=paths.results_figures)
-    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports)
+    parser.add_argument("--figures-dir", type=Path, default=paths.results_figures / "mutations")
+    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports / "stages")
     return parser
 
 
@@ -164,7 +164,7 @@ def _format_stage7_report(
             return str(p)
 
     lines: list[str] = [
-        "# Stage 7 Report — Small-RNA Sequence and Secondary-Structure Experiments",
+        "# Stage 9 Report — Small-RNA Sequence and Secondary-Structure Experiments",
         "",
         f"Generated (UTC): `{timestamp}`",
         "",
@@ -281,7 +281,7 @@ def _format_stage7_report(
     )
     for fp in fasta_paths + db_paths + figure_paths:
         lines.append(f"- `{_rel(fp)}`")
-    lines.append("- `results/reports/stage7_rna_folding_report.md`")
+    lines.append("- `results/reports/stages/stage_09_rna_folding_report.md`")
     lines.append("")
     return "\n".join(lines)
 
@@ -364,7 +364,7 @@ def run_stage7_rna_folding(args: argparse.Namespace) -> dict[str, Any]:
         figure_paths.append(fig_path)
 
     args.reports_dir.mkdir(parents=True, exist_ok=True)
-    report_path = args.reports_dir / "stage7_rna_folding_report.md"
+    report_path = args.reports_dir / "stage_09_rna_folding_report.md"
     report_path.write_text(
         _format_stage7_report(
             rna_map=rna_map,

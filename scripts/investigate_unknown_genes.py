@@ -1,11 +1,11 @@
-"""CLI entrypoint for Stage 8 poorly characterized gene investigation.
+"""CLI entrypoint for Stage 10 poorly characterized gene investigation.
 
 Screens MG1655 CDS loci across annotation tiers, prioritizes poorly
 characterized candidates with Rousset et al. CRISPRi data, integrates genomic
 neighborhoods with UniProtKB, InterPro, MMseqs2, PDB, and AlphaFold DB
 evidence, writes individual gene detective profiles under
 results/reports/gene_profiles/, CSV summaries, and
-results/reports/stage8_unknown_gene_investigation_report.md.
+results/reports/stages/stage_10_unknown_gene_report.md.
 
 Run from the repository root:
     python3 scripts/investigate_unknown_genes.py
@@ -36,7 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for Stage 8 unknown-gene investigation."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description="Investigate poorly characterized E. coli K-12 MG1655 genes."
+        description="Investigate poorly characterized E. coli K-12 MG1655 genes (Stage 10)."
     )
     parser.add_argument(
         "--genbank",
@@ -70,7 +70,8 @@ def build_parser() -> argparse.ArgumentParser:
         help="Directory holding saved external UniProt/InterPro/MMseqs2/AlphaFold outputs.",
     )
     parser.add_argument("--tables-dir", type=Path, default=paths.results_tables)
-    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports)
+    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports / "stages")
+    parser.add_argument("--profiles-dir", type=Path, default=paths.results_reports / "gene_profiles")
     return parser
 
 
@@ -196,7 +197,7 @@ def _format_stage8_report(
     strong_unknowns = [c for c in candidates if c["has_strong_defect_lt_minus3"]]
 
     lines: list[str] = [
-        "# Stage 8 Report — Poorly Characterized Gene Investigation",
+        "# Stage 10 Report — Poorly Characterized Gene Investigation",
         "",
         f"Generated (UTC): `{timestamp}`",
         "",
@@ -327,7 +328,7 @@ def _format_stage8_report(
         except ValueError:
             rel = str(pp)
         lines.append(f"- `{rel}`")
-    lines.append("- `results/reports/stage8_unknown_gene_investigation_report.md`")
+    lines.append("- `results/reports/stages/stage_10_unknown_gene_report.md`")
     lines.append("")
     return "\n".join(lines)
 
@@ -385,7 +386,7 @@ def run_stage8_investigation(args: argparse.Namespace) -> dict[str, Any]:
         )
     evidence_csv = write_csv_rows(args.tables_dir / "unknown_gene_evidence.csv", evidence_rows)
 
-    profiles_dir = args.reports_dir / "gene_profiles"
+    profiles_dir = args.profiles_dir
     profiles_dir.mkdir(parents=True, exist_ok=True)
     profile_paths: list[Path] = []
     for p in profiles:
@@ -394,7 +395,7 @@ def run_stage8_investigation(args: argparse.Namespace) -> dict[str, Any]:
         profile_paths.append(pp)
 
     args.reports_dir.mkdir(parents=True, exist_ok=True)
-    report_path = args.reports_dir / "stage8_unknown_gene_investigation_report.md"
+    report_path = args.reports_dir / "stage_10_unknown_gene_report.md"
     report_path.write_text(
         _format_stage8_report(
             tier_counts=tier_counts,

@@ -1,9 +1,9 @@
-"""CLI entrypoint for Stage 6 DNA-to-protein mutation experiments.
+"""CLI entrypoint for Stage 8 DNA-to-protein mutation experiments.
 
 Extracts verified CDS annotations for lpxD (b0179), murI (b3967), and purE (b0523)
 from NC_000913.3.gbff, simulates silent, missense, nonsense, and frameshift
 mutations, writes FASTA sequence files, CSV summary/comparison tables, and builds
-results/reports/stage6_mutation_experiments_report.md.
+results/reports/stages/stage_08_dna_mutation_report.md.
 
 Run from the repository root:
     python3 scripts/run_mutation_experiments.py
@@ -42,7 +42,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create CLI argument parser for Stage 6 mutation experiments."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description="Run Stage 6 DNA-to-protein mutation experiments on approved MG1655 genes."
+        description="Run Stage 8 DNA-to-protein mutation experiments on approved MG1655 genes."
     )
     parser.add_argument(
         "--genbank",
@@ -56,7 +56,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=paths.root / "results" / "sequences",
     )
-    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports)
+    parser.add_argument("--reports-dir", type=Path, default=paths.results_reports / "stages")
     return parser
 
 
@@ -148,15 +148,15 @@ def _format_stage6_report(
         outcomes_by_gene.setdefault(out.locus_tag, []).append(out)
 
     lines: list[str] = [
-        "# Stage 6 Report — DNA-to-Protein Mutation Experiments",
+        "# Stage 8 Report — DNA-to-Protein Mutation Experiments",
         "",
         f"Generated (UTC): `{timestamp}`",
         "",
-        "> **Scope & Interpretation Caveat:** Stage 6 is a dry-lab sequence-analysis study using the reference genome `NC_000913.3` (`data/raw/NC_000913.3.gbff`) and NCBI bacterial genetic code (`transl_table=11`). These analyses quantify sequence-level DNA, mRNA, and amino-acid changes only; they do **not** simulate wet-lab mutagenesis or establish organism-level viability or cellular phenotypes.",
+        "> **Scope & Interpretation Caveat:** Stage 8 is a dry-lab sequence-analysis study using the reference genome `NC_000913.3` (`data/raw/NC_000913.3.gbff`) and NCBI bacterial genetic code (`transl_table=11`). These analyses quantify sequence-level DNA, mRNA, and amino-acid changes only; they do **not** simulate wet-lab mutagenesis or establish organism-level viability or cellular phenotypes.",
         "",
         "## 1. Objective & Methodology",
         "",
-        "Three approved Stage 5 Spotlight Panel genes (`lpxD` / `b0179`, `murI` / `b3967`, and `purE` / `b0523`) were extracted directly from `data/raw/NC_000913.3.gbff` using `Bio.SeqIO` and `FeatureLocation.extract`, ensuring negative-strand features (`purE`) are reverse-complemented to their 5'→3' coding strand prior to mutation.",
+        "Three approved Stage 7 Spotlight Panel genes (`lpxD` / `b0179`, `murI` / `b3967`, and `purE` / `b0523`) were extracted directly from `data/raw/NC_000913.3.gbff` using `Bio.SeqIO` and `FeatureLocation.extract`, ensuring negative-strand features (`purE`) are reverse-complemented to their 5'→3' coding strand prior to mutation.",
         "",
         "Conventions and validation checks enforced programmatically:",
         "- **Coordinate system:** All mutation positions use **1-based CDS coordinates** along the 5'→3' coding strand (`c.<pos>`), paired with exact 1-based `NC_000913.3` genomic coordinates.",
@@ -252,7 +252,7 @@ def _format_stage6_report(
         except ValueError:
             rel = fp
         lines.append(f"- `{rel}`")
-    lines.append("- `results/reports/stage6_mutation_experiments_report.md`")
+    lines.append("- `results/reports/stages/stage_08_dna_mutation_report.md`")
     lines.append("")
     return "\n".join(lines)
 
@@ -275,7 +275,7 @@ def run_stage6_mutations(args: argparse.Namespace) -> dict[str, Any]:
         fasta_files.extend(_write_gene_fastas(ref, gene_outcomes, args.sequences_dir))
 
     args.reports_dir.mkdir(parents=True, exist_ok=True)
-    report_path = args.reports_dir / "stage6_mutation_experiments_report.md"
+    report_path = args.reports_dir / "stage_08_dna_mutation_report.md"
     repo_root = get_project_paths().root
     report_path.write_text(
         _format_stage6_report(

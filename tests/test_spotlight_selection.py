@@ -364,7 +364,7 @@ def test_stage5_script_on_synthetic_inputs(tmp_path: Path, monkeypatch: pytest.M
     assert exit_code == 0
     assert (tables_dir / "spotlight_candidate_shortlist.csv").is_file()
     assert (tables_dir / "spotlight_panel.csv").is_file()
-    report = reports_dir / "stage5_spotlight_panel_report.md"
+    report = reports_dir / "stage_07_spotlight_panel_report.md"
     assert report.is_file()
     text = report.read_text(encoding="utf-8")
-    assert "b0001" in text and "b0004" in text and "Proposed Stage 6 DNA Mutation Candidates" in text
+    assert "b0001" in text and "b0004" in text and "Proposed Stage 8 DNA Mutation Candidates" in text

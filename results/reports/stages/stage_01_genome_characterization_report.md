@@ -1,10 +1,10 @@
-# Phase 1 Sequence Analysis Report — *E. coli* K-12 MG1655
+# Stage 1 Genome Sequence Analysis Report — *E. coli* K-12 MG1655
 
 Generated (UTC): `2026-12-02T17:14:39Z`
 
 ## 1. Objective
 
-Characterize the complete reference genome sequence and gene-level annotations of *Escherichia coli* str. K-12 substr. MG1655 (`NC_000913.3`) as the genomic foundation for metabolic model mapping in Phase 2.
+Characterize the complete reference genome sequence and gene-level annotations of *Escherichia coli* str. K-12 substr. MG1655 (`NC_000913.3`) as the genomic foundation for metabolic model mapping in Stage 2.
 
 ## 2. Input Data & Validation
 
@@ -81,12 +81,12 @@ In circular bacterial chromosomes, cumulative GC skew extrema typically correspo
 - `results/tables/sequence_summary.csv`
 - `results/tables/gc_skew.csv`
 - `results/tables/kmer_frequencies.csv`
-- `results/figures/gc_skew.png`
-- `results/figures/kmer_distribution.png`
-- `results/reports/phase1_sequence_analysis.md`
+- `results/figures/overview/gc_skew.png`
+- `results/figures/overview/kmer_distribution.png`
+- `results/reports/stages/stage_01_genome_characterization_report.md`
 
 ## 7. Assumptions & Limitations
 
 - All annotations reflect the NCBI RefSeq `NC_000913.3` flat-file release; newly proposed ORFs or post-release re-annotations are not reflected unless updated from RefSeq.
 - Sequence composition, GC skew, and *k*-mer profiles describe genomic organization rather than gene expression levels, enzyme activity, or metabolic flux.
-- Functional metabolic roles and gene–protein–reaction (GPR) mappings are deferred to Phase 2 (`iML1515`).
+- Functional metabolic roles and gene–protein–reaction (GPR) mappings are analyzed in Stage 2 (`iML1515`).

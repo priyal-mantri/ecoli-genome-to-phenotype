@@ -126,6 +126,7 @@ def test_rna_substitution_validation_and_length_preservation(tmp_path: Path) -> 
 
 
 def test_viennarna_folding_and_compensatory_comparison(tmp_path: Path) -> None:
+    pytest.importorskip("RNA")
     gb_path = _create_synthetic_rna_genbank(tmp_path)
     ref = extract_verified_rna_map(gb_path, ["b_rna1"])["b_rna1"]
     wt_fold = fold_rna_sequence(ref.rna_sequence)
@@ -165,6 +166,7 @@ def test_viennarna_folding_and_compensatory_comparison(tmp_path: Path) -> None:
 
 
 def test_stage7_script_end_to_end_on_synthetic_gb(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    pytest.importorskip("RNA")
     gb_path = _create_synthetic_rna_genbank(tmp_path)
     import run_rna_folding_experiments as s7_mod
 
@@ -192,4 +194,4 @@ def test_stage7_script_end_to_end_on_synthetic_gb(tmp_path: Path, monkeypatch: p
     assert (tmp_path / "sequences" / "b_rna1_rnaOne_rna.fasta").is_file()
     assert (tmp_path / "structures" / "b_rna2_rnaTwo_structures.dbn").is_file()
     assert (tmp_path / "figures" / "rna_structure_rnaOne.png").is_file()
-    assert (tmp_path / "reports" / "stage7_rna_folding_report.md").is_file()
+    assert (tmp_path / "reports" / "stage_09_rna_folding_report.md").is_file()

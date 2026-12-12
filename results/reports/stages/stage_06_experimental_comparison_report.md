@@ -1,10 +1,10 @@
-# Stage 4 Experimental Comparison Report — `iML1515` vs. Rousset et al. MG1655 CRISPRi
+# Stage 6 Experimental Comparison Report — `iML1515` vs. Rousset et al. MG1655 CRISPRi
 
 Generated (UTC): `2026-12-12T11:16:12Z`
 
 ## 1. Objective & Experimental Context
 
-Compare Stage 3 single-gene knockout predictions (`iML1515`, 1,515 biological genes) against Stage 1 *E. coli* K-12 MG1655 CRISPRi scores (`MG1655_LB` and `MG1655_M9`) from Rousset et al. (2021) independently in both growth environments.
+Compare Stage 5 single-gene knockout predictions (`iML1515`, 1,515 biological genes) against Stage 3 *E. coli* K-12 MG1655 CRISPRi scores (`MG1655_LB` and `MG1655_M9`) from Rousset et al. (2021) independently in both growth environments.
 
 > **Methodological distinction:** Rousset et al. measured **CRISPRi transcriptional repression** (knockdown via dCas9 + sgRNA), whereas COBRApy FBA simulates **complete metabolic gene deletion** at steady state. Disagreements therefore reflect both modelling assumptions and experimental assay differences rather than proving either dataset "wrong".
 
@@ -91,7 +91,7 @@ Disagreements between `iML1515` FBA knockouts and Rousset et al. CRISPRi screens
 4. **Approximate LB medium constraints:** `LB_aerobic` models defined free amino acids, nucleobases/nucleosides, and vitamins; unmodeled oligopeptides, trace micronutrients, or uptake rate limits in real Miller's LB broth can shift essentiality boundaries.
 5. **Steady-state optimality vs. dynamic fitness:** FBA maximizes steady-state biomass yield (`c^T v`), whereas CRISPRi pooled competition reflects exponential growth rate, lag-phase dynamics, and cell viability over ~15 generations.
 
-## 8. Generated Stage 4 Outputs
+## 8. Generated Stage 6 Outputs
 
 - `data/processed/comparison_lb.csv`
 - `data/processed/comparison_m9_glucose.csv`
@@ -101,4 +101,4 @@ Disagreements between `iML1515` FBA knockouts and Rousset et al. CRISPRi screens
 - `results/tables/confusion_matrix_m9_glucose_2x2.csv` & `confusion_matrix_m9_glucose_3x4.csv`
 - `results/tables/comparison_condition_dependent.csv`
 - `results/tables/comparison_key_disagreements.csv`
-- `results/reports/stage4_experimental_comparison_report.md`
+- `results/reports/stages/stage_06_experimental_comparison_report.md`

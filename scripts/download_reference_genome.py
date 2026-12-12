@@ -1,4 +1,4 @@
-"""CLI entrypoint to retrieve the E. coli K-12 MG1655 reference genome (Phase 1).
+"""CLI entrypoint to retrieve the E. coli K-12 MG1655 reference genome (Stage 1).
 
 Uses NCBI Entrez E-utilities via Biopython to download the RefSeq FASTA and
 complete GenBank flat-file annotation (``gbwithparts``), then validates that

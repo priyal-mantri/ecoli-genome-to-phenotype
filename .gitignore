@@ -49,6 +49,13 @@ data/external/*
 results/figures/*.png
 results/figures/*.pdf
 results/figures/*.svg
+results/figures/*/*.png
+results/figures/*/*.pdf
+results/figures/*/*.svg
+!results/figures/overview/knockout_sweep_summary.png
+!results/figures/overview/experimental_validation.png
+!results/figures/mutations/dna_rna_mutation_summary.png
+!results/figures/unknown_genes/unknown_gene_profiles.png
 results/tables/*.csv
 results/tables/*.tsv
 results/tables/*.parquet

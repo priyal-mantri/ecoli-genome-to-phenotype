@@ -1,4 +1,4 @@
-# Stage 1 Experimental Data Note — Rousset et al. (2021) MG1655 CRISPRi Screens
+# Stage 3 Experimental Data Note — Rousset et al. (2021) MG1655 CRISPRi Screens
 
 Generated (UTC): `2026-12-12T10:32:44Z`
 
@@ -55,4 +55,4 @@ Generated (UTC): `2026-12-12T10:32:44Z`
 - `data/processed/rousset_mg1655_lb.csv`
 - `data/processed/rousset_mg1655_m9_glucose.csv`
 - `results/tables/rousset_mg1655_summary.csv`
-- `results/reports/stage1_rousset_data_note.md`
+- `results/reports/stages/stage_03_rousset_data_note.md`

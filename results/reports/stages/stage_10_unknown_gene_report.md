@@ -1,4 +1,4 @@
-# Stage 8 Report — Poorly Characterized Gene Investigation
+# Stage 10 Report — Poorly Characterized Gene Investigation
 
 Generated (UTC): `2026-12-12T11:59:35Z`
 
@@ -72,10 +72,10 @@ Within the **`337`** `unknown_hypothetical_duf` genes, **`6`** exhibit a strong 
   - Structural Data: AlphaFold DB (`AF-P0A8W5-F1` & `AF-P0A8J4-F1`, v6) and RCSB PDB (`1RWU`, `2MUI`, `2AJ2`).
 - **Methodological boundaries:** CRISPRi knockdowns do not separate intrinsic gene essentiality from operon polarity without non-polar genetic deletions; absence from `iML1515` means metabolic FBA cannot assign a predicted knockout phenotype; homology to uncharacterized structural-genomics PDB structures restricts annotation to fold classification rather than biochemical catalysis.
 
-## 6. Generated Stage 8 Outputs
+## 6. Generated Stage 10 Outputs
 
 - `results/tables/unknown_gene_candidates.csv`
 - `results/tables/unknown_gene_evidence.csv`
 - `results/reports/gene_profiles/b2948_yqgE_profile.md`
 - `results/reports/gene_profiles/b0631_ybeD_profile.md`
-- `results/reports/stage8_unknown_gene_investigation_report.md`
+- `results/reports/stages/stage_10_unknown_gene_report.md`

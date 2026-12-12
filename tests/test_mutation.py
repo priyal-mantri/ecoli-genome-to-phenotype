@@ -228,5 +228,5 @@ def test_stage6_script_end_to_end_on_synthetic_gb(tmp_path: Path, monkeypatch: p
     assert (seq_dir / "b_fwd_fwdG_dna.fasta").is_file()
     assert (seq_dir / "b_fwd_fwdG_mrna.fasta").is_file()
     assert (seq_dir / "b_fwd_fwdG_protein.fasta").is_file()
-    report_text = (reports_dir / "stage6_mutation_experiments_report.md").read_text(encoding="utf-8")
+    report_text = (reports_dir / "stage_08_dna_mutation_report.md").read_text(encoding="utf-8")
     assert "b_fwd" in report_text and "frameshift_deletion" in report_text

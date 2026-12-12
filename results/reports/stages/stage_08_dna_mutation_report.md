@@ -1,12 +1,12 @@
-# Stage 6 Report — DNA-to-Protein Mutation Experiments
+# Stage 8 Report — DNA-to-Protein Mutation Experiments
 
 Generated (UTC): `2026-12-12T11:36:28Z`
 
-> **Scope & Interpretation Caveat:** Stage 6 is a dry-lab sequence-analysis study using the reference genome `NC_000913.3` (`data/raw/NC_000913.3.gbff`) and NCBI bacterial genetic code (`transl_table=11`). These analyses quantify sequence-level DNA, mRNA, and amino-acid changes only; they do **not** simulate wet-lab mutagenesis or establish organism-level viability or cellular phenotypes.
+> **Scope & Interpretation Caveat:** Stage 8 is a dry-lab sequence-analysis study using the reference genome `NC_000913.3` (`data/raw/NC_000913.3.gbff`) and NCBI bacterial genetic code (`transl_table=11`). These analyses quantify sequence-level DNA, mRNA, and amino-acid changes only; they do **not** simulate wet-lab mutagenesis or establish organism-level viability or cellular phenotypes.
 
 ## 1. Objective & Methodology
 
-Three approved Stage 5 Spotlight Panel genes (`lpxD` / `b0179`, `murI` / `b3967`, and `purE` / `b0523`) were extracted directly from `data/raw/NC_000913.3.gbff` using `Bio.SeqIO` and `FeatureLocation.extract`, ensuring negative-strand features (`purE`) are reverse-complemented to their 5'→3' coding strand prior to mutation.
+Three Stage 7 Spotlight Panel genes (`lpxD` / `b0179`, `murI` / `b3967`, and `purE` / `b0523`) were extracted directly from `data/raw/NC_000913.3.gbff` using `Bio.SeqIO` and `FeatureLocation.extract`, ensuring negative-strand features (`purE`) are reverse-complemented to their 5'→3' coding strand prior to mutation.
 
 Conventions and validation checks enforced programmatically:
 - **Coordinate system:** All mutation positions use **1-based CDS coordinates** along the 5'→3' coding strand (`c.<pos>`), paired with exact 1-based `NC_000913.3` genomic coordinates.
@@ -128,4 +128,4 @@ Conventions and validation checks enforced programmatically:
 - `results/sequences/b0523_purE_dna.fasta`
 - `results/sequences/b0523_purE_mrna.fasta`
 - `results/sequences/b0523_purE_protein.fasta`
-- `results/reports/stage6_mutation_experiments_report.md`
+- `results/reports/stages/stage_08_dna_mutation_report.md`

@@ -1,4 +1,4 @@
-"""CLI entrypoint to acquire and verify the iML1515 genome-scale metabolic model (Phase 2).
+"""CLI entrypoint to acquire and verify the iML1515 genome-scale metabolic model (Stage 2).
 
 Downloads the authoritative SBML distribution of ``iML1515`` (and the companion
 BiGG JSON file strictly for curated subsystem annotations absent from the SBML

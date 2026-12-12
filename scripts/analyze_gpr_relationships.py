@@ -1,4 +1,4 @@
-"""CLI entrypoint to analyze Gene-Protein-Reaction (GPR) rules in iML1515 (Phase 2, Task 3).
+"""CLI entrypoint to analyze Gene-Protein-Reaction (GPR) rules in iML1515 (Stage 2).
 
 Run from the repository root:
     python3 scripts/analyze_gpr_relationships.py
@@ -61,13 +61,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--figures-dir",
         type=Path,
-        default=paths.results_figures,
+        default=paths.results_figures / "metabolism",
         help="Directory for GPR figures.",
     )
     parser.add_argument(
         "--reports-dir",
         type=Path,
-        default=paths.results_reports,
+        default=paths.results_reports / "stages",
         help="Directory for GPR explanatory report.",
     )
     return parser
@@ -153,7 +153,7 @@ def run_gpr_analysis(
     gpr_png = plot_gpr_breakdown(metrics, figures_dir / "gpr_breakdown.png")
 
     reports_dir.mkdir(parents=True, exist_ok=True)
-    report_path = reports_dir / "gpr_analysis_summary.md"
+    report_path = reports_dir / "stage_02_gpr_analysis_summary.md"
     report_path.write_text(_build_gpr_report(metrics, gpr_rows), encoding="utf-8")
 
     return {

@@ -1,9 +1,9 @@
-"""CLI entrypoint to configure and validate Stage 2 aerobic growth media on iML1515.
+"""CLI entrypoint to configure and validate Stage 4 aerobic growth media on iML1515.
 
 Generates:
 - results/tables/media_exchange_bounds.csv
 - results/tables/wildtype_baseline_growth.csv
-- results/reports/stage2_growth_media_report.md
+- results/reports/stages/stage_04_growth_media_report.md
 
 Run from the repository root:
     python3 scripts/configure_growth_media.py
@@ -49,8 +49,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--reports-dir",
         type=Path,
-        default=paths.results_reports,
-        help="Directory for Stage 2 markdown report.",
+        default=paths.results_reports / "stages",
+        help="Directory for Stage 4 markdown report.",
     )
     return parser
 
@@ -89,13 +89,13 @@ def _build_stage2_report(
             f"- **Open uptake exchanges ({len(open_rows)}):**\n{cat_lines}\n"
         )
 
-    return f"""# Stage 2 Growth Media & Wild-Type Baseline FBA Report — `{MODEL_ID}`
+    return f"""# Stage 4 Growth Media & Wild-Type Baseline FBA Report — `{MODEL_ID}`
 
 Generated (UTC): `{generated_utc}`
 
 ## 1. Purpose
 
-Configure two reproducible aerobic growth environments (`M9_glucose_aerobic` and `LB_aerobic`) on unmodified `data/raw/{model_path.name}` and verify wild-type baseline biomass production prior to Stage 3 single-gene knockouts.
+Configure two reproducible aerobic growth environments (`M9_glucose_aerobic` and `LB_aerobic`) on unmodified `data/raw/{model_path.name}` and verify wild-type baseline biomass production prior to Stage 5 single-gene knockouts.
 
 ## 2. Wild-Type Baseline FBA Results
 
@@ -114,7 +114,7 @@ All exchange reactions not listed as open below are explicitly constrained to `l
 
 - `LB_aerobic` is a stoichiometric approximation of rich medium using defined free amino acids, nucleobases/nucleosides, and vitamins/cofactors; it does not capture unmodeled oligopeptides, complex yeast-extract trace components, osmoregulation, or transcriptional regulation.
 - Both environments share unconstrained aerobic oxygen (`EX_o2_e` lower bound `-1000.0`) so differences reflect nutrient composition rather than an arbitrary oxygen cap below M9's own demand (`~22.13` mmol/gDW/h).
-- No gene knockouts were performed in Stage 2.
+- No gene knockouts were performed in Stage 4.
 """
 
 
@@ -144,7 +144,7 @@ def run_stage2_media_setup(
     baseline_csv = write_csv_rows(tables_dir / "wildtype_baseline_growth.csv", baseline_summaries)
 
     reports_dir.mkdir(parents=True, exist_ok=True)
-    report_md = reports_dir / "stage2_growth_media_report.md"
+    report_md = reports_dir / "stage_04_growth_media_report.md"
     report_md.write_text(_build_stage2_report(model_path, validation_results), encoding="utf-8")
 
     return {

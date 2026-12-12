@@ -1,4 +1,4 @@
-"""CLI entrypoint to inspect iML1515 structure and functional pathways (Phase 2, Tasks 2 & 4).
+"""CLI entrypoint to inspect iML1515 structure and functional pathways (Stage 2).
 
 Run from the repository root:
     python3 scripts/inspect_metabolic_model.py
@@ -65,7 +65,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--figures-dir",
         type=Path,
-        default=paths.results_figures,
+        default=paths.results_figures / "metabolism",
         help="Directory for figures.",
     )
     return parser

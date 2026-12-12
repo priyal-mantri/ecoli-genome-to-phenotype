@@ -1,4 +1,4 @@
-"""CLI entrypoint for iML1515 quality checks, balance audit, and baseline feasibility (Phase 2, Tasks 6 & 7).
+"""CLI entrypoint for iML1515 quality checks, balance audit, and baseline feasibility (Stage 2).
 
 Run from the repository root:
     python3 scripts/validate_metabolic_model.py

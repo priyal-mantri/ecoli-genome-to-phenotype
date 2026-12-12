@@ -1,4 +1,4 @@
-# GPR Relationship Analysis — `iML1515`
+# Stage 2 GPR Relationship Analysis — `iML1515`
 
 Generated (UTC): `2026-12-07T07:06:01Z`
 

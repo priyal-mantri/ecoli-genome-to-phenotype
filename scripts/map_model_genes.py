@@ -1,4 +1,4 @@
-"""CLI entrypoint to map iML1515 genes to Phase 1 NC_000913.3 annotations (Phase 2, Task 5).
+"""CLI entrypoint to map iML1515 genes to Stage 1 NC_000913.3 annotations (Stage 2).
 
 Run from the repository root:
     python3 scripts/map_model_genes.py
@@ -29,7 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Create the CLI argument parser."""
     paths = get_project_paths()
     parser = argparse.ArgumentParser(
-        description=f"Map {MODEL_ID} gene IDs to Phase 1 reference genome annotations."
+        description=f"Map {MODEL_ID} gene IDs to Stage 1 reference genome annotations."
     )
     parser.add_argument(
         "--model",
@@ -41,7 +41,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--genome-genes",
         type=Path,
         default=paths.data_processed / "mg1655_genes.csv",
-        help="Path to Phase 1 mg1655_genes.csv.",
+        help="Path to Stage 1 mg1655_genes.csv.",
     )
     parser.add_argument(
         "--processed-dir",
@@ -58,7 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--figures-dir",
         type=Path,
-        default=paths.results_figures,
+        default=paths.results_figures / "metabolism",
         help="Directory for coverage figure.",
     )
     return parser
