@@ -1091,10 +1091,10 @@ def plot_gpr_category_performance(
     fig.text(
         0.5,
         0.01,
-        "Note: Pure isoenzyme (OR-only) genes (n=260) never yield single-knockout FBA essentiality (model+ = 0), making Precision undefined ('NA') and Recall = 0.00.",
+        "Note: Under Boolean OR rules, single-gene deletion leaves an alternative enzyme branch available (model+ = 0 for isoenzymes_or, precision = 'NA', recall = 0.00); this is a modelling limitation, not evidence of biological non-essentiality.",
         ha="center",
         va="bottom",
-        fontsize=8.3,
+        fontsize=8.0,
         color="#475569",
         style="italic",
     )
@@ -1108,7 +1108,7 @@ def plot_operon_polarity_analysis(
     png_output: Path | str,
     svg_output: Path | str | None = None,
 ) -> tuple[Path, Path | None]:
-    """Visualize downstream co-directional essential neighbor enrichment and gap sensitivity."""
+    """Visualize downstream co-directional essential-neighbor context and cutoff sensitivity."""
     plt = _configure_matplotlib()
     import numpy as np
 
@@ -1136,12 +1136,12 @@ def plot_operon_polarity_analysis(
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.0, 6.2))
     fig.subplots_adjust(left=0.14, right=0.98, top=0.86, bottom=0.20, wspace=0.26)
 
-    # Panel A: Stratified comparison at <= 100 bp
+    # Panel A: Primary comparison (False negatives vs. Concordant essentials), plus descriptive references
     strata = [
-        ("disagree_model_dispensable_exp_defect", "Model Dispensable /\nExp. Strong Defect\n(Discordant)"),
-        ("agree_non_essential", "Agree Non-Essential\n(Model-Dispensable\nControl)"),
+        ("disagree_model_dispensable_exp_defect", "Model Dispensable /\nExp. Strong Defect\n(False Negatives)"),
+        ("agree_essential", "Concordant Essential\n(Primary Control)"),
+        ("agree_non_essential", "Agree Non-Essential\n(Descriptive Ref.)"),
         ("all_non_discordant", "All Non-Discordant\nMatched Genes"),
-        ("agree_essential", "Agree Essential\n(Operon Co-Essentiality\nContext)"),
     ]
     by_cond_strat: dict[tuple[str, str], dict[str, str]] = {
         (r["condition"], r["stratum"]): r for r in primary
@@ -1191,32 +1191,32 @@ def plot_operon_polarity_analysis(
                 color="#0F172A",
             )
 
-    # Fisher exact callout box for discordant vs agree_non_essential
+    # Primary Fisher exact test callout positioned in open space next to short lower bars
     lb_disc = by_cond_strat[("LB_aerobic", "disagree_model_dispensable_exp_defect")]
     m9_disc = by_cond_strat[("M9_glucose_aerobic", "disagree_model_dispensable_exp_defect")]
     ax1.text(
         0.97,
-        0.53,
-        f"Discordant vs. Agree Non-Essential:\n"
-        f"LB: OR = {float(lb_disc['fisher_odds_ratio']):.1f}, p = {lb_disc['fisher_p_value']}\n"
-        f"M9: OR = {float(m9_disc['fisher_odds_ratio']):.1f}, p = {m9_disc['fisher_p_value']}",
+        0.37,
+        f"False Negatives vs. Concordant Essentials (<= 100 bp):\n"
+        f"LB: OR = {float(lb_disc['fisher_odds_ratio']):.2f}, p = {float(lb_disc['fisher_p_value']):.2f}\n"
+        f"M9: OR = {float(m9_disc['fisher_odds_ratio']):.2f}, p = {float(m9_disc['fisher_p_value']):.2f}",
         transform=ax1.transAxes,
         ha="right",
         va="center",
-        fontsize=8.1,
+        fontsize=8.0,
         bbox={"boxstyle": "round,pad=0.4", "facecolor": "#F8FAFC", "edgecolor": "#94A3B8"},
     )
 
     ax1.set_yticks(y)
     ax1.set_yticklabels([lbl for _, lbl in strata], fontsize=8.8)
     ax1.invert_yaxis()
-    ax1.set_xlim(0, 65)
+    ax1.set_xlim(0, 66)
     ax1.set_xlabel("Genes with Downstream Same-Strand Essential Neighbor <= 100 bp (%)")
     ax1.set_title("A. Genomic-Context Polarity Indicator (95% Wilson CI)", loc="left", pad=10)
     ax1.grid(axis="x", alpha=0.25, linestyle="--")
-    ax1.legend(loc="upper right", bbox_to_anchor=(0.98, 0.73), fontsize=8.5, frameon=True, edgecolor="#CBD5E1")
+    ax1.legend(loc="lower right", fontsize=8.5, frameon=True, edgecolor="#CBD5E1")
 
-    # Panel B: Threshold sensitivity curve across <= 50, <= 100, <= 150, any_same_strand
+    # Panel B: Threshold sensitivity curve comparing False Negatives vs. Concordant Essential Controls
     gap_order = ["<= 50 bp", "<= 100 bp", "<= 150 bp", "any_same_strand"]
     gap_labels = ["<= 50 bp", "<= 100 bp\n(primary)", "<= 150 bp", "Any same-\nstrand"]
     by_cond_gap_stratum = {
@@ -1224,31 +1224,41 @@ def plot_operon_polarity_analysis(
     }
     x = np.arange(len(gap_order))
     series = [
-        ("LB_aerobic", "disagree_model_dispensable_exp_defect", "LB: Discordant (n=65)", "#0072B2", "-o"),
-        ("M9_glucose_aerobic", "disagree_model_dispensable_exp_defect", "M9: Discordant (n=69)", "#E69F00", "-s"),
-        ("LB_aerobic", "agree_non_essential", "LB: Agree Non-Essential (n=1,053)", "#0072B2", "--o"),
-        ("M9_glucose_aerobic", "agree_non_essential", "M9: Agree Non-Essential (n=960)", "#E69F00", "--s"),
+        ("LB_aerobic", "agree_essential", "LB: Concordant Essential (Primary Control, n=80)", "#0072B2", "--o"),
+        ("M9_glucose_aerobic", "agree_essential", "M9: Concordant Essential (Primary Control, n=154)", "#E69F00", "--s"),
+        ("LB_aerobic", "disagree_model_dispensable_exp_defect", "LB: False Negatives (n=65)", "#0072B2", "-o"),
+        ("M9_glucose_aerobic", "disagree_model_dispensable_exp_defect", "M9: False Negatives (n=69)", "#E69F00", "-s"),
     ]
     for cond, strat, lbl, col, fmt in series:
         ys = [100.0 * float(by_cond_gap_stratum[(cond, g, strat)]["flagged_proportion"]) for g in gap_order]
         ax2.plot(x, ys, fmt, color=col, linewidth=1.8, markersize=6, label=lbl)
-        if "Discordant" in lbl:
+        if strat == "disagree_model_dispensable_exp_defect":
             for xi, yv in zip(x, ys):
-                offset_y = 1.6 if cond == "LB_aerobic" else -2.8
-                ax2.text(xi, yv + offset_y, f"{yv:.1f}%", ha="center", fontsize=8.0, color=col, fontweight="bold")
+                offset_y = -2.3 if cond == "M9_glucose_aerobic" else (-1.8 if xi == 3 else 1.2)
+                if xi == 1:
+                    offset_y = 1.4 if cond == "LB_aerobic" else -2.5
+                elif xi == 3 and cond == "M9_glucose_aerobic":
+                    offset_y = -3.8
+                elif xi == 3 and cond == "LB_aerobic":
+                    offset_y = -2.1
+                ax2.text(xi, yv + offset_y, f"{yv:.1f}%", ha="center", fontsize=7.8, color=col, fontweight="bold")
+        else:
+            for xi, yv in zip(x, ys):
+                offset_y = 1.3 if cond == "LB_aerobic" else -2.0
+                ax2.text(xi, yv + offset_y, f"{yv:.1f}%", ha="center", fontsize=7.8, color=col)
 
     ax2.axvline(1.0, color="#64748B", linestyle=":", linewidth=1.1)
     ax2.set_xticks(x)
     ax2.set_xticklabels(gap_labels, fontsize=8.8)
-    ax2.set_ylim(-2, 46)
+    ax2.set_ylim(15, 52)
     ax2.set_ylabel("Flagged Proportion (%)")
     ax2.set_xlabel("Intergenic Distance Threshold (Same-Strand Downstream Locus)")
-    ax2.set_title("B. Sensitivity to Intergenic Distance Cutoff", loc="left", pad=10)
+    ax2.set_title("B. Sensitivity Across Intergenic Distance Cutoffs", loc="left", pad=10)
     ax2.grid(alpha=0.25, linestyle="--")
-    ax2.legend(loc="upper left", fontsize=8.1, frameon=True, edgecolor="#CBD5E1")
+    ax2.legend(loc="upper left", fontsize=7.9, frameon=True, edgecolor="#CBD5E1")
 
     fig.suptitle(
-        "Quantitative Operon-Polarity Risk Audit Across Matched Model-vs-CRISPRi Genes",
+        "Operon-Polarity Context Across Matched Model-vs-CRISPRi Genes",
         fontsize=12.6,
         fontweight="bold",
         y=0.98,
@@ -1256,10 +1266,10 @@ def plot_operon_polarity_analysis(
     fig.text(
         0.5,
         0.01,
-        "Caveat: A same-strand downstream strong-defect neighbor indicates a potential CRISPRi polarity risk factor, not experimentally confirmed operon membership or causal polarity.",
+        "Caveat: Genomic proximity and strand orientation indicate a potential polarity risk factor only; no excess enrichment is observed in false negatives relative to concordant essential genes.",
         ha="center",
         va="bottom",
-        fontsize=8.2,
+        fontsize=8.1,
         color="#475569",
         style="italic",
     )

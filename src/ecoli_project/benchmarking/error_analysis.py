@@ -312,35 +312,34 @@ def analyze_operon_polarity_risk(
         is_primary = gap_limit == max_intergenic_bp
 
         disc_rows = [r for r in annotated_records if r["agreement_category"] == "disagree_model_dispensable_exp_defect"]
-        non_disc_rows = [r for r in annotated_records if r["agreement_category"] != "disagree_model_dispensable_exp_defect"]
+        agree_ess_rows = [r for r in annotated_records if r["agreement_category"] == "agree_essential"]
         agree_non_ess_rows = [r for r in annotated_records if r["agreement_category"] == "agree_non_essential"]
+        non_disc_rows = [r for r in annotated_records if r["agreement_category"] != "disagree_model_dispensable_exp_defect"]
 
         disc_stats = _summarize_group("disagree_model_dispensable_exp_defect", disc_rows, gap_limit)
-        non_disc_stats = _summarize_group("all_non_discordant", non_disc_rows, gap_limit)
-        ctrl_stats = _summarize_group("agree_non_essential", agree_non_ess_rows, gap_limit)
+        ess_stats = _summarize_group("agree_essential", agree_ess_rows, gap_limit)
 
-        or_vs_non_disc, p_vs_non_disc = fisher_exact(
+        or_vs_ess, p_vs_ess = fisher_exact(
             [
                 [disc_stats["flagged"], disc_stats["unflagged"]],
-                [non_disc_stats["flagged"], non_disc_stats["unflagged"]],
-            ],
-            alternative="two-sided",
-        )
-        or_vs_ctrl, p_vs_ctrl = fisher_exact(
-            [
-                [disc_stats["flagged"], disc_stats["unflagged"]],
-                [ctrl_stats["flagged"], ctrl_stats["unflagged"]],
+                [ess_stats["flagged"], ess_stats["unflagged"]],
             ],
             alternative="two-sided",
         )
 
-        # Row 1: Focal discordant group with pairwise enrichment stats vs both comparators
+        # Primary comparison: false negatives vs. concordant essential genes (same experimental class).
+        # Agree non-essential and pooled non-discordant strata are retained only as descriptive observations.
         for stratum, subset, comp_label, odds_r, p_val in (
-            ("disagree_model_dispensable_exp_defect", disc_rows, "vs_agree_non_essential", or_vs_ctrl, p_vs_ctrl),
-            ("agree_non_essential", agree_non_ess_rows, "reference_model_dispensable_control", "", ""),
-            ("all_non_discordant", non_disc_rows, "vs_disagree_model_dispensable_exp_defect", or_vs_non_disc, p_vs_non_disc),
+            ("disagree_model_dispensable_exp_defect", disc_rows, "vs_agree_essential", or_vs_ess, p_vs_ess),
+            ("agree_essential", agree_ess_rows, "primary_control_concordant_essential", "", ""),
+            ("agree_non_essential", agree_non_ess_rows, "descriptive_non_essential_reference", "", ""),
+            ("all_non_discordant", non_disc_rows, "descriptive_all_non_discordant_summary", "", ""),
         ):
             st = _summarize_group(stratum, subset, gap_limit)
+            p_formatted = ""
+            if p_val != "":
+                p_num = float(p_val)
+                p_formatted = f"{p_num:.4f}" if p_num >= 0.001 else f"{p_num:.3e}"
             summary_rows.append(
                 {
                     "condition": condition_label,
@@ -355,14 +354,13 @@ def analyze_operon_polarity_risk(
                     "ci95_high": round(st["ci95_high"], 6),
                     "comparison_group": comp_label,
                     "fisher_odds_ratio": round(float(odds_r), 4) if odds_r != "" else "",
-                    "fisher_p_value": f"{float(p_val):.3e}" if p_val != "" else "",
+                    "fisher_p_value": p_formatted,
                 }
             )
 
         # Under primary threshold, also break down all remaining agreement strata
         if is_primary:
             for extra_cat in (
-                "agree_essential",
                 "partial_impairment_agreement",
                 "disagree_model_essential_exp_no_defect",
                 "intermediate_or_graded_mismatch",

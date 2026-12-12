@@ -185,11 +185,11 @@ def test_gpr_and_polarity_summary_plots(tmp_path: Path) -> None:
     pol_rows = []
     for cond in ("LB_aerobic", "M9_glucose_aerobic"):
         for thr, is_p in [("<= 50 bp", "False"), ("<= 100 bp", "True"), ("<= 150 bp", "False"), ("any_same_strand", "False")]:
-            pol_rows.append([cond, thr, is_p, "disagree_model_dispensable_exp_defect", 65, 18, 0.277, 0.18, 0.39, 30.0, "1.0e-12"])
+            pol_rows.append([cond, thr, is_p, "disagree_model_dispensable_exp_defect", 65, 19, 0.2923, 0.196, 0.412, 0.6884, "0.3776"])
+            pol_rows.append([cond, thr, is_p, "agree_essential", 80, 30, 0.375, 0.277, 0.485, "", ""])
             pol_rows.append([cond, thr, is_p, "agree_non_essential", 1000, 10, 0.01, 0.005, 0.018, "", ""])
             if is_p == "True":
-                pol_rows.append([cond, thr, is_p, "all_non_discordant", 1200, 40, 0.033, 0.024, 0.045, 10.0, "1.0e-9"])
-                pol_rows.append([cond, thr, is_p, "agree_essential", 80, 30, 0.375, 0.27, 0.48, "", ""])
+                pol_rows.append([cond, thr, is_p, "all_non_discordant", 1200, 44, 0.036, 0.027, 0.048, "", ""])
     pol_csv = _write_csv(
         tmp_path / "pol.csv",
         ["condition", "intergenic_threshold", "is_primary_threshold", "stratum", "n_genes", "flagged_count", "flagged_proportion", "ci95_low", "ci95_high", "fisher_odds_ratio", "fisher_p_value"],

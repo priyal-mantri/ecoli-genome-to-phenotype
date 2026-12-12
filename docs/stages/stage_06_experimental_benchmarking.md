@@ -21,8 +21,8 @@ python3 scripts/run_gpr_and_polarity_analysis.py
 
 - **`LB_aerobic` vs. `MG1655_LB` (`n = 1,298`):** Precision `0.7843`, Recall `0.5479`, Specificity `0.9809`, Balanced Accuracy `0.7644` (`80 TP, 22 FP, 1,130 TN, 66 FN`).
 - **`M9_glucose_aerobic` vs. `MG1655_M9` (`n = 1,298`):** Precision `0.7938`, Recall `0.6814`, Specificity `0.9627`, Balanced Accuracy `0.8221` (`154 TP, 40 FP, 1,032 TN, 72 FN`).
-- **GPR stratification:** Pure `single_gene` loci (`n = 502`) achieve the highest recall (`0.7176` LB, `0.8529` M9) and balanced accuracy (`0.8348` LB, `0.8910` M9), whereas pure `isoenzymes_or` loci (`n = 260`) produce zero predicted FBA essentials (`recall = 0.0000`, precision undefined) despite `13` LB and `19` M9 CRISPRi strong defects.
-- **Operon-polarity risk indicator (`gap <= 100 bp`):** `19/65` (`29.2%`) LB and `20/69` (`29.0%`) M9 model-dispensable / experimentally strongly defective genes precede a co-directional downstream locus with `score < -3.0` within `100 bp`, compared with `1.0%` (`11/1,053` LB) and `1.2%` (`12/960` M9) among concordant non-essential controls.
+- **GPR stratification:** Pure `single_gene` loci (`n = 502`) achieve the highest recall (`0.7176` LB, `0.8529` M9) and balanced accuracy (`0.8348` LB, `0.8910` M9). For `isoenzymes_or` loci (`n = 260`), single-gene deletion can leave an alternative Boolean `OR` enzyme branch available (`model+ = 0`, `recall = 0.0000`, `precision = NA`) despite `13` LB and `19` M9 CRISPRi strong defects; this structural modelling limitation does not indicate biological non-essentiality.
+- **Operon-polarity context (`gap <= 100 bp`):** `19/65` (`29.2%`) LB and `20/69` (`29.0%`) M9 discordant false-negative genes precede a co-directional downstream locus with `score < -3.0` within `100 bp`, compared with `30/80` (`37.5%` LB, `OR = 0.69, p = 0.38`) and `57/154` (`37.0%` M9, `OR = 0.69, p = 0.29`) among concordant essential genes (`1.0%` LB and `1.2%` M9 descriptively among `agree_non_essential` genes). The comparison does not show enrichment among false negatives relative to concordant essentials.
 
 ## Key Artifacts
 

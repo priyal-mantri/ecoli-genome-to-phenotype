@@ -1,33 +1,39 @@
 condition,intergenic_threshold,is_primary_threshold,stratum,n_genes,flagged_count,unflagged_count,flagged_proportion,ci95_low,ci95_high,comparison_group,fisher_odds_ratio,fisher_p_value
-LB_aerobic,<= 50 bp,False,disagree_model_dispensable_exp_defect,65,15,50,0.230769,0.145138,0.346447,vs_agree_non_essential,39.1875,1.936e-14
-LB_aerobic,<= 50 bp,False,agree_non_essential,1053,8,1045,0.007597,0.003855,0.01492,reference_model_dispensable_control,,
-LB_aerobic,<= 50 bp,False,all_non_discordant,1233,37,1196,0.030008,0.021848,0.041087,vs_disagree_model_dispensable_exp_defect,9.6973,6.552e-09
-LB_aerobic,<= 100 bp,True,disagree_model_dispensable_exp_defect,65,19,46,0.292308,0.195834,0.41196,vs_agree_non_essential,39.1265,7.328e-18
-LB_aerobic,<= 100 bp,True,agree_non_essential,1053,11,1042,0.010446,0.005843,0.018609,reference_model_dispensable_control,,
-LB_aerobic,<= 100 bp,True,all_non_discordant,1233,44,1189,0.035685,0.026689,0.047566,vs_disagree_model_dispensable_exp_defect,11.1616,1.565e-11
-LB_aerobic,<= 100 bp,True,agree_essential,80,30,50,0.375,0.276942,0.484513,additional_agreement_stratum,,
+LB_aerobic,<= 50 bp,False,disagree_model_dispensable_exp_defect,65,15,50,0.230769,0.145138,0.346447,vs_agree_essential,0.6231,0.2664
+LB_aerobic,<= 50 bp,False,agree_essential,80,26,54,0.325,0.232442,0.433595,primary_control_concordant_essential,,
+LB_aerobic,<= 50 bp,False,agree_non_essential,1053,8,1045,0.007597,0.003855,0.01492,descriptive_non_essential_reference,,
+LB_aerobic,<= 50 bp,False,all_non_discordant,1233,37,1196,0.030008,0.021848,0.041087,descriptive_all_non_discordant_summary,,
+LB_aerobic,<= 100 bp,True,disagree_model_dispensable_exp_defect,65,19,46,0.292308,0.195834,0.41196,vs_agree_essential,0.6884,0.3776
+LB_aerobic,<= 100 bp,True,agree_essential,80,30,50,0.375,0.276942,0.484513,primary_control_concordant_essential,,
+LB_aerobic,<= 100 bp,True,agree_non_essential,1053,11,1042,0.010446,0.005843,0.018609,descriptive_non_essential_reference,,
+LB_aerobic,<= 100 bp,True,all_non_discordant,1233,44,1189,0.035685,0.026689,0.047566,descriptive_all_non_discordant_summary,,
 LB_aerobic,<= 100 bp,True,partial_impairment_agreement,28,0,28,0.0,0.0,0.120643,additional_agreement_stratum,,
 LB_aerobic,<= 100 bp,True,disagree_model_essential_exp_no_defect,15,2,13,0.133333,0.037361,0.37882,additional_agreement_stratum,,
 LB_aerobic,<= 100 bp,True,intermediate_or_graded_mismatch,57,1,56,0.017544,0.003104,0.092907,additional_agreement_stratum,,
-LB_aerobic,<= 150 bp,False,disagree_model_dispensable_exp_defect,65,20,45,0.307692,0.20887,0.427976,vs_agree_non_essential,25.5556,1.434e-16
-LB_aerobic,<= 150 bp,False,agree_non_essential,1053,18,1035,0.017094,0.01084,0.026859,reference_model_dispensable_control,,
-LB_aerobic,<= 150 bp,False,all_non_discordant,1233,54,1179,0.043796,0.03372,0.056705,vs_disagree_model_dispensable_exp_defect,9.7037,3.913e-11
-LB_aerobic,any_same_strand,False,disagree_model_dispensable_exp_defect,65,25,40,0.384615,0.27595,0.506158,vs_agree_non_essential,23.75,1.463e-19
-LB_aerobic,any_same_strand,False,agree_non_essential,1053,27,1026,0.025641,0.017681,0.037049,reference_model_dispensable_control,,
-LB_aerobic,any_same_strand,False,all_non_discordant,1233,72,1161,0.058394,0.046626,0.072906,vs_disagree_model_dispensable_exp_defect,10.0781,1.971e-13
-M9_glucose_aerobic,<= 50 bp,False,disagree_model_dispensable_exp_defect,69,16,53,0.231884,0.148079,0.343968,vs_agree_non_essential,35.9245,1.397e-14
-M9_glucose_aerobic,<= 50 bp,False,agree_non_essential,960,8,952,0.008333,0.004229,0.016357,reference_model_dispensable_control,,
-M9_glucose_aerobic,<= 50 bp,False,all_non_discordant,1229,65,1164,0.052889,0.041711,0.066852,vs_disagree_model_dispensable_exp_defect,5.4061,1.639e-06
-M9_glucose_aerobic,<= 100 bp,True,disagree_model_dispensable_exp_defect,69,20,49,0.289855,0.196161,0.405714,vs_agree_non_essential,32.2449,2.440e-17
-M9_glucose_aerobic,<= 100 bp,True,agree_non_essential,960,12,948,0.0125,0.007165,0.021721,reference_model_dispensable_control,,
-M9_glucose_aerobic,<= 100 bp,True,all_non_discordant,1229,80,1149,0.065094,0.052612,0.080286,vs_disagree_model_dispensable_exp_defect,5.8622,4.461e-08
-M9_glucose_aerobic,<= 100 bp,True,agree_essential,154,57,97,0.37013,0.297899,0.448682,additional_agreement_stratum,,
+LB_aerobic,<= 150 bp,False,disagree_model_dispensable_exp_defect,65,20,45,0.307692,0.20887,0.427976,vs_agree_essential,0.6667,0.2974
+LB_aerobic,<= 150 bp,False,agree_essential,80,32,48,0.4,0.299618,0.509545,primary_control_concordant_essential,,
+LB_aerobic,<= 150 bp,False,agree_non_essential,1053,18,1035,0.017094,0.01084,0.026859,descriptive_non_essential_reference,,
+LB_aerobic,<= 150 bp,False,all_non_discordant,1233,54,1179,0.043796,0.03372,0.056705,descriptive_all_non_discordant_summary,,
+LB_aerobic,any_same_strand,False,disagree_model_dispensable_exp_defect,65,25,40,0.384615,0.27595,0.506158,vs_agree_essential,0.7639,0.4995
+LB_aerobic,any_same_strand,False,agree_essential,80,36,44,0.45,0.345777,0.558805,primary_control_concordant_essential,,
+LB_aerobic,any_same_strand,False,agree_non_essential,1053,27,1026,0.025641,0.017681,0.037049,descriptive_non_essential_reference,,
+LB_aerobic,any_same_strand,False,all_non_discordant,1233,72,1161,0.058394,0.046626,0.072906,descriptive_all_non_discordant_summary,,
+M9_glucose_aerobic,<= 50 bp,False,disagree_model_dispensable_exp_defect,69,16,53,0.231884,0.148079,0.343968,vs_agree_essential,0.6469,0.2060
+M9_glucose_aerobic,<= 50 bp,False,agree_essential,154,49,105,0.318182,0.24981,0.395404,primary_control_concordant_essential,,
+M9_glucose_aerobic,<= 50 bp,False,agree_non_essential,960,8,952,0.008333,0.004229,0.016357,descriptive_non_essential_reference,,
+M9_glucose_aerobic,<= 50 bp,False,all_non_discordant,1229,65,1164,0.052889,0.041711,0.066852,descriptive_all_non_discordant_summary,,
+M9_glucose_aerobic,<= 100 bp,True,disagree_model_dispensable_exp_defect,69,20,49,0.289855,0.196161,0.405714,vs_agree_essential,0.6946,0.2871
+M9_glucose_aerobic,<= 100 bp,True,agree_essential,154,57,97,0.37013,0.297899,0.448682,primary_control_concordant_essential,,
+M9_glucose_aerobic,<= 100 bp,True,agree_non_essential,960,12,948,0.0125,0.007165,0.021721,descriptive_non_essential_reference,,
+M9_glucose_aerobic,<= 100 bp,True,all_non_discordant,1229,80,1149,0.065094,0.052612,0.080286,descriptive_all_non_discordant_summary,,
 M9_glucose_aerobic,<= 100 bp,True,partial_impairment_agreement,16,2,14,0.125,0.034977,0.360228,additional_agreement_stratum,,
 M9_glucose_aerobic,<= 100 bp,True,disagree_model_essential_exp_no_defect,27,2,25,0.074074,0.020555,0.233696,additional_agreement_stratum,,
 M9_glucose_aerobic,<= 100 bp,True,intermediate_or_graded_mismatch,72,7,65,0.097222,0.047896,0.18735,additional_agreement_stratum,,
-M9_glucose_aerobic,<= 150 bp,False,disagree_model_dispensable_exp_defect,69,21,48,0.304348,0.208496,0.420836,vs_agree_non_essential,29.5625,1.119e-17
-M9_glucose_aerobic,<= 150 bp,False,agree_non_essential,960,14,946,0.014583,0.008707,0.024329,reference_model_dispensable_control,,
-M9_glucose_aerobic,<= 150 bp,False,all_non_discordant,1229,87,1142,0.070789,0.057748,0.086505,vs_disagree_model_dispensable_exp_defect,5.7428,3.156e-08
-M9_glucose_aerobic,any_same_strand,False,disagree_model_dispensable_exp_defect,69,26,43,0.376812,0.271835,0.494781,vs_agree_non_essential,22.614,1.582e-19
-M9_glucose_aerobic,any_same_strand,False,agree_non_essential,960,25,935,0.026042,0.0177,0.038161,reference_model_dispensable_control,,
-M9_glucose_aerobic,any_same_strand,False,all_non_discordant,1229,109,1120,0.08869,0.07405,0.105893,vs_disagree_model_dispensable_exp_defect,6.2129,4.474e-10
+M9_glucose_aerobic,<= 150 bp,False,disagree_model_dispensable_exp_defect,69,21,48,0.304348,0.208496,0.420836,vs_agree_essential,0.6854,0.2326
+M9_glucose_aerobic,<= 150 bp,False,agree_essential,154,60,94,0.38961,0.316172,0.468422,primary_control_concordant_essential,,
+M9_glucose_aerobic,<= 150 bp,False,agree_non_essential,960,14,946,0.014583,0.008707,0.024329,descriptive_non_essential_reference,,
+M9_glucose_aerobic,<= 150 bp,False,all_non_discordant,1229,87,1142,0.070789,0.057748,0.086505,descriptive_all_non_discordant_summary,,
+M9_glucose_aerobic,any_same_strand,False,disagree_model_dispensable_exp_defect,69,26,43,0.376812,0.271835,0.494781,vs_agree_essential,0.8062,0.5564
+M9_glucose_aerobic,any_same_strand,False,agree_essential,154,66,88,0.428571,0.353088,0.507532,primary_control_concordant_essential,,
+M9_glucose_aerobic,any_same_strand,False,agree_non_essential,960,25,935,0.026042,0.0177,0.038161,descriptive_non_essential_reference,,
+M9_glucose_aerobic,any_same_strand,False,all_non_discordant,1229,109,1120,0.08869,0.07405,0.105893,descriptive_all_non_discordant_summary,,

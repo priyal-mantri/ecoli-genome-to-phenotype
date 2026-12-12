@@ -53,7 +53,7 @@ def _format_gpr_polarity_report(
     """Format a concise quantitative report on GPR stratification and operon-polarity context."""
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     lines = [
-        "# Stage 6 Supplement — Stratified GPR-Category Performance & Quantitative Operon-Polarity Audit",
+        "# Stage 6 Supplement — Stratified GPR-Category Performance & Operon-Polarity Context",
         "",
         f"Generated (UTC): `{ts}`",
         "",
@@ -78,14 +78,16 @@ def _format_gpr_polarity_report(
     lines.extend(
         [
             "",
-            "- **Single-gene vs. Boolean complexes (`AND`) vs. isoenzymes (`OR`):** Genes participating solely in `single_gene` rules achieve the highest recall (`0.7176` LB, `0.8529` M9) and balanced accuracy (`0.8348` LB, `0.8910` M9). By contrast, genes participating exclusively in `isoenzymes_or` reactions (`n = 260`) cannot become essential in single-gene FBA deletions because an alternative `OR` branch remains unconstrained (`TP = 0, FP = 0`; precision undefined; recall `0.0000` despite `13` LB and `19` M9 experimental defects).",
+            "- **Single-gene vs. Boolean complexes (`AND`) vs. isoenzymes (`OR`):** Genes participating solely in `single_gene` rules achieve the highest recall (`0.7176` LB, `0.8529` M9) and balanced accuracy (`0.8348` LB, `0.8910` M9). For `isoenzymes_or` (`n = 260`), single-gene deletion yields zero FBA-essential predictions (`model_positive_count = 0`, recall `0.0000`, precision undefined) despite `13` (LB) and `19` (M9) strong CRISPRi defects. Under a Boolean `OR` rule, single-gene deletion can leave an alternative enzyme branch available, which is a structural limitation of this modelling approach; zero recall must not be interpreted as evidence that these genes are biologically non-essential.",
             "- **Small / degenerate strata:** Individual pleiotropic signatures with `n < 10` (`complex_and;single_gene` `n=7`, and six combinations with `n=1..4`) are reported separately under `scope='exact_gpr_signature'` in `results/tables/gpr_category_evaluation.csv` with explicit `insufficient_small_sample` or `degenerate_class_distribution` flags.",
             "",
-            f"## 2. Quantitative Operon-Polarity Risk Indicator (Primary Threshold `gap <= {max_intergenic_bp} bp`)",
+            f"## 2. Operon-Polarity Context (Primary Threshold `gap <= {max_intergenic_bp} bp`)",
             "",
-            "A matched gene is assigned a **genomic-context polarity flag** if its immediate adjacent downstream locus on the same strand in `NC_000913.3` lies within `<= 100 bp` (including overlapping start/stop junctions) and shows a strong CRISPRi fitness defect (`gene_score < -3.0`) in the same medium. **This flag identifies a potential polarity candidate rather than proving operon transcription or causal polarity.**",
+            "A matched gene is assigned a **genomic-context polarity risk indicator** if its immediate adjacent downstream locus on the same strand in `NC_000913.3` lies within `<= 100 bp` (including overlapping start/stop junctions) and shows a strong CRISPRi fitness defect (`gene_score < -3.0`) in the same medium. Proximity and strand orientation alone do not establish operon membership, co-transcription, or causal polarity.",
             "",
-            "| Condition | Stratum | Flagged / `n` | Proportion | 95% Wilson CI | Comparison | Odds Ratio | Fisher `p`-value |",
+            "To test whether this polarity indicator distinguishes discordant false negatives (`disagree_model_dispensable_exp_defect`) from true-positive essential predictions (`agree_essential`), false negatives are compared primarily against **concordant essential genes**. Concordant non-essential genes (`agree_non_essential`) are shown only as a descriptive observation and are not an appropriate primary control because essential bacterial genes can cluster in functional operons independently of knockdown artifacts.",
+            "",
+            "| Condition | Stratum | Flagged / `n` | Proportion | 95% Wilson CI | Role / Comparison | Odds Ratio | Fisher `p`-value |",
             "| --- | --- | ---: | ---: | --- | --- | ---: | ---: |",
         ]
     )
@@ -105,8 +107,9 @@ def _format_gpr_polarity_report(
     lines.extend(
         [
             "",
-            "- **Interpretation:** In both media, ~`29%` of model-dispensable / experimentally essential discordant genes (`19/65 = 29.2%` in `LB_aerobic`, `20/69 = 29.0%` in `M9_glucose_aerobic`) precede a strongly defective co-directional neighbor within `100 bp`, compared with `1.0%` (`11/1,053` LB) and `1.2%` (`12/960` M9) among concordant non-essential genes (two-sided Fisher's exact `OR = 39.1`, `p = 7.33e-18` in LB; `OR = 32.2`, `p = 2.44e-17` in M9).",
-            "- **Co-essential operon caveat:** Concordant essential genes (`agree_essential`) also show elevated downstream essential-neighbor adjacency (`37.5%` LB, `37.0%` M9) because essential metabolic operons cluster on the chromosome. Conversely, `~71%` (`46/65` LB, `49/69` M9) of discordant genes show no immediate same-strand downstream essential neighbor within `100 bp`, indicating that unflagged factors (dominant isozymes, kinetic/regulatory limits, non-metabolic roles) account for the majority of false negatives.",
+            "- **Primary conclusion (`false negatives vs. concordant essentials`):** Approximately 29% of model-dispensable but experimentally strongly defective genes (`19/65 = 29.2%` LB; `20/69 = 29.0%` M9-glucose) have a strongly defective same-strand downstream neighbour within `100 bp`. However, the corresponding proportion among concordant essential genes is approximately 37% in both media (`30/80 = 37.5%` LB; `57/154 = 37.0%` M9-glucose; two-sided Fisher's exact `OR = 0.69`, `p = 0.38` in LB; `OR = 0.69`, `p = 0.29` in M9-glucose). The comparison does not demonstrate enrichment among false negatives. These results cannot establish that operon polarity explains the observed false negatives, nor rule out polarity as a contributing factor in individual cases.",
+            "- **Descriptive observation (`concordant non-essential genes`):** Only `1.0%` (`11/1,053`) in LB and `1.2%` (`12/960`) in M9-glucose of `agree_non_essential` genes carry the proximity indicator, reflecting chromosomal clustering of essential operons rather than specific polarity bias in false negatives.",
+            "- **Unflagged discordant loci (`~71%`):** Most discordant genes (`46/65` LB, `49/69` M9; e.g., `plsB`, `dut`, `gapA`, `fbaA`) lack an immediate same-strand essential neighbor within `100 bp`, pointing instead to isozyme/flux limitations, kinetics, or regulation.",
             "- **Representative flagged discordant pairs (`LB`):** " + ", ".join(
                 f"`{c['locus_tag']}` (`{c['gene_symbol']}` `{float(c['exp_gene_score']):.2f}` -> `{c['downstream_gene_symbol']}` `{c['intergenic_gap_bp']} bp`, score `{float(c['downstream_exp_score']):.2f}`)"
                 for c in lb_flagged

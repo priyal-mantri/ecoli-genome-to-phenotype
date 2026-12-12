@@ -513,6 +513,12 @@ def test_analyze_operon_polarity_risk_forward_and_reverse_strands() -> None:
             "agreement_category": "agree_non_essential",
             "gpr_categories": "single_gene", "subsystems": "Test",
         },
+        {
+            "gene_id": "b0003", "locus_tag": "b0003", "gene_symbol": "g3",
+            "exp_gene_score": -6.0, "relative_growth": 0.0,
+            "agreement_category": "agree_essential",
+            "gpr_categories": "single_gene", "subsystems": "Test",
+        },
     ]
 
     res = analyze_operon_polarity_risk(matched, genes, exp_map, "LB_aerobic", max_intergenic_bp=100)
@@ -527,8 +533,11 @@ def test_analyze_operon_polarity_risk_forward_and_reverse_strands() -> None:
         (r["intergenic_threshold"], r["stratum"]): r for r in res["summary_rows"]
     }
     assert by_sum[("<= 100 bp", "disagree_model_dispensable_exp_defect")]["flagged_count"] == 2
+    assert by_sum[("<= 100 bp", "disagree_model_dispensable_exp_defect")]["comparison_group"] == "vs_agree_essential"
+    assert by_sum[("<= 100 bp", "agree_essential")]["comparison_group"] == "primary_control_concordant_essential"
     assert by_sum[("<= 100 bp", "agree_non_essential")]["flagged_count"] == 0
     assert by_sum[("any_same_strand", "agree_non_essential")]["flagged_count"] == 1
+    assert by_sum[("<= 50 bp", "agree_essential")]["n_genes"] == 1
 
     lo, hi = wilson_confidence_interval(19, 65)
     assert 0.18 < lo < 0.21 and 0.40 < hi < 0.43
