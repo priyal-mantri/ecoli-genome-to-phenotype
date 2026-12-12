@@ -14,15 +14,20 @@ from cobra import Metabolite, Model, Reaction
 import pytest
 
 from ecoli_project.simulation import (
+    EXCLUDED_MODEL_GENES,
     GrowthCondition,
     KnockoutResult,
     apply_growth_condition,
     build_lb_condition,
     build_m9_glucose_condition,
+    classify_cross_condition_phenotype,
+    classify_knockout_phenotype,
     get_standard_growth_conditions,
     predict_gpr_baseline_essentiality,
+    run_dual_condition_knockout_sweep,
     run_fba,
     run_single_gene_knockouts,
+    select_biological_model_genes,
     validate_baseline_growth_conditions,
 )
 
@@ -31,6 +36,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from configure_growth_media import run_stage2_media_setup
+from run_knockout_sweep import run_stage3_sweep
 
 
 def _build_synthetic_media_model() -> Model:
@@ -208,3 +214,164 @@ def test_validate_baseline_conditions_and_stage2_outputs(tmp_path: Path) -> None
     with Path(out["outputs"]["wildtype_baseline_growth_csv"]).open("r", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     assert len(rows) == 2
+
+
+def _build_synthetic_gpr_knockout_model() -> Model:
+    """Create a synthetic model exercising single, AND, OR, mixed GPR, s0001, and reduced growth."""
+    model = Model("SYNTH_KO")
+    glc_e = Metabolite("glc__D_e", compartment="e")
+    aa_e = Metabolite("aa_e", compartment="e")
+    o2_e = Metabolite("o2_e", compartment="e")
+    m1_c = Metabolite("m1_c", compartment="c")
+    m2_c = Metabolite("m2_c", compartment="c")
+    m3_c = Metabolite("m3_c", compartment="c")
+    aa_c = Metabolite("aa_c", compartment="c")
+    bio_c = Metabolite("bio_c", compartment="c")
+
+    ex_glc = Reaction("EX_glc__D_e", lower_bound=-10.0, upper_bound=1000.0)
+    ex_glc.add_metabolites({glc_e: -1.0})
+
+    ex_aa = Reaction("EX_aa_e", lower_bound=0.0, upper_bound=1000.0)
+    ex_aa.add_metabolites({aa_e: -1.0})
+
+    ex_o2 = Reaction("EX_o2_e", lower_bound=-1000.0, upper_bound=1000.0)
+    ex_o2.add_metabolites({o2_e: -1.0})
+
+    # Single-gene essential uptake (blocked by b_single)
+    r_single = Reaction("R_SINGLE", lower_bound=0.0, upper_bound=1000.0)
+    r_single.add_metabolites({glc_e: -1.0, m1_c: 1.0})
+    r_single.gene_reaction_rule = "b_single"
+
+    # AND complex (blocked if either b_and1 or b_and2 is knocked out)
+    r_and = Reaction("R_AND", lower_bound=0.0, upper_bound=1000.0)
+    r_and.add_metabolites({m1_c: -1.0, o2_e: -1.0, m2_c: 2.0})
+    r_and.gene_reaction_rule = "b_and1 and b_and2"
+
+    # Low-efficiency bypass (allows reduced nonzero growth = 0.5x when R_AND is blocked)
+    r_bypass = Reaction("R_BYPASS", lower_bound=0.0, upper_bound=1000.0)
+    r_bypass.add_metabolites({m1_c: -1.0, m2_c: 1.0})
+    r_bypass.gene_reaction_rule = "b_bypass"
+
+    # OR isoenzymes (redundant: deleting b_or1 leaves b_or2 active)
+    r_or = Reaction("R_OR", lower_bound=0.0, upper_bound=1000.0)
+    r_or.add_metabolites({m2_c: -1.0, m3_c: 1.0})
+    r_or.gene_reaction_rule = "b_or1 or b_or2"
+
+    # Mixed (AND/OR) for condition-specific amino-acid synthesis vs external uptake
+    r_aa_syn = Reaction("R_AA_SYN", lower_bound=0.0, upper_bound=1000.0)
+    r_aa_syn.add_metabolites({m3_c: -1.0, aa_c: 1.0})
+    r_aa_syn.gene_reaction_rule = "(b_mix1 and b_mix2) or b_mix3"
+
+    r_aa_up = Reaction("R_AA_UP", lower_bound=0.0, upper_bound=1000.0)
+    r_aa_up.add_metabolites({aa_e: -1.0, aa_c: 1.0})
+    r_aa_up.gene_reaction_rule = "s0001"  # spontaneous placeholder must be excluded
+
+    biomass = Reaction("BIOMASS_SYNTH", lower_bound=0.0, upper_bound=1000.0)
+    biomass.add_metabolites({m3_c: -1.0, aa_c: -1.0, bio_c: 1.0})
+
+    dm_bio = Reaction("DM_bio_c", lower_bound=0.0, upper_bound=1000.0)
+    dm_bio.add_metabolites({bio_c: -1.0})
+
+    model.add_reactions(
+        [ex_glc, ex_aa, ex_o2, r_single, r_and, r_bypass, r_or, r_aa_syn, r_aa_up, biomass, dm_bio]
+    )
+    model.objective = "BIOMASS_SYNTH"
+    return model
+
+
+def test_stage3_knockout_gpr_isolation_and_classification() -> None:
+    assert "s0001" in EXCLUDED_MODEL_GENES
+    assert classify_knockout_phenotype(0.0, "optimal") == "essential_no_growth"
+    assert classify_knockout_phenotype(float("nan"), "infeasible") == "essential_no_growth"
+    assert classify_knockout_phenotype(0.49, "optimal") == "strong_growth_impairment"
+    assert classify_knockout_phenotype(0.50, "optimal") == "moderate_growth_impairment"
+    assert classify_knockout_phenotype(0.95, "optimal") == "no_substantial_effect"
+    assert classify_cross_condition_phenotype("no_substantial_effect", "essential_no_growth") == "m9_specific_essential"
+
+    model = _build_synthetic_gpr_knockout_model()
+    bio_genes = select_biological_model_genes(model)
+    assert "s0001" not in bio_genes
+    assert len(bio_genes) == 9
+
+    m9_cond = GrowthCondition(
+        name="M9_glucose_aerobic",
+        description="Synthetic M9 without aa_e",
+        exchange_bounds={"EX_glc__D_e": (-10.0, 1000.0), "EX_o2_e": (-1000.0, 1000.0)},
+    )
+    results = run_single_gene_knockouts(model, m9_cond)
+    assert len(results) == 9
+    by_id = {r.gene_id: r for r in results}
+
+    # Wildtype: 10 glc -> 20 m2 -> 10 m3 + 10 aa_c -> 10 biomass
+    assert by_id["b_single"].wildtype_growth == pytest.approx(10.0)
+    # Single-gene essential
+    assert by_id["b_single"].mutant_growth == pytest.approx(0.0)
+    assert by_id["b_single"].predicted_phenotype == "essential_no_growth"
+    # AND complex -> impaired via bypass (10 glc -> 10 m2 -> 5 biomass = 0.50x)
+    assert by_id["b_and1"].relative_growth == pytest.approx(0.5)
+    assert by_id["b_and2"].relative_growth == pytest.approx(0.5)
+    assert by_id["b_and1"].predicted_phenotype == "moderate_growth_impairment"
+    # OR isoenzyme -> redundant (no growth reduction)
+    assert by_id["b_or1"].relative_growth == pytest.approx(1.0)
+    assert by_id["b_or1"].predicted_phenotype == "no_substantial_effect"
+    # Mixed (b_mix1 and b_mix2) or b_mix3 -> buffered by alternative branch
+    assert by_id["b_mix1"].relative_growth == pytest.approx(1.0)
+    assert by_id["b_mix3"].relative_growth == pytest.approx(1.0)
+
+    # Confirm original model state was never altered and knockouts did not accumulate
+    assert all(g.functional for g in model.genes)
+    assert run_fba(apply_growth_condition(model, m9_cond))["objective_value"] == pytest.approx(10.0)
+
+
+def test_stage3_infeasible_handling_and_output_generation(tmp_path: Path) -> None:
+    model = _build_synthetic_gpr_knockout_model()
+    # Add an ATP-like maintenance flux requirement on m1_c to exercise infeasible LP handling
+    maint = Reaction("MAINT_M1", lower_bound=1.0, upper_bound=1000.0)
+    maint.add_metabolites({model.metabolites.get_by_id("m1_c"): -1.0})
+    model.add_reactions([maint])
+
+    conditions = {
+        "M9_glucose_aerobic": GrowthCondition(
+            name="M9_glucose_aerobic",
+            description="Synthetic M9",
+            exchange_bounds={"EX_glc__D_e": (-10.0, 1000.0), "EX_o2_e": (-1000.0, 1000.0)},
+        ),
+        "LB_aerobic": GrowthCondition(
+            name="LB_aerobic",
+            description="Synthetic LB with aa_e",
+            exchange_bounds={
+                "EX_glc__D_e": (-10.0, 1000.0),
+                "EX_aa_e": (-10.0, 1000.0),
+                "EX_o2_e": (-1000.0, 1000.0),
+            },
+        ),
+    }
+
+    import run_knockout_sweep as rks
+    orig_fn = rks.run_dual_condition_knockout_sweep
+    rks.run_dual_condition_knockout_sweep = lambda m: orig_fn(m, conditions=conditions)
+    model_path = tmp_path / "synth.xml"
+    model_path.write_text("<sbml/>", encoding="utf-8")
+    try:
+        out = run_stage3_sweep(
+            model=model,
+            model_path=model_path,
+            processed_dir=tmp_path / "processed",
+            tables_dir=tmp_path / "tables",
+            reports_dir=tmp_path / "reports",
+        )
+    finally:
+        rks.run_dual_condition_knockout_sweep = orig_fn
+
+    assert out["genes_simulated_lb"] == 9
+    assert out["genes_simulated_m9"] == 9
+    for p_str in out["outputs"].values():
+        p = Path(p_str)
+        assert p.is_file() and p.stat().st_size > 0
+
+    with Path(out["outputs"]["knockout_m9_csv"]).open("r", encoding="utf-8") as handle:
+        m9_rows = {r["gene_id"]: r for r in csv.DictReader(handle)}
+    assert m9_rows["b_single"]["solver_status"] == "infeasible"
+    assert m9_rows["b_single"]["knockout_status"] == "evaluated_infeasible_no_growth"
+    assert float(m9_rows["b_single"]["relative_growth"]) == 0.0
+    assert m9_rows["b_single"]["predicted_phenotype"] == "essential_no_growth"
